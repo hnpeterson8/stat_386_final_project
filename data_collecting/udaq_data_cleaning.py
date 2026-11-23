@@ -2,7 +2,8 @@ import pandas as pd
 from pathlib import Path
 import re
 
-raw_dir = Path(__file__).resolve().parent / "data" / "raw"
+project_dir = Path(__file__).resolve().parent.parent
+raw_dir = project_dir / "data" / "raw"
 files = sorted(raw_dir.glob("*-PM2.5.csv"))
 
 all_data = []
@@ -85,11 +86,6 @@ combined = pd.concat(all_data, ignore_index=True)
 print(combined.shape)
 print(combined.head())
 
-# save cleaned data to the clean folder
-clean_dir = Path(__file__).resolve().parent / "data" / "clean"
-
-output_path = clean_dir / "udaq_pm25_clean.csv"
-combined.to_csv(output_path, index=False)
 
 ###################################################################
 ## Clean station info data
@@ -135,7 +131,7 @@ print(combined.head())
 print("Missing data: ", combined.isna().sum())
 
 # drop rows that have pm25 missing because PM2.5 is the value we need
-combined = combined.dropna(subset="pm25")
+combined = combined.dropna(subset="pm25").copy()
 
 
 # check stations without location information
@@ -143,7 +139,14 @@ print(
     combined.loc[combined["county"].isna(), "station"].unique()
 )
 
+# clean county names using regex, removing double space and word "County"
+combined["county"] = (
+    combined["county"]
+    .str.replace(r"\s+County", "", regex=True)
+    .str.strip()
+)
 
+print(combined["county"].unique())
 # Add county for stations missing from the current directory
 # For additional station info, I looked up: https://air.utah.gov/ceilometer.php 
 # https://air.utah.gov/network/docs/2021AirMonitoringNetworkPlan.pdf?utm_source=chatgpt.com
@@ -167,3 +170,16 @@ combined["station_name"] = combined["station_name"].fillna(
     combined["station"].map(missing_names)
 )
 print("Missing data: ", combined.isna().sum())
+
+# look at the shape of the final dataset
+print("Final shape:", combined.shape)
+
+# check duplicates
+print("Duplicates:", combined.duplicated(
+    subset=["datetime", "year", "station_column"]
+).sum())
+
+# save cleaned data to CSV
+clean_dir = Path(__file__).resolve().parent.parent / "data" / "clean"
+
+combined.to_csv(clean_dir / "udaq_pm25_clean.csv", index=False)
