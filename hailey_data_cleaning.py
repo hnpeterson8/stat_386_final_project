@@ -443,7 +443,7 @@ def add_fire_metrics(
 final_df = add_fire_metrics(
     air_combined,
     fires,
-    fire_name_col="event_type",  # Replace with your fire dataset's name column
+    fire_name_col="IncidentName",  # Replace with your fire dataset's name column
     window_days=7,
     radius_km=100,
 )
@@ -455,3 +455,5 @@ print("Before:", air_combined.shape, "-> After:", final_df.shape)
 
 # 2. Check PM2.5 levels on days WITH vs. WITHOUT a fire within 100 km
 print(final_df.groupby("nearby_fire_flag")["pm25"].describe())
+
+final_df.to_csv("data/clean/final_data.csv")
