@@ -10,7 +10,7 @@ data.groupby("cbsa").nunique()
 data.groupby(["date_local", "parameter"]).nunique()
 # 8390 
 
-data.shape
+#data.shape
 
 data["site_number"].isna().sum()
 
@@ -122,3 +122,159 @@ daily_station = data_clean.groupby(
 
 # save off the daily_station readings
 daily_station.to_csv("data/clean/utah_aqs_2020_2026.csv")
+
+
+air1 = pd.read_csv("data/clean/utah_aqs_2020_2026.csv")
+
+air2 = pd.read_csv("data/clean/udaq_pm25_clean.csv")
+
+fires = pd.read_csv("data/clean/regional_fire_incidents_clean.csv")
+
+## cleaning first to remove rows for time windows that aren't in all 3 datasets
+
+
+
+
+# time window
+start_date = max(
+    air1["date_local"].min(),
+    air2["datetime"].min(),
+    fires["FireDiscoveryDateTime"].min(),
+)
+
+end_date = min(
+    air1["date_local"].max(),
+    air2["datetime"].max(),
+    fires["FireDiscoveryDateTime"].max(),
+)
+
+air1 = air1[air1["date_local"].between(start_date, end_date)].copy()
+air2 = air2[air2["datetime"].between(start_date, end_date)].copy()
+fires = fires[fires["FireDiscoveryDateTime"].between(start_date, end_date)].copy()
+
+# normalize the dates
+air1["date_local"] = pd.to_datetime(
+    air1["date_local"], errors="coerce"
+).dt.normalize()
+
+air2["date_local"] = pd.to_datetime(
+    air2["datetime"], errors="coerce"
+).dt.normalize()
+
+fires["FireDiscoveryDateTime"] = pd.to_datetime(
+    fires["FireDiscoveryDateTime"], errors="coerce"
+).dt.normalize()
+
+# get air1 to wide format
+# combine the two PM2.5 parameter codes in air1 (or keep 88101 primary, 88502 backup)
+param_map = {
+    "PM2.5 - Local Conditions": "pm25",
+    "Acceptable PM2.5 AQI & Speciation Mass": "pm25",
+    "PM10 Total 0-10um STP": "pm10",
+    "Ozone": "ozone",
+}
+air1["pollutant"] = air1["parameter"].map(param_map)
+
+# collapse duplicate POCs / durations and pivot air1 to wide format (1 row = 1 station-day)
+air1_wide = (
+    air1.groupby(
+        [
+            "date_local",
+            "station_id",
+            "fips",
+            "county",
+            "local_site_name",
+            "latitude",
+            "longitude",
+            "pollutant",
+        ],
+        as_index=False,
+        dropna=False,
+    )
+    .agg(arithmetic_mean=("arithmetic_mean", "mean"), aqi=("aqi", "max"))
+    .pivot(
+        index=[
+            "date_local",
+            "station_id",
+            "fips",
+            "county",
+            "local_site_name",
+            "latitude",
+            "longitude",
+        ],
+        columns="pollutant",
+        values=["arithmetic_mean", "aqi"],
+    )
+    .reset_index()
+)
+
+# Flatten column names -> e.g., 'arithmetic_mean_pm25', 'arithmetic_mean_ozone', 'aqi_pm25'
+air1_wide.columns = [
+    f"{col[0]}_{col[1]}" if col[1] else col[0] for col in air1_wide.columns
+]
+
+
+## clean the names of air2 to match things in air1
+name_fixes = {
+    "Copperview": "Copper View",
+    "Rose Park": "ROSE PARK",
+    "Brigham City": "Brigham City #3",
+    "Bountiful #2": "Bountiful Viewmont",
+}
+air2["station_name_clean"] = air2["station_name"].replace(name_fixes)
+
+# map station_id and fips from air1 onto air2
+station_lookup = (
+    air1_wide[["local_site_name", "county", "fips", "station_id"]]
+    .drop_duplicates(subset=["local_site_name", "county"])
+    .assign(
+        name_key=lambda d: d["local_site_name"].str.strip().str.lower(),
+        county_key=lambda d: d["county"].str.strip().str.lower(),
+    )
+)
+
+air2 = (
+    air2.assign(
+        name_key=lambda d: d["station_name_clean"].str.strip().str.lower(),
+        county_key=lambda d: d["county"].str.strip().str.lower(),
+    )
+    .merge(
+        station_lookup[["name_key", "county_key", "station_id", "fips"]],
+        on=["name_key", "county_key"],
+        how="left",
+    )
+    .drop(columns=["name_key", "county_key"])
+)
+
+# for the 3 stations only in air2 (Magna, Air Monitoring Center, ZZ),
+# use their cleaned station_name as a fallback ID so they don't merge on NaN
+air2["station_id"] = air2["station_id"].fillna(air2["station_name_clean"])
+
+# outer merge on ['date_local', 'station_id']
+# matching stations get combined side-by-side; unique stations get stacked
+air_combined = pd.merge(
+    air1_wide,
+    air2,
+    on=["date_local", "station_id"],
+    how="outer",
+    suffixes=("_air1", "_air2"),
+)
+
+# clean up duplicate county columns
+air_combined["county"] = air_combined["county_air1"].combine_first(air_combined["county_air2"])
+air_combined["fips"] = air_combined["fips_air1"].combine_first(air_combined["fips_air2"])
+air_combined["pm25"] = air_combined["arithmetic_mean_pm25"].combine_first(
+    air_combined["pm25"]
+)
+# drop the unused columns
+air_combined = air_combined.drop(
+    columns=[
+        "arithmetic_mean_pm25",
+        "pm25_col_in_air2",
+        "county_air1",
+        "county_air2",
+        "fips_air1",
+        "fips_air2",
+    ],
+    errors="ignore",
+)

@@ -100,6 +100,7 @@ def fetch_utah_aqs_daily(
     return pd.concat(all_years, ignore_index=True)
 
 def main():
+    # for the python package just grab through 2024!!!
     utah_air_df = fetch_utah_aqs_daily(2020, 2026) 
     utah_air_df.to_csv("data/raw/utah_aqs_2020_2026.csv", index = False)
 
