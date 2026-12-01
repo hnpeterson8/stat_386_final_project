@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 
 data = pd.read_csv("data/raw/utah_aqs_2020_2026.csv")
 
@@ -161,9 +162,12 @@ air2["date_local"] = pd.to_datetime(
     air2["datetime"], errors="coerce"
 ).dt.normalize()
 
-fires["FireDiscoveryDateTime"] = pd.to_datetime(
-    fires["FireDiscoveryDateTime"], errors="coerce"
-).dt.normalize()
+fires["discovery_date"] = (
+    pd.to_datetime(
+    fires["FireDiscoveryDateTime"], errors="coerce")
+    .dt.tz_localize(None)
+    .dt.normalize()
+)
 
 # get air1 to wide format
 # combine the two PM2.5 parameter codes in air1 (or keep 88101 primary, 88502 backup)
@@ -250,11 +254,18 @@ air2 = (
 # use their cleaned station_name as a fallback ID so they don't merge on NaN
 air2["station_id"] = air2["station_id"].fillna(air2["station_name_clean"])
 
+# get rid of hourly readings
+air2_daily = air2.groupby(
+    ["date_local", "station_id", "station_name_clean", "county", "fips"],
+    as_index=False,
+    dropna=False,
+).agg(pm25=("pm25", "mean"))
+
 # outer merge on ['date_local', 'station_id']
 # matching stations get combined side-by-side; unique stations get stacked
 air_combined = pd.merge(
     air1_wide,
-    air2,
+    air2_daily,
     on=["date_local", "station_id"],
     how="outer",
     suffixes=("_air1", "_air2"),
@@ -278,3 +289,169 @@ air_combined = air_combined.drop(
     ],
     errors="ignore",
 )
+
+
+### now we want to try and get fire data incorporated
+# first make sure that the latitude and longitude are numeric
+fires["latitude"] = pd.to_numeric(fires["InitialLatitude"], errors="coerce")
+fires["longitude"] = pd.to_numeric(fires["InitialLongitude"], errors="coerce")
+
+## seeing how many of our combined data has missing longitude and latitude and if it is localized to a specific monitor
+mask = air_combined["longitude"].isna() | air_combined["latitude"].isna()
+
+print(
+    air_combined[mask]
+    .groupby(["station_id", "county", "local_site_name"], dropna=False)
+    .size()
+    .reset_index(name="missing_coord_rows")
+)
+
+print(
+    air_combined
+    .groupby(["station_id", "county", "local_site_name"], dropna = False)
+    .size()
+    .reset_index(name = "total rows")
+)
+
+coord_check = air_combined.groupby("station_id", dropna=False).agg(
+    total_rows=("date_local", "size"),
+    valid_lat=("latitude", "count"),
+    missing_lat=("latitude", lambda s: s.isna().sum()),
+)
+
+# Show only stations that have at least one missing coordinate
+print(coord_check[coord_check["missing_lat"] > 0])
+
+for col in ["latitude", "longitude", "local_site_name"]:
+    air_combined[col] = air_combined.groupby("station_id")[col].transform("first")
+
+## ZZ station is a test station so we can remove it
+air_combined = air_combined[air_combined["station_id"] != "ZZ"]
+
+## add in coordinates for Magna, Salt Lake City/AMC
+# Magna: 40.7091, -112.1016
+# Air Monitoring Center (AMC): 40.7364, -111.8722
+air_combined.loc[
+    air_combined["station_id"] == "Magna", ["latitude", "longitude"]
+] = [40.7091, -112.1016]
+
+air_combined.loc[
+    air_combined["station_id"] == "Air Monitoring Center",
+    ["latitude", "longitude"],
+] = [40.7364, -111.8722]
+
+## adding in the event type marker
+epa_events = (
+    air1.groupby(["date_local", "station_id"], as_index=False)
+    .agg(
+        event_type=("event_type", "first"),
+        epa_event_flag=(
+            "event_type",
+            lambda s: s.notna().any() and (s != "No Events").any(),
+        ),
+    )
+)
+
+# 2. Left-join onto air_combined (air2 rows will simply get NaN / False)
+air_combined = pd.merge(
+    air_combined,
+    epa_events,
+    on=["date_local", "station_id"],
+    how="left",
+)
+air_combined["epa_event_flag"] = air_combined["epa_event_flag"].fillna(False)
+
+## actually start adding in the fire data
+def haversine_km(lat1, lon1, lat2, lon2):
+    """Calculate great-circle distance in kilometers between lat/lon points."""
+    r = 6371.0
+    phi1, phi2 = np.radians(lat1), np.radians(lat2)
+    dphi = np.radians(lat2 - lat1)
+    dlambda = np.radians(lon2 - lon1)
+
+    a = (
+        np.sin(dphi / 2.0) ** 2
+        + np.cos(phi1) * np.cos(phi2) * np.sin(dlambda / 2.0) ** 2
+    )
+    return 2 * r * np.arcsin(np.sqrt(a))
+
+
+def add_fire_metrics(
+    air_df,
+    fires_df,
+    fire_name_col="IncidentName",  # Update if your fire name column is named differently
+    window_days=7,
+    radius_km=100,
+):
+    """Attach nearest fire distance, name, and nearby fire count to each station-day."""
+    air = air_df.copy()
+    air["date_local"] = pd.to_datetime(air["date_local"]).dt.normalize()
+
+    fires_clean = fires_df.dropna(
+        subset=["discovery_date", "latitude", "longitude"]
+    ).copy()
+
+    # Sort by date_local so the groupby loop aligns row-for-row
+    air = air.sort_values("date_local").reset_index(drop=True)
+
+    nearest_km = []
+    nearest_name = []
+    fires_nearby_count = []
+
+    for current_date, group in air.groupby("date_local", sort=False):
+        # Active fires: discovered within the last `window_days` up to `current_date`
+        active = fires_clean[
+            (fires_clean["discovery_date"] <= current_date)
+            & (
+                fires_clean["discovery_date"]
+                >= current_date - pd.Timedelta(days=window_days)
+            )
+        ]
+
+        if active.empty or group["latitude"].isna().all():
+            nearest_km.extend([np.nan] * len(group))
+            nearest_name.extend([None] * len(group))
+            fires_nearby_count.extend([0] * len(group))
+            continue
+
+        # Vectorized distance matrix: (stations on current_date) x (active fires)
+        s_lat = group["latitude"].to_numpy()[:, None]
+        s_lon = group["longitude"].to_numpy()[:, None]
+        f_lat = active["latitude"].to_numpy()[None, :]
+        f_lon = active["longitude"].to_numpy()[None, :]
+
+        dists = haversine_km(s_lat, s_lon, f_lat, f_lon)
+
+        min_idx = np.argmin(dists, axis=1)
+        min_dist = dists[np.arange(len(group)), min_idx]
+        count_within = (dists <= radius_km).sum(axis=1)
+        names = active[fire_name_col].to_numpy()[min_idx]
+
+        nearest_km.extend(min_dist)
+        nearest_name.extend(names)
+        fires_nearby_count.extend(count_within)
+
+    air["nearest_fire_km"] = nearest_km
+    air["nearest_fire_name"] = nearest_name
+    air["fires_within_100km"] = fires_nearby_count
+    air["nearby_fire_flag"] = air["fires_within_100km"] > 0
+
+    return air
+
+
+# Apply to your combined air quality table
+final_df = add_fire_metrics(
+    air_combined,
+    fires,
+    fire_name_col="event_type",  # Replace with your fire dataset's name column
+    window_days=7,
+    radius_km=100,
+)
+
+
+# check
+# 1. Row count should be identical before and after adding fire metrics
+print("Before:", air_combined.shape, "-> After:", final_df.shape)
+
+# 2. Check PM2.5 levels on days WITH vs. WITHOUT a fire within 100 km
+print(final_df.groupby("nearby_fire_flag")["pm25"].describe())
