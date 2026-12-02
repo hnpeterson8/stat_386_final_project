@@ -1,103 +1,39 @@
+"""Download regional WFIGS fire-incident records as a CSV.
+
+This module intentionally downloads incident attributes only. It does not
+request or save fire-perimeter geometries.
+"""
+
+from __future__ import annotations
+
 from pathlib import Path
-import json
+from typing import Iterable
+
 import pandas as pd
 import requests
 
-# WFIGS ArcGIS REST services
+
 INCIDENT_QUERY_URL = (
     "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/"
     "InFORM_FireOccurrence_Public/FeatureServer/0/query"
 )
 
-PERIMETER_QUERY_URL = (
-    "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/"
-    "WFIGS_Interagency_Perimeters/FeatureServer/0/query"
-)
-
-# State FIPS codes
-STATE_FIPS = {
-    "California": "06",
-    "Arizona": "04",
-    "Nevada": "32",
-    "Wyoming": "56",
-    "Idaho": "16",
-    "Colorado": "08",
-    "Utah": "49",
+STATE_CODES = {
+    "Arizona": "US-AZ",
+    "California": "US-CA",
+    "Colorado": "US-CO",
+    "Idaho": "US-ID",
+    "New Mexico": "US-NM",
+    "Nevada": "US-NV",
+    "Utah": "US-UT",
+    "Wyoming": "US-WY",
 }
 
-STATE_BOXES = {
-    "California": (-124.5, 32.4, -114.1, 42.1),
-    "Arizona": (-114.9, 31.2, -109.0, 37.1),
-    "Nevada": (-120.1, 35.0, -114.0, 42.1),
-    "Wyoming": (-111.1, 40.9, -104.0, 45.1),
-    "Idaho": (-117.3, 41.9, -111.0, 49.1),
-    "Colorado": (-109.1, 36.9, -102.0, 41.1),
-    "Utah": (-114.1, 36.9, -109.0, 42.1),
-}
+# Keep the states used by the earlier regional collection script. Pass a
+# different list to pull_incidents() to change the region for a project.
+DEFAULT_STATES = tuple(STATE_CODES)
 
-# Create output files
-incident_file = Path("data/raw/regional_fire_incidents_raw.csv")
-perimeter_file = Path("data/raw/regional_fire_perimeters_raw.geojson")
-
-page_size = 1000
-session = requests.Session()
-
-def has_state_fips(value):
-    """Return true if county FIPS code is Utah or nearby state"""
-    if value is None or pd.isna(value):
-        return False
-
-    fips = str(value).strip()
-
-    if fips.endswith(".0"):
-        fips = fips[:-2]
-
-    fips = fips.zfill(5)
-    return fips[:2] in STATE_FIPS.values()
-
-def get_pages(query_url, bbox, out_fields, return_geo, output_format="json"):
-    """Request matching features in batches"""
-    xmin, ymin, xmax, ymax = bbox
-    offset = 0
-
-    while True:
-        params = {
-            "geometry": json.dumps({
-            "xmin": xmin,
-            "ymin": ymin,
-            "xmax": xmax,
-            "ymax": ymax,
-        }),
-        "geometryType": "esriGeometryEnvelope",
-        "inSR": 4326,
-        "spatialRel": "esriSpatialRelIntersects",
-        "outFields": out_fields,
-        "returnGeometry": str(return_geo).lower(),
-        "outSR": 4326,
-        "orderByFields": "OBJECTID ASC",
-        "resultOffset": offset,
-        "resultRecordCount": page_size,
-        "f": output_format,
-        }
-
-        response = session.get(query_url, params=params, timeout=60)
-        response.raise_for_status()
-        result = response.json()
-
-        if "error" in result:
-            raise RuntimeError(result["error"])
-
-        features = result.get("features", [])
-        if not features:
-            break
-
-        yield features
-        offset += len(features)
-
-        if len(features) < page_size:
-            break
-
-incident_fields = ",".join([
+INCIDENT_FIELDS = (
     "OBJECTID",
     "FORID",
     "IncidentName",
@@ -112,95 +48,173 @@ incident_fields = ",".join([
     "POOFips",
     "POOState",
     "POOCounty",
-])
+)
 
-Path(incident_file).unlink(missing_ok=True)
-seen_incident_ids = set()
+DEFAULT_PAGE_SIZE = 1000
+MAX_PAGE_SIZE = 2000
 
-# for state_name, bbox in STATE_BOXES.items():
-#     print(f"Requesting incident records near {state_name}...")
 
-#     for page in get_pages(
-#         query_url=INCIDENT_QUERY_URL,
-#         bbox=bbox,
-#         out_fields=incident_fields,
-#         return_geo=False,
-#     ):
-#         rows = []
+def _project_root(project_root: str | Path | None = None) -> Path:
+    """Return the project root, defaulting to the directory containing this file."""
+    return Path(project_root).expanduser().resolve() if project_root else Path(__file__).resolve().parent.parent
 
-#         for feature in page:
-#             attributes = feature.get("attributes", {})
-#             object_id = attributes.get("OBJECTID")
 
-#             # Bounding boxes overlap, so avoid writing the same record twice.
-#             if object_id in seen_incident_ids:
-#                 continue
-#             seen_incident_ids.add(object_id)
+def _state_codes(states: Iterable[str] | str | None) -> list[str] | None:
+    """Convert state names/codes to the POOState values used by WFIGS."""
+    if states is None:
+        return None
+    if isinstance(states, str):
+        states = [states]
 
-#             if has_state_fips(attributes.get("POOFips")):
-#                 rows.append(attributes)
+    by_name = {name.casefold(): code for name, code in STATE_CODES.items()}
+    by_code = {code.casefold(): code for code in STATE_CODES.values()}
+    by_code.update({code[-2:].casefold(): code for code in STATE_CODES.values()})
+    codes = []
+    for state in states:
+        key = str(state).strip().casefold()
+        code = by_name.get(key, by_code.get(key))
+        if code is None:
+            valid = ", ".join(STATE_CODES)
+            raise ValueError(f"Unknown state {state!r}. Use a state name or one of: {valid}.")
+        if code not in codes:
+            codes.append(code)
+    if not codes:
+        raise ValueError("states cannot be an empty collection; use None for all states.")
+    return codes
 
-#         if rows:
-#             pd.DataFrame(rows).to_csv(
-#                 incident_file,
-#                 mode="a",
-#                 header=not incident_file.exists(),
-#                 index=False,
-#             )
 
-# print(f"Saved incident records to {incident_file}")
+def _where_clause(states: list[str] | None) -> str:
+    """Build a fixed, safely quoted ArcGIS SQL state filter."""
+    if states is None:
+        return "1=1"
+    quoted_codes = ", ".join(f"'{code}'" for code in states)
+    return f"POOState IN ({quoted_codes})"
 
-perimeter_fields = ",".join([
-    "OBJECTID",
-    "poly_IncidentName",
-    "poly_IRWINID",
-    "poly_FORID",
-    "poly_Acres_AutoCalc",
-    "poly_GISAcres",
-    "attr_POOFips",
-    "attr_POOState",
-    "attr_FireDiscoveryDateTime",
-    "attr_ContainmentDateTime",
-    "attr_FinalAcres",
-    "attr_IncidentName",
-    "attr_IrwinID",
-])
 
-Path(perimeter_file).unlink(missing_ok=True)
-seen_perimeter_ids = set()
-first_feature = True
+def _request_page(
+    session: requests.Session,
+    *,
+    states: list[str] | None,
+    offset: int,
+    page_size: int,
+    timeout: int,
+) -> dict:
+    params = {
+        "where": _where_clause(states),
+        "outFields": ",".join(INCIDENT_FIELDS),
+        "returnGeometry": "false",
+        "orderByFields": "OBJECTID ASC",
+        "resultOffset": offset,
+        "resultRecordCount": page_size,
+        "f": "json",
+    }
+    response = session.get(INCIDENT_QUERY_URL, params=params, timeout=timeout)
+    response.raise_for_status()
+    result = response.json()
+    if "error" in result:
+        raise RuntimeError(f"WFIGS query failed: {result['error']}")
+    return result
 
-with open(perimeter_file, "w", encoding="utf-8") as output_file:
-    output_file.write('{"type": "FeatureCollection", "features": [')
 
-    for state_name, bbox in STATE_BOXES.items():
-        print(f"Requesting perimeters near {state_name}...")
+def fetch_incidents(
+    states: Iterable[str] | str | None = DEFAULT_STATES,
+    *,
+    page_size: int = DEFAULT_PAGE_SIZE,
+    timeout: int = 60,
+    session: requests.Session | None = None,
+    verbose: bool = True,
+) -> pd.DataFrame:
+    """Fetch incident attributes for selected states and return a DataFrame.
 
-        for page in get_pages(
-            query_url=PERIMETER_QUERY_URL,
-            bbox=bbox,
-            out_fields=perimeter_fields,
-            return_geo=True,
-            output_format="geojson",
-        ):
-            for feature in page:
-                properties = feature.get("properties", {})
-                object_id = properties.get("OBJECTID")
+    ``states`` accepts state names (for example ``"Utah"``) or WFIGS codes
+    (for example ``"US-UT"``). Use ``None`` to query all states. The API call
+    uses server-side state filtering and paginates results without requesting
+    any geometry.
+    """
+    if not 1 <= page_size <= MAX_PAGE_SIZE:
+        raise ValueError(f"page_size must be between 1 and {MAX_PAGE_SIZE}.")
 
-                # Bounding boxes overlap, so avoid writing duplicates.
-                if object_id in seen_perimeter_ids:
+    selected_states = _state_codes(states)
+    request_session = session or requests.Session()
+    rows: list[dict] = []
+    seen_ids: set[object] = set()
+    offset = 0
+    page_number = 0
+
+    while True:
+        result = _request_page(
+            request_session,
+            states=selected_states,
+            offset=offset,
+            page_size=page_size,
+            timeout=timeout,
+        )
+        features = result.get("features", [])
+        if not features:
+            break
+
+        page_number += 1
+        for feature in features:
+            attributes = feature.get("attributes", {})
+            object_id = attributes.get("OBJECTID")
+            if object_id is not None:
+                if object_id in seen_ids:
                     continue
-                seen_perimeter_ids.add(object_id)
+                seen_ids.add(object_id)
+            rows.append(attributes)
 
-                if not has_state_fips(properties.get("attr_POOFips")):
-                    continue
+        if verbose:
+            print(f"Downloaded page {page_number}: {len(features)} records")
 
-                if not first_feature:
-                    output_file.write(",")
+        offset += len(features)
+        if len(features) < page_size and not result.get("exceededTransferLimit", False):
+            break
 
-                json.dump(feature, output_file)
-                first_feature = False
+    incidents = pd.DataFrame(rows, columns=INCIDENT_FIELDS)
+    if verbose:
+        state_label = ", ".join(selected_states) if selected_states else "all states"
+        print(f"Downloaded {len(incidents):,} incidents for {state_label}.")
+    return incidents
 
-    output_file.write("]}")
 
-print(f"Saved perimeter records to {perimeter_file}")
+def pull_incidents(
+    states: Iterable[str] | str | None = DEFAULT_STATES,
+    *,
+    output_path: str | Path | None = None,
+    project_root: str | Path | None = None,
+    page_size: int = DEFAULT_PAGE_SIZE,
+    timeout: int = 60,
+    session: requests.Session | None = None,
+    verbose: bool = True,
+) -> pd.DataFrame:
+    """Fetch incidents and overwrite the raw CSV after a successful download.
+
+    By default, writes ``data/raw/regional_fire_incidents_raw.csv`` beneath
+    ``project_root`` (or beside this module's project directory). The existing
+    file is left untouched if the API request fails before the download ends.
+    """
+    incidents = fetch_incidents(
+        states=states,
+        page_size=page_size,
+        timeout=timeout,
+        session=session,
+        verbose=verbose,
+    )
+
+    destination = (
+        Path(output_path).expanduser().resolve()
+        if output_path is not None
+        else _project_root(project_root) / "data" / "raw" / "regional_fire_incidents_raw.csv"
+    )
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = destination.with_name(destination.name + ".tmp")
+    incidents.to_csv(temporary_path, index=False)
+    temporary_path.replace(destination)
+
+    if verbose:
+        print(f"Saved raw incidents to {destination}")
+    return incidents
+
+
+if __name__ == "__main__":
+    pull_incidents()

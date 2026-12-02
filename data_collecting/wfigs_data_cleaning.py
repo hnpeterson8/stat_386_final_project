@@ -1,167 +1,195 @@
+"""Clean WFIGS fire incidents and add fields useful for data merges."""
+
+from __future__ import annotations
+
+import re
 from pathlib import Path
-import json
+from typing import Iterable
+
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-RAW_DIR = PROJECT_ROOT / "data" / "raw"
-CLEAN_DIR = PROJECT_ROOT / "data" / "clean"
-CLEAN_DIR.mkdir(parents=True, exist_ok=True)
+STATE_CODES = {
+    "Arizona": "US-AZ",
+    "California": "US-CA",
+    "Colorado": "US-CO",
+    "Idaho": "US-ID",
+    "New Mexico": "US-NM",
+    "Nevada": "US-NV",
+    "Utah": "US-UT",
+    "Wyoming": "US-WY",
+}
 
-INCIDENTS_RAW = RAW_DIR / "regional_fire_incidents_raw.csv"
-PERIMETERS_RAW = RAW_DIR / "regional_fire_perimeters_raw.geojson"
+DEFAULT_CUTOFF_DATE = "2020-01-01"
+PERIMETER_ONLY_COLUMNS = [
+    "perimeter_feature_count",
+    "largest_perimeter_acres",
+    "matched_to_perimeter",
+]
 
-INCIDENTS_CLEAN = CLEAN_DIR / "regional_fire_incidents_clean.csv"
-PERIMETERS_CLEAN = CLEAN_DIR / "regional_fire_perimeters_clean.geojson"
 
-CUTOFF_DATE = pd.Timestamp("2020-01-01", tz="UTC")
+def _project_root(project_root: str | Path | None = None) -> Path:
+    """Return the project root, defaulting to the directory containing this file."""
+    return Path(project_root).expanduser().resolve() if project_root else Path(__file__).resolve().parent.parent
 
-def parse_arcgis_dates(values):
-    """Convert ArcGIS millisecond timestamps, or date strings, to UTC datetimes."""
+
+def parse_arcgis_dates(values: pd.Series) -> pd.Series:
+    """Parse ArcGIS millisecond timestamps and ISO date strings as UTC."""
+    values = pd.Series(values, index=values.index)
     numeric_values = pd.to_numeric(values, errors="coerce")
-    dates = pd.to_datetime(
+    numeric_dates = pd.to_datetime(
         numeric_values,
         unit="ms",
         utc=True,
         errors="coerce",
     )
 
-    # Also handle any values that were stored as date strings.
     string_values = values.where(numeric_values.isna())
     string_dates = pd.to_datetime(string_values, utc=True, errors="coerce")
+    return numeric_dates.fillna(string_dates)
 
-    return dates.fillna(string_dates)
 
-def normalize_id(value):
-    """Normalize IDs so braces and letter case don't prevent a match."""
+def normalize_county_fips(value: object) -> object:
+    """Return a five-character county FIPS code, preserving leading zeros."""
     if pd.isna(value):
         return pd.NA
 
-    return str(value).strip().strip("{}").lower()
-
-# Clean Incident
-
-incidents = pd.read_csv(INCIDENTS_RAW)
-
-# Remove duplicate records while retaining rows with missing FORID values.
-if "OBJECTID" in incidents.columns:
-    incidents = incidents.drop_duplicates(subset="OBJECTID")
-
-incidents["FireDiscoveryDateTime"] = parse_arcgis_dates(
-    incidents["FireDiscoveryDateTime"]
-)
-
-# Keep only incidents with a known discovery date on or after 2020-01-01.
-incidents = incidents[
-    incidents["FireDiscoveryDateTime"].ge(CUTOFF_DATE)
-].copy()
-
-incidents = incidents[
-    incidents["IncidentTypeCategory"] == "WF"
-].copy()
-
-incidents["FinalAcres"] = pd.to_numeric(
-    incidents["FinalAcres"],
-    errors="coerce",
-)
-
-incidents["_join_id"] = incidents["FORID"].map(normalize_id)
+    text = str(value).strip()
+    if text.endswith(".0"):
+        text = text[:-2]
+    digits = re.sub(r"\D", "", text)
+    if not digits or len(digits) > 5:
+        return pd.NA
+    return digits.zfill(5)
 
 
+def _state_codes(states: Iterable[str] | str | None) -> list[str] | None:
+    """Convert state names/codes to WFIGS state codes for optional filtering."""
+    if states is None:
+        return None
+    if isinstance(states, str):
+        states = [states]
+    by_name = {name.casefold(): code for name, code in STATE_CODES.items()}
+    by_code = {code.casefold(): code for code in STATE_CODES.values()}
+    by_code.update({code[-2:].casefold(): code for code in STATE_CODES.values()})
+    codes = []
+    for state in states:
+        key = str(state).strip().casefold()
+        code = by_name.get(key, by_code.get(key))
+        if code is None:
+            raise ValueError(f"Unknown state {state!r}. Use one of: {', '.join(STATE_CODES)}.")
+        if code not in codes:
+            codes.append(code)
+    if not codes:
+        raise ValueError("states cannot be an empty collection; use None for no state filter.")
+    return codes
 
-# Clean perimeter
-with PERIMETERS_RAW.open(encoding="utf-8") as file:
-    perimeter_collection = json.load(file)
 
-perimeter_features = perimeter_collection.get("features", [])
-perimeter_rows = [
-    feature.get("properties", {})
-    for feature in perimeter_features
-]
+def clean_incidents(
+    input_path: str | Path | None = None,
+    output_path: str | Path | None = None,
+    *,
+    project_root: str | Path | None = None,
+    cutoff_date: str | pd.Timestamp = DEFAULT_CUTOFF_DATE,
+    states: Iterable[str] | str | None = None,
+    categories: Iterable[str] | str | None = ("WF",),
+    verbose: bool = True,
+) -> pd.DataFrame:
+    """Clean incident rows and overwrite the cleaned incident CSV.
 
-perimeters = pd.DataFrame(perimeter_rows)
+    The defaults keep wildfires discovered on or after 2020-01-01, matching
+    the previous cleaning workflow. Pass ``categories=None`` to keep all
+    incident categories, or ``states`` to limit the output to selected states.
+    Adds ``county_fips``, ``state_fips``, and ``fire_date`` for easier joins.
+    ``fire_date`` is the UTC calendar date of ``FireDiscoveryDateTime``.
+    """
+    root = _project_root(project_root)
+    source = (
+        Path(input_path).expanduser().resolve()
+        if input_path is not None
+        else root / "data" / "raw" / "regional_fire_incidents_raw.csv"
+    )
+    destination = (
+        Path(output_path).expanduser().resolve()
+        if output_path is not None
+        else root / "data" / "clean" / "regional_fire_incidents_clean.csv"
+    )
+    if not source.exists():
+        raise FileNotFoundError(
+            f"Raw incident file not found: {source}. Run data_pulling.pull_incidents() first."
+        )
 
-if "poly_FORID" not in perimeters.columns:
-    raise ValueError(
-        "The raw perimeter file has no poly_FORID field. "
-        "Add 'poly_FORID' to the perimeter_fields in the collection script "
-        "and recollect the perimeter data."
+    incidents = pd.read_csv(
+        source,
+        dtype={"FORID": "string", "POOFips": "string", "POOState": "string"},
+    )
+    required_columns = {
+        "FireDiscoveryDateTime",
+        "IncidentTypeCategory",
+        "POOFips",
+    }
+    missing_columns = sorted(required_columns.difference(incidents.columns))
+    if missing_columns:
+        raise ValueError(f"Raw incident file is missing required columns: {missing_columns}")
+
+    if "OBJECTID" in incidents.columns:
+        incidents = incidents.drop_duplicates(subset="OBJECTID", keep="first")
+
+    incidents["FireDiscoveryDateTime"] = parse_arcgis_dates(
+        incidents["FireDiscoveryDateTime"]
+    )
+    cutoff = pd.Timestamp(cutoff_date)
+    if cutoff.tzinfo is None:
+        cutoff = cutoff.tz_localize("UTC")
+    else:
+        cutoff = cutoff.tz_convert("UTC")
+
+    incidents = incidents.loc[
+        incidents["FireDiscoveryDateTime"].notna()
+        & incidents["FireDiscoveryDateTime"].ge(cutoff)
+    ].copy()
+
+    if categories is not None:
+        if isinstance(categories, str):
+            categories = [categories]
+        allowed_categories = {str(category).strip().upper() for category in categories}
+        category_values = incidents["IncidentTypeCategory"].astype("string").str.strip().str.upper()
+        incidents = incidents.loc[category_values.isin(allowed_categories)].copy()
+
+    if "FinalAcres" in incidents.columns:
+        incidents["FinalAcres"] = pd.to_numeric(incidents["FinalAcres"], errors="coerce")
+
+    incidents["county_fips"] = incidents["POOFips"].map(normalize_county_fips).astype("string")
+    incidents["state_fips"] = incidents["county_fips"].str[:2].astype("string")
+    incidents["fire_date"] = (
+        incidents["FireDiscoveryDateTime"].dt.strftime("%Y-%m-%d").astype("string")
     )
 
-# Remove duplicate perimeter records.
-if "OBJECTID" in perimeters.columns:
-    perimeters = perimeters.drop_duplicates(subset="OBJECTID")
+    selected_states = _state_codes(states)
+    if selected_states is not None:
+        incidents = incidents.loc[incidents["POOState"].isin(selected_states)].copy()
 
-perimeters["attr_FireDiscoveryDateTime"] = parse_arcgis_dates(
-    perimeters["attr_FireDiscoveryDateTime"]
-)
-
-# Keep perimeter records for fires discovered on or after 2020-01-01.
-perimeters = perimeters[
-    perimeters["attr_FireDiscoveryDateTime"].ge(CUTOFF_DATE)
-].copy()
-
-if "poly_Acres_AutoCalc" in perimeters.columns:
-    perimeters["poly_Acres_AutoCalc"] = pd.to_numeric(
-        perimeters["poly_Acres_AutoCalc"],
-        errors="coerce",
+    # These columns came from the old perimeter join. Remove them rather than
+    # leaving misleading empty values in an incidents-only output.
+    incidents = incidents.drop(
+        columns=[column for column in PERIMETER_ONLY_COLUMNS if column in incidents.columns]
     )
+    incidents = incidents.drop(columns=["_join_id"], errors="ignore")
 
-perimeters["_join_id"] = perimeters["poly_FORID"].map(normalize_id)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = destination.with_name(destination.name + ".tmp")
+    incidents.to_csv(temporary_path, index=False)
+    temporary_path.replace(destination)
 
+    if verbose:
+        print(f"Saved cleaned incidents to {destination}")
+        print(f"Incident rows: {len(incidents):,}")
+        if "POOState" in incidents.columns:
+            print("Rows by state:")
+            print(incidents["POOState"].value_counts(dropna=False).sort_index().to_string())
+    return incidents
 
-# Summarize perimeters by FORID so multiple perimeter features don't
-# multiply incident rows in the CSV.
-matched_perimeters = perimeters.dropna(subset=["_join_id"])
+if __name__ == "__main__":
+    clean_incidents()
 
-perimeter_summary = matched_perimeters.groupby("_join_id").agg(
-    perimeter_feature_count=("OBJECTID", "count"),
-    largest_perimeter_acres=("poly_Acres_AutoCalc", "max"),
-)
-
-incidents = incidents.merge(
-    perimeter_summary,
-    how="left",
-    left_on="_join_id",
-    right_index=True,
-)
-
-incidents["perimeter_feature_count"] = (
-    incidents["perimeter_feature_count"]
-    .fillna(0)
-    .astype(int)
-)
-
-incidents["matched_to_perimeter"] = incidents["perimeter_feature_count"] > 0
-
-# Keep the incident ID even when no perimeter matches.
-incidents = incidents.drop(columns="_join_id")
-incidents.to_csv(INCIDENTS_CLEAN, index=False)
-
-
-
-# Join and Save cleaned data
-clean_features = []
-
-for feature in perimeter_features:
-    properties = feature.get("properties", {})
-    discovery_date = parse_arcgis_dates(
-        pd.Series([properties.get("attr_FireDiscoveryDateTime")])
-    ).iloc[0]
-
-    if pd.notna(discovery_date) and discovery_date >= CUTOFF_DATE:
-        clean_features.append(feature)
-
-clean_collection = {
-    "type": "FeatureCollection",
-    "features": clean_features,
-}
-
-with PERIMETERS_CLEAN.open("w", encoding="utf-8") as file:
-    json.dump(clean_collection, file)
-
-print(f"Saved cleaned incidents: {INCIDENTS_CLEAN}")
-print(f"Incident rows: {len(incidents)}")
-print(f"Matched to a perimeter: {incidents['matched_to_perimeter'].sum()}")
-print(f"Saved cleaned perimeter GeoJSON: {PERIMETERS_CLEAN}")
-print(f"Perimeter features: {len(clean_features)}")
+    
