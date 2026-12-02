@@ -5,5 +5,12 @@
     "title": "How Fires Impact Air Quality",
     "section": "",
     "text": "Final Report\nHow to get the data How to use the package Findings"
+  },
+  {
+    "objectID": "documentation.html",
+    "href": "documentation.html",
+    "title": "Package Documentation",
+    "section": "",
+    "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset"
   }
 ]
