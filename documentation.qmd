@@ -22,16 +22,24 @@ Below are the list of functions available in the package
 
 ## fetch_utah_aqs_daily
 
+
 ## clean_aqs_daily
+
 
 ## pivot_aqs_wide
 
+
 ## clean_and_merge_air
+
 
 ## clean_fires
 
+
 ## haversine_km
+
 
 ## add_fire_metrics
 
+
 ## build_final_dataset
+
