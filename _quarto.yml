@@ -1,0 +1,19 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Fires' Impact on Air Quality"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Final Report
+      - href: documentation.qmd
+        text: Package Documentation
+      - href: streamlit.qmd
+        text: Streamlit App
+
+format:
+  html:
+    theme: cosmo
+    toc: true
