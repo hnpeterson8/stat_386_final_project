@@ -1,0 +1,20 @@
+# Quarto
+/.quarto/
+**/*.quarto_ipynb
+*_cache/
+*_files/
+dist/
+/_site/
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/

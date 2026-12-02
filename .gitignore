@@ -2,3 +2,5 @@
 .env
 data/raw/
 data/clean/*.geojson
+dist/
+__pycache__/
