@@ -2,5 +2,7 @@
 .env
 data/raw/
 data/clean/*.geojson
+dist/
+__pycache__/
 /.quarto/
 **/*.quarto_ipynb
