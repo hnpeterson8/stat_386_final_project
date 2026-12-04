@@ -2,7 +2,11 @@
 .env
 data/raw/
 data/clean/*.geojson
+data/clean/regional_fire_incidents_clean.csv
+data/clean/udaq_pm25_clean.csv
+data/clean/utah_aqs_2020_2026.csv
 dist/
 __pycache__/
 /.quarto/
 **/*.quarto_ipynb
+
