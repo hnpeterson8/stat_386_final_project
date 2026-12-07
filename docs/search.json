@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "How Fires Impact Air Quality",
     "section": "",
-    "text": "Final Report\nHow to get the data How to use the package Findings"
+    "text": "How to get the data How to use the package Findings"
   },
   {
     "objectID": "documentation.html",
@@ -12,5 +12,131 @@
     "title": "Package Documentation",
     "section": "",
     "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset"
+  },
+  {
+    "objectID": "index.html#motivation",
+    "href": "index.html#motivation",
+    "title": "How Fires Impact Air Quality",
+    "section": "Motivation",
+    "text": "Motivation"
+  },
+  {
+    "objectID": "index.html#research-questions",
+    "href": "index.html#research-questions",
+    "title": "How Fires Impact Air Quality",
+    "section": "Research Questions",
+    "text": "Research Questions\nHow does forest fires affect air pollution rate over time in Utah? # Data Collection"
+  },
+  {
+    "objectID": "index.html#epa-air-quality-data",
+    "href": "index.html#epa-air-quality-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "EPA Air Quality Data",
+    "text": "EPA Air Quality Data"
+  },
+  {
+    "objectID": "index.html#udaq-air-quality-data",
+    "href": "index.html#udaq-air-quality-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "UDAQ Air Quality Data",
+    "text": "UDAQ Air Quality Data"
+  },
+  {
+    "objectID": "index.html#wfigs-wildfire-data",
+    "href": "index.html#wfigs-wildfire-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "WFIGS Wildfire Data",
+    "text": "WFIGS Wildfire Data"
+  },
+  {
+    "objectID": "index.html#missing-values",
+    "href": "index.html#missing-values",
+    "title": "How Fires Impact Air Quality",
+    "section": "Missing Values",
+    "text": "Missing Values"
+  },
+  {
+    "objectID": "index.html#data-transformation",
+    "href": "index.html#data-transformation",
+    "title": "How Fires Impact Air Quality",
+    "section": "Data Transformation",
+    "text": "Data Transformation"
+  },
+  {
+    "objectID": "index.html#data-merging",
+    "href": "index.html#data-merging",
+    "title": "How Fires Impact Air Quality",
+    "section": "Data Merging",
+    "text": "Data Merging"
+  },
+  {
+    "objectID": "index.html#final-dataset-description",
+    "href": "index.html#final-dataset-description",
+    "title": "How Fires Impact Air Quality",
+    "section": "Final Dataset Description",
+    "text": "Final Dataset Description"
+  },
+  {
+    "objectID": "index.html#ethical-considerations",
+    "href": "index.html#ethical-considerations",
+    "title": "How Fires Impact Air Quality",
+    "section": "Ethical Considerations",
+    "text": "Ethical Considerations"
+  },
+  {
+    "objectID": "index.html#distribution-of-pm2.5",
+    "href": "index.html#distribution-of-pm2.5",
+    "title": "How Fires Impact Air Quality",
+    "section": "Distribution of PM2.5",
+    "text": "Distribution of PM2.5\n\nfig, ax = plot_distribution(df, \"pm25\")\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-across-utah-counties",
+    "href": "index.html#pm2.5-across-utah-counties",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 Across Utah Counties",
+    "text": "PM2.5 Across Utah Counties\n\nfig, ax = plot_group_comparison(\n    df, \"county\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-and-nearby-wildfire-activity",
+    "href": "index.html#pm2.5-and-nearby-wildfire-activity",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 and Nearby Wildfire Activity",
+    "text": "PM2.5 and Nearby Wildfire Activity\n\nfig, ax = plot_group_comparison(\n    df, \"nearby_fire_flag\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#distance-from-wildfires-and-pm2.5",
+    "href": "index.html#distance-from-wildfires-and-pm2.5",
+    "title": "How Fires Impact Air Quality",
+    "section": "Distance from Wildfires and PM2.5",
+    "text": "Distance from Wildfires and PM2.5\n\nfig, ax = plot_relationship(\n    df, \"nearest_fire_km\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-before-and-after-wildfires",
+    "href": "index.html#pm2.5-before-and-after-wildfires",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 Before and After Wildfires",
+    "text": "PM2.5 Before and After Wildfires\n\nfig, ax = plot_time_series(\n    df, \"date_local\", \"pm25\",\n    frequency=\"MS\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#key-findings",
+    "href": "index.html#key-findings",
+    "title": "How Fires Impact Air Quality",
+    "section": "Key Findings",
+    "text": "Key Findings"
+  },
+  {
+    "objectID": "index.html#limitations",
+    "href": "index.html#limitations",
+    "title": "How Fires Impact Air Quality",
+    "section": "Limitations",
+    "text": "Limitations"
+  },
+  {
+    "objectID": "index.html#future-work",
+    "href": "index.html#future-work",
+    "title": "How Fires Impact Air Quality",
+    "section": "Future Work",
+    "text": "Future Work"
   }
 ]
