@@ -445,6 +445,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="build_final_dataset">build_final_dataset</h2>
 <section id="description-7" class="level3">
 <h3 class="anchored" data-anchor-id="description-7">Description</h3>
+<p>End to end pipeline of cleaning, merging, and adding fire proximity parameters</p>
 </section>
 <section id="usage-7" class="level3">
 <h3 class="anchored" data-anchor-id="usage-7">Usage</h3>
@@ -452,12 +453,19 @@ window.Quarto = {
 </section>
 <section id="arguments-7" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-7">Arguments</h3>
+<ul>
+<li><p><code>raw_aqs</code> = Raw AQS dataset.</p></li>
+<li><p><code>raw_udaq</code> = Raw UDAQ dataset.</p></li>
+<li><p><code>raw_fires</code> = Raw fires dataset.</p></li>
+</ul>
 </section>
 <section id="details-7" class="level3">
 <h3 class="anchored" data-anchor-id="details-7">Details</h3>
+<p>Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the <code>clean_aqs_daily</code> function and then using the <code>pivot_aqs_wide</code> function to pivot wider. Then, it uses the <code>clean_and_merge_air</code> function to clean <code>raw_udaq</code> and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using <code>clean_fires</code>. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the <code>add_fire_metrics</code> function.</p>
 </section>
 <section id="value-7" class="level3">
 <h3 class="anchored" data-anchor-id="value-7">Value</h3>
+<p>Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.</p>
 
 
 </section>

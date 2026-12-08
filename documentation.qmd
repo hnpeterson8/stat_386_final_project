@@ -156,13 +156,21 @@ Returns the air quality dataset with columns markers if there are nearby fires, 
 
 ## build_final_dataset  
 ### Description
+End to end pipeline of cleaning, merging, and adding fire proximity parameters
 
 ### Usage
 `build_final_dataset(raw_aqs, raw_udaq, raw_fires)`
 
 ### Arguments
+- `raw_aqs` = Raw AQS dataset.
+
+- `raw_udaq` = Raw UDAQ dataset.
+
+- `raw_fires` = Raw fires dataset.
 
 ### Details
+Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the `clean_aqs_daily` function and then using the `pivot_aqs_wide` function to pivot wider. Then, it uses the `clean_and_merge_air` function to clean `raw_udaq` and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using `clean_fires`. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the `add_fire_metrics` function.
 
 ### Value
+Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.
 
