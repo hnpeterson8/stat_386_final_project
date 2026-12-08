@@ -158,6 +158,28 @@ ul.task-list li input[type="checkbox"] {
 <section id="final-report" class="level1">
 <h1>Final Report</h1>
 <p>How to get the data How to use the package Findings</p>
+<p>Clear motivating question: How do forest fires impact Utah’s air pollution rate over time?</p>
+<p>Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to <em>normal</em>?</p>
+<p>Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.</p>
+<p>Data Sources:</p>
+<ul>
+<li><p>EPA’s Air Quality System <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html">API</a> (referred to throughout as aqs dataset). Scraped using API key.</p></li>
+<li><p>UDAQ</p></li>
+<li><p>Fire</p></li>
+</ul>
+<p>Data acquisition methods:</p>
+<p>Dataset structure:</p>
+<p>Preparation decisions: Decided to normalize datasets to keep same time period across the various datasets.</p>
+<p>Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.</p>
+<p>EDA and Insights, direct answer to question:</p>
+<p>Limitations and next steps: Limitations: the inversion</p>
+<p>Group member contributions:</p>
+<ul>
+<li><p>Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.</p></li>
+<li><p>Allie: Scraped and cleaned the WFIGS (fire) data.</p></li>
+<li><p>April: Scraped and cleaned the UDAQ data.</p></li>
+</ul>
+<p>AI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea.</p>
 
 
 </section>
