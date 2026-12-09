@@ -2,184 +2,310 @@ import pandas as pd
 from pathlib import Path
 import re
 
-project_dir = Path(__file__).resolve().parent.parent
-raw_dir = project_dir / "data" / "raw"
-files = sorted(raw_dir.glob("*-PM2.5.csv"))
 
-all_data = []
+def clean_udaq_pm25(raw_dir):
+    """
+    Clean and combine yearly UDAQ PM2.5 datasets.
 
-for file in files:
-    df = pd.read_csv(file)
+    Parameters:
+        raw_dir (str or Path): Directory containing raw PM2.5 CSV files.
 
-    # date column is the first column
-    date_col = df.columns[0]
+    Returns:
+        pd.DataFrame: Combined PM2.5 data in long format.
+    """
 
-    # convert dates with different formats
-    dates = pd.to_datetime(df[date_col], format="mixed", errors="coerce")
+    raw_dir = Path(raw_dir)
+    files = sorted(raw_dir.glob("*-PM2.5.csv"))
 
-    # identify metadata
-    metadata_rows = dates.isna()
-    metadata = df.loc[metadata_rows]
+    if not files:
+        raise FileNotFoundError("No PM2.5 CSV files found.")
 
-    print(file.name, "Metadata rows:", len(metadata))
+    all_data = []
 
-    # check the expected metadata structure
-    if len(metadata) not in (0, 2):
-        raise ValueError(f"Unexpected metadata in {file.name}")
+    for file in files:
+        df = pd.read_csv(file)
 
-    station_info = []
+        # Identify the date column
+        date_col = df.columns[0]
 
-    for col in df.columns[1:]:
-        # seperate the column code with station and method
-        # for years that have those combined as a column
-        match = re.fullmatch(r"([A-Z0-9]+)[ -](MC(?:-CO2?)?)", col)
-
-        if match:
-            station = match.group(1)
-            method = match.group(2)
-
-        else:
-            # remove pandas suffix such as .1
-            station = re.sub(r"\.\d+$", "", col)
-
-            # get method from the first metadata row
-            method = metadata.iloc[0][col] if len(metadata) == 2 else None
-            # get unit from the second metadata row
-            if len(metadata) == 2:
-                unit = metadata.iloc[1][col]
-            else:
-                unit = None
-
-        station_info.append(
-            {"station_column": col, "station": station, "method": method}
+        # Convert dates with different formats
+        dates = pd.to_datetime(
+            df[date_col],
+            format="mixed",
+            errors="coerce"
         )
 
-    # remove metadata rows
-    df = df.loc[~metadata_rows].copy()
+        # Identify metadata rows
+        metadata_rows = dates.isna()
+        metadata = df.loc[metadata_rows]
 
-    # rename all the date column to "datetime"
-    df = df.rename(columns={date_col: "datetime"})
-    df["datetime"] = dates.loc[~metadata_rows]
+        print(file.name, "Metadata rows:", len(metadata))
 
-    # convert wide format to long format
-    # so that we can keep all different number of columns we have for each years
-    df_long = df.melt(id_vars="datetime", var_name="station_column", value_name="pm25")
+        # Check expected metadata structure
+        if len(metadata) not in (0, 2):
+            raise ValueError(
+                f"Unexpected metadata in {file.name}"
+            )
 
-    # join station information
-    station_df = pd.DataFrame(station_info)
+        station_info = []
 
-    df_long = df_long.merge(
-        station_df, on="station_column", how="left", validate="many_to_one"
+        for col in df.columns[1:]:
+
+            # Separate station code and measurement method
+            match = re.fullmatch(
+                r"([A-Z0-9]+)[ -](MC(?:-CO2?)?)",
+                col
+            )
+
+            if match:
+                station = match.group(1)
+                method = match.group(2)
+
+            else:
+                # Remove pandas suffix such as .1
+                station = re.sub(r"\.\d+$", "", col)
+
+                # Get method from the first metadata row
+                method = (
+                    metadata.iloc[0][col]
+                    if len(metadata) == 2
+                    else None
+                )
+
+            station_info.append({
+                "station_column": col,
+                "station": station,
+                "method": method
+            })
+
+        # Remove metadata rows
+        df = df.loc[~metadata_rows].copy()
+
+        # Standardize date column
+        df = df.rename(columns={date_col: "datetime"})
+        df["datetime"] = dates.loc[~metadata_rows]
+
+        # Convert wide format to long format
+        df_long = df.melt(
+            id_vars="datetime",
+            var_name="station_column",
+            value_name="pm25"
+        )
+
+        # Join station information
+        station_df = pd.DataFrame(station_info)
+
+        df_long = df_long.merge(
+            station_df,
+            on="station_column",
+            how="left",
+            validate="many_to_one"
+        )
+
+        # Convert PM2.5 to numeric
+        df_long["pm25"] = pd.to_numeric(
+            df_long["pm25"],
+            errors="coerce"
+        )
+
+        # Add year from filename
+        df_long["year"] = int(file.name[:4])
+
+        all_data.append(df_long)
+
+    # Combine all years
+    combined = pd.concat(all_data, ignore_index=True)
+
+    return combined
+
+
+def clean_udaq_station_info(filepath):
+    """
+    Clean UDAQ station information.
+
+    Parameters:
+        filepath (str or Path): Path to station information CSV.
+
+    Returns:
+        pd.DataFrame: Cleaned station lookup table.
+    """
+
+    station_lookup = pd.read_csv(filepath)
+
+    # Extract station code after the dash
+    station_lookup["station"] = (
+        station_lookup["Station Name"]
+        .str.extract(r"-\s*([A-Z0-9]+)\s*$")
     )
 
-    # convert PM2.5 to numeric
-    df_long["pm25"] = pd.to_numeric(df_long["pm25"], errors="coerce")
-
-    # add year from file name
-    df_long["year"] = int(file.name[:4])
-    # add to the all_data
-    all_data.append(df_long)
-
-# combine all years
-combined = pd.concat(all_data, ignore_index=True)
-
-print(combined.shape)
-print(combined.head())
-
-
-###################################################################
-## Clean station info data
-# read station lookup
-station_lookup = pd.read_csv(raw_dir / "udaq_station_info.csv")
-
-# extract station code after the dash using regex
-station_lookup["station"] = station_lookup["Station Name"].str.extract(
-    r"-\s*([A-Z0-9]+)\s*$"
-)
-#or use the name itself when it only contains station code
-station_lookup["station"] = station_lookup["station"].fillna(
-    station_lookup["Station Name"].where(
-        station_lookup["Station Name"].str.fullmatch(r"[A-Z0-9]+")
+    # Use the original value when it only contains station code
+    station_lookup["station"] = (
+        station_lookup["station"].fillna(
+            station_lookup["Station Name"].where(
+                station_lookup["Station Name"]
+                .str.fullmatch(r"[A-Z0-9]+")
+            )
+        )
     )
-)
 
-# keep only the station name before the dash using regex and save it into station_name
-station_lookup["station_name"] = (
-    station_lookup["Station Name"]
-    .str.replace(r"\s*-\s*[A-Z0-9]+\s*$", "", regex=True)
-    .str.strip()
-)
+    # Extract station name without station code
+    station_lookup["station_name"] = (
+        station_lookup["Station Name"]
+        .str.replace(
+            r"\s*-\s*[A-Z0-9]+\s*$",
+            "",
+            regex=True
+        )
+        .str.strip()
+    )
 
-# Keep only county and station
-station_lookup_cleaned = station_lookup.loc[:,["station", "County","station_name"]]
+    # Keep relevant columns
+    station_lookup_cleaned = station_lookup[
+        ["station", "County", "station_name"]
+    ].copy()
 
-# make county column lowercase
-station_lookup_cleaned = station_lookup_cleaned.rename(columns={"County": "county"})
+    # Rename county column
+    station_lookup_cleaned = station_lookup_cleaned.rename(
+        columns={"County": "county"}
+    )
 
-# merge location information
-combined = combined.merge(
-    station_lookup_cleaned, on="station", how="left", validate="many_to_one"
-)
+    # Clean county names
+    station_lookup_cleaned["county"] = (
+        station_lookup_cleaned["county"]
+        .str.replace(r"\s+County", "", regex=True)
+        .str.replace(r"\s+", " ", regex=True)
+        .str.strip()
+    )
 
-###############################################################
-## Check the missing values and shape
-
-# check the shape and missing data
-print(combined.shape)
-print(combined.info())
-print(combined.head())
-print("Missing data: ", combined.isna().sum())
-
-# drop rows that have pm25 missing because PM2.5 is the value we need
-combined = combined.dropna(subset="pm25").copy()
+    return station_lookup_cleaned
 
 
-# check stations without location information
-print(
-    combined.loc[combined["county"].isna(), "station"].unique()
-)
+def build_udaq_dataset(
+    raw_dir,
+    station_filepath,
+    output_path=None
+):
+    """
+    Build a cleaned UDAQ PM2.5 dataset.
 
-# clean county names using regex, removing double space and word "County"
-combined["county"] = (
-    combined["county"]
-    .str.replace(r"\s+County", "", regex=True)
-    .str.strip()
-)
+    Parameters:
+        raw_dir (str or Path): Directory containing PM2.5 CSV files.
+        station_filepath (str or Path): Station information CSV path.
+        output_path (str or Path, optional): Path to save cleaned data.
 
-print(combined["county"].unique())
-# Add county for stations missing from the current directory
-# For additional station info, I looked up: https://air.utah.gov/ceilometer.php 
-# https://air.utah.gov/network/docs/2021AirMonitoringNetworkPlan.pdf?utm_source=chatgpt.com
-missing_counties = {
-    "HA": "Salt Lake",
-    "UT": "Salt Lake",
-    "IP": "Salt Lake"
-}
+    Returns:
+        pd.DataFrame: Cleaned PM2.5 data with station information.
+    """
 
-combined["county"] = combined["county"].fillna(
-    combined["station"].map(missing_counties)
-)
+    # Clean PM2.5 data
+    combined = clean_udaq_pm25(raw_dir)
 
-missing_names = {
-    "HA": "Hawthorne",
-    "UT": "Air Monitoring Center",
-    "IP": "Inland Port"
-}
+    # Clean station information
+    station_lookup = clean_udaq_station_info(station_filepath)
 
-combined["station_name"] = combined["station_name"].fillna(
-    combined["station"].map(missing_names)
-)
-print("Missing data: ", combined.isna().sum())
+    # Merge location information
+    combined = combined.merge(
+        station_lookup,
+        on="station",
+        how="left",
+        validate="many_to_one"
+    )
 
-# look at the shape of the final dataset
-print("Final shape:", combined.shape)
+    # Check missing values before cleaning
+    print("Missing values before cleaning:")
+    print(combined.isna().sum())
 
-# check duplicates
-print("Duplicates:", combined.duplicated(
-    subset=["datetime", "year", "station_column"]
-).sum())
+    # Drop observations with missing PM2.5
+    combined = combined.dropna(subset=["pm25"]).copy()
 
-# save cleaned data to CSV
-clean_dir = Path(__file__).resolve().parent.parent / "data" / "clean"
+    # Add county information for missing stations
+    # Sources:
+    # https://air.utah.gov/ceilometer.php
+    # https://air.utah.gov/network/docs/2021AirMonitoringNetworkPlan.pdf
 
-combined.to_csv(clean_dir / "udaq_pm25_clean.csv", index=False)
+    missing_counties = {
+        "HA": "Salt Lake",
+        "UT": "Salt Lake",
+        "IP": "Salt Lake"
+    }
+
+    combined["county"] = combined["county"].fillna(
+        combined["station"].map(missing_counties)
+    )
+
+    # Add station names for missing stations
+    missing_names = {
+        "HA": "Hawthorne",
+        "UT": "Air Monitoring Center",
+        "IP": "Inland Port"
+    }
+
+    combined["station_name"] = combined["station_name"].fillna(
+        combined["station"].map(missing_names)
+    )
+
+    # Check stations without county information
+    print("Stations without county information:")
+
+    print(
+        combined.loc[
+            combined["county"].isna(),
+            "station"
+        ].unique()
+    )
+
+    # Check remaining missing values
+    print("Missing values after cleaning:")
+    print(combined.isna().sum())
+
+    # Check final shape
+    print("Final shape:", combined.shape)
+
+    # Check duplicates
+    print(
+        "Duplicates:",
+        combined.duplicated(
+            subset=["datetime", "year", "station_column"]
+        ).sum()
+    )
+
+    # Save cleaned data
+    if output_path is not None:
+        output_path = Path(output_path)
+
+        output_path.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        combined.to_csv(output_path, index=False)
+
+        print(f"Saved: {output_path}")
+
+    return combined
+
+
+def main():
+    """
+    Run the complete UDAQ data cleaning workflow.
+    """
+
+    # Locate project directories
+    project_dir = Path(__file__).resolve().parent.parent
+
+    raw_dir = project_dir / "data" / "raw"
+    clean_dir = project_dir / "data" / "clean"
+
+    # Build and save the cleaned dataset
+    combined = build_udaq_dataset(
+        raw_dir=raw_dir,
+        station_filepath=raw_dir / "udaq_station_info.csv",
+        output_path=clean_dir / "udaq_pm25_clean.csv"
+    )
+
+    # Preview the final dataset
+    print(combined.head())
+
+
+if __name__ == "__main__":
+    main()
