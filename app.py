@@ -3,6 +3,8 @@ import time
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import mpld3
+import streamlit.components.v1 as components
 
 from stat_386_final_project.visualization import (
     plot_distribution,
@@ -14,18 +16,17 @@ from stat_386_final_project.visualization import (
     plot_multiple_event_trends
 )
 
-df = pd.read_csv("data/clean/final_data.csv")
-df["date_local"] = pd.to_datetime(df["date_local"])
+# load and cache data
+@st.cache_data
+def load_data():
+    df = pd.read_csv("data/clean/final_data.csv")
+    df["date_local"] = pd.to_datetime(df["date_local"])
+    return df
 
-num = st.slider(2,1,7)
-@st.cache_data(ttl = 10)
-def square_data(num):
-    time.sleep(2)
-    return num**2
+df = load_data()
 
-st.text(square_data(num))
-st.text("Hello")
-
+# print a title for 1st plot
+st.subheader("Monthly PM2.5 Concentrations vs. Monthly Nearby Wildfire Activity")
 fig, axes = plot_activity_over_time(
     df,
     date_col="date_local",
@@ -35,6 +36,15 @@ fig, axes = plot_activity_over_time(
     ylabel="Mean PM2.5 (µg/m³)",
     activity_label="Mean Nearby Fire Count"
 )
+
+for line in axes.get_lines():
+    x_vals, y_vals = line.get_data()
+    labels = [f"Day {int(x)}: {y:.2f} µg/m³" for x, y in zip(x_vals, y_vals)]
+    tooltip = mpld3.plugins.PointLabelTooltip(line, labels=labels)
+    mpld3.plugins.connect(fig, tooltip)
+
+html_fig = mpld3.fig_to_html(fig)
+components.html(html_fig, height=500, scrolling=True)
 
 axes[0].set_title("Monthly PM2.5 Concentrations")
 axes[1].set_title("Monthly Nearby Wildfire Activity")
