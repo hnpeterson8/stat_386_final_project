@@ -10,7 +10,7 @@ website:
         text: Final Report
       - href: documentation.qmd
         text: Package Documentation
-      - href: streamlit.qmd
+      - href: https://stat386finalproject-fire.streamlit.app/
         text: Streamlit App
 
 format:
