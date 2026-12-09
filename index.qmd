@@ -1,10 +1,228 @@
---- 
+---
 title: "How Fires Impact Air Quality"
 author: "Hailey Peterson, Allie McDonald, April Baik"
 ---
+
 # Final Report
-How to get the data
-How to use the package
-Findings
+
+How to get the data How to use the package Findings
+
+# Introduction
+
+## Research Questions
+
+How does forest fires affect air pollution rate over time in Utah? 
+# Data Collection
+
+## EPA Air Quality Data
+
+## UDAQ Air Quality Data
+
+## WFIGS Wildfire Data
+
+# Data Cleaning and Preparation
 
 
+# Exploratory Data Analysis
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from stat_386_final_project.visualization import (
+    plot_distribution,
+    plot_activity_over_time,
+    plot_binned_relationship,
+    plot_group_differences,
+    find_exposure_onsets,
+    create_aligned_windows,
+    plot_multiple_event_trends
+)
+
+df = pd.read_csv("data/clean/final_data.csv")
+df["date_local"] = pd.to_datetime(df["date_local"])
+```
+
+### Distribution of PM2.5
+```{python}
+fig, ax = plot_distribution(
+    df,
+    variable ="pm25",
+    bins=50
+)
+
+ax.set_title("Distribution of PM2.5 Concentrations")
+plt.show()
+```
+
+### Wildfire Activity and PM2.5 Over Time
+
+```{python}
+fig, axes = plot_activity_over_time(
+    df,
+    date_col="date_local",
+    value_col="pm25",
+    activity_col="fires_within_100km",
+    frequency="MS",
+    ylabel="Mean PM2.5 (µg/m³)",
+    activity_label="Mean Nearby Fire Count"
+)
+
+axes[0].set_title("Monthly PM2.5 Concentrations")
+axes[1].set_title("Monthly Nearby Wildfire Activity")
+
+fig.tight_layout()
+plt.show()
+```
+
+### Distance from Wildfires and PM2.5
+```{python}
+fig, ax = plot_binned_relationship(
+    df,
+    x_col="nearest_fire_km",
+    value_col="pm25",
+    bins=[0, 25, 50, 100, 200, 400, np.inf],
+    min_count=30,
+    ylabel="PM2.5 (µg/m³)"
+)
+
+ax.set_xlabel("Distance to Nearest Wildfire (km)")
+ax.set_title("PM2.5 by Distance from Wildfires")
+
+plt.show()
+```
+
+### Wildfire-associated PM2.5 Differences Across Counties
+```{python}
+fig, ax = plot_group_differences(
+    df,
+    group_col="county",
+    exposure_col="nearby_fire_flag",
+    value_col="pm25",
+    min_count=30
+)
+
+ax.set_xlabel("Difference in Mean PM2.5 (µg/m³)")
+ax.set_title("PM2.5 Differences by Nearby Wildfire Activity")
+
+plt.show()
+```
+
+### Identifying Wildfire Proximity Episodes
+```{python}
+events = find_exposure_onsets(
+    df,
+    date_col="date_local",
+    station_col="station_id",
+    distance_col="nearest_fire_km",
+    threshold=25,
+    clean_days=14
+)
+
+events.head()
+```
+
+```{python}
+len(events)
+```
+
+### Preparing Event Windows
+```{python}
+windows = create_aligned_windows(
+    df,
+    events,
+    date_col="date_local",
+    value_col="pm25",
+    station_col="station_id",
+    days_before=14,
+    days_after=30,
+    min_baseline_days=7
+)
+
+windows.head()
+```
+
+
+```{python}
+windows["event_id"].nunique()
+```
+
+### Daily PM2.5 Relative to Wildfire Proximity Onset
+
+```{python}
+fig, ax = plot_multiple_event_trends(
+    windows,
+    align="start",
+    baseline_adjusted=False,
+    show_individual=False,
+    min_events=30,
+    days_before=14,
+    days_after=30,
+    ylabel="Mean PM2.5 (µg/m³)"
+)
+
+ax.set_title("Daily PM2.5 Relative to Event Start")
+
+plt.show()
+```
+
+### PM2.5 Changes Following Wildfire Proximity Episodes
+
+```{python}
+fig, ax = plot_multiple_event_trends(
+    windows,
+    align="end",
+    baseline_adjusted=True,
+    show_individual=False,
+    min_events=30,
+    days_before=14,
+    days_after=30,
+    ylabel="Change in PM2.5 (µg/m³)"
+)
+
+ax.set_title("PM2.5 Changes Relative to Event End")
+
+plt.show()
+```
+
+# Discussion
+evidence, limitations, and reasonable next steps.
+Clear motivating question: How do forest fires impact Utah's air pollution rate over time? 
+
+Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
+
+Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
+
+Data Sources: 
+
+- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). Scraped using API key.
+
+- UDAQ 
+
+- Fire
+
+Data acquisition methods:
+
+Dataset structure:
+
+Preparation decisions:
+Decided to normalize datasets to keep same time period across the various datasets. 
+
+Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
+
+EDA and Insights, direct answer to question:
+
+Limitations and next steps:
+Limitations: the inversion
+
+
+Group member contributions:
+
+- Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.
+
+- Allie: Scraped and cleaned the WFIGS (fire) data.
+
+- April: Scraped and cleaned the UDAQ data.
+
+AI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea. 

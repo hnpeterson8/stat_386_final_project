@@ -8,3 +8,4 @@ def square_data(num):
     return num**2
 
 st.text(square_data(num))
+st.text("Hello")

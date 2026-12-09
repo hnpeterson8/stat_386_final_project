@@ -4,13 +4,140 @@
     "href": "index.html",
     "title": "How Fires Impact Air Quality",
     "section": "",
-    "text": "Final Report\nHow to get the data How to use the package Findings"
+    "text": "Final Report\nHow to get the data How to use the package Findings\nClear motivating question: How do forest fires impact Utah’s air pollution rate over time?\nWhy it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to normal?\nScope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.\nData Sources:\n\nEPA’s Air Quality System API (referred to throughout as aqs dataset). Scraped using API key.\nUDAQ\nFire\n\nData acquisition methods:\nDataset structure:\nPreparation decisions: Decided to normalize datasets to keep same time period across the various datasets.\nEthical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.\nEDA and Insights, direct answer to question:\nLimitations and next steps: Limitations: the inversion\nGroup member contributions:\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.\nAllie: Scraped and cleaned the WFIGS (fire) data.\nApril: Scraped and cleaned the UDAQ data.\n\nAI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea."
   },
   {
     "objectID": "documentation.html",
     "href": "documentation.html",
     "title": "Package Documentation",
     "section": "",
+    "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset"
+  },
+  {
+    "objectID": "index.html#motivation",
+    "href": "index.html#motivation",
+    "title": "How Fires Impact Air Quality",
+    "section": "Motivation",
+    "text": "Motivation"
+  },
+  {
+    "objectID": "index.html#research-questions",
+    "href": "index.html#research-questions",
+    "title": "How Fires Impact Air Quality",
+    "section": "Research Questions",
+    "text": "Research Questions\nHow does forest fires affect air pollution rate over time in Utah? # Data Collection"
+  },
+  {
+    "objectID": "index.html#epa-air-quality-data",
+    "href": "index.html#epa-air-quality-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "EPA Air Quality Data",
+    "text": "EPA Air Quality Data"
+  },
+  {
+    "objectID": "index.html#udaq-air-quality-data",
+    "href": "index.html#udaq-air-quality-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "UDAQ Air Quality Data",
+    "text": "UDAQ Air Quality Data"
+  },
+  {
+    "objectID": "index.html#wfigs-wildfire-data",
+    "href": "index.html#wfigs-wildfire-data",
+    "title": "How Fires Impact Air Quality",
+    "section": "WFIGS Wildfire Data",
+    "text": "WFIGS Wildfire Data"
+  },
+  {
+    "objectID": "index.html#missing-values",
+    "href": "index.html#missing-values",
+    "title": "How Fires Impact Air Quality",
+    "section": "Missing Values",
+    "text": "Missing Values"
+  },
+  {
+    "objectID": "index.html#data-transformation",
+    "href": "index.html#data-transformation",
+    "title": "How Fires Impact Air Quality",
+    "section": "Data Transformation",
+    "text": "Data Transformation"
+  },
+  {
+    "objectID": "index.html#data-merging",
+    "href": "index.html#data-merging",
+    "title": "How Fires Impact Air Quality",
+    "section": "Data Merging",
+    "text": "Data Merging"
+  },
+  {
+    "objectID": "index.html#final-dataset-description",
+    "href": "index.html#final-dataset-description",
+    "title": "How Fires Impact Air Quality",
+    "section": "Final Dataset Description",
+    "text": "Final Dataset Description"
+  },
+  {
+    "objectID": "index.html#ethical-considerations",
+    "href": "index.html#ethical-considerations",
+    "title": "How Fires Impact Air Quality",
+    "section": "Ethical Considerations",
+    "text": "Ethical Considerations"
+  },
+  {
+    "objectID": "index.html#distribution-of-pm2.5",
+    "href": "index.html#distribution-of-pm2.5",
+    "title": "How Fires Impact Air Quality",
+    "section": "Distribution of PM2.5",
+    "text": "Distribution of PM2.5\n\nfig, ax = plot_distribution(df, \"pm25\")\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-across-utah-counties",
+    "href": "index.html#pm2.5-across-utah-counties",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 Across Utah Counties",
+    "text": "PM2.5 Across Utah Counties\n\nfig, ax = plot_group_comparison(\n    df, \"county\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-and-nearby-wildfire-activity",
+    "href": "index.html#pm2.5-and-nearby-wildfire-activity",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 and Nearby Wildfire Activity",
+    "text": "PM2.5 and Nearby Wildfire Activity\n\nfig, ax = plot_group_comparison(\n    df, \"nearby_fire_flag\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#distance-from-wildfires-and-pm2.5",
+    "href": "index.html#distance-from-wildfires-and-pm2.5",
+    "title": "How Fires Impact Air Quality",
+    "section": "Distance from Wildfires and PM2.5",
+    "text": "Distance from Wildfires and PM2.5\n\nfig, ax = plot_relationship(\n    df, \"nearest_fire_km\", \"pm25\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#pm2.5-before-and-after-wildfires",
+    "href": "index.html#pm2.5-before-and-after-wildfires",
+    "title": "How Fires Impact Air Quality",
+    "section": "PM2.5 Before and After Wildfires",
+    "text": "PM2.5 Before and After Wildfires\n\nfig, ax = plot_time_series(\n    df, \"date_local\", \"pm25\",\n    frequency=\"MS\"\n)\nplt.show()"
+  },
+  {
+    "objectID": "index.html#key-findings",
+    "href": "index.html#key-findings",
+    "title": "How Fires Impact Air Quality",
+    "section": "Key Findings",
+    "text": "Key Findings"
+  },
+  {
+    "objectID": "index.html#limitations",
+    "href": "index.html#limitations",
+    "title": "How Fires Impact Air Quality",
+    "section": "Limitations",
+    "text": "Limitations"
+  },
+  {
+    "objectID": "index.html#future-work",
+    "href": "index.html#future-work",
+    "title": "How Fires Impact Air Quality",
+    "section": "Future Work",
+    "text": "Future Work"
     "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset\n\n\n\n\n\nUsed to pull the data from EPA’s AQS database for a specific state across a specified timeframe.\n\n\n\nfetch_utah_aqs_daily(start_year, end_year, param_codes = \"88101,88502,81102,44201\", state_fips = \"49\")\n\n\n\n\nstart_year = Start year for data collection.\nend_year = End year for data collection.\nparam_codes = The air quality variables you want to pull. The param_codes that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.\nstate_fips = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the EPA website.\n\n\n\n\nBefore running this function, an API key and valid email must be saved in a .env file within the same folder as the script you are running. The API email must be saved as a variable named EPA_AQS_EMAIL and the API key must be saved as a variable named EPA_AQS_KEY. To get your own API key it takes about a minute. Go to the EPA AQS website and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.\n\n\n\nReturns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.\n\n\n\n\n\n\nThe AQS dataset (raw_aqs) that is pulled using fetch_utah_aqs_daily is a very raw dataset needing cleaning before doing anything else.\n\n\n\nclean_aqs_daily(raw_aqs)\n\n\n\n\nraw_aqs = Raw AQS pandas dataframe to be cleaned.\n\n\n\n\nCleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.\n\n\n\nReturns a cleaned pandas dataframe.\n\n\n\n\n\n\nEach row of the daily_aqs dataframe represents one day and one measurement. We want one row per day that includes all measurements.\n\n\n\npivot_aqs_wide(daily_aqs)\n\n\n\n\ndaily_aqs = cleaned AQS data frame\n\n\n\n\nPuts the daily_aqs dataframe into wide format so that each of the pollutant measurements are their own column.\n\n\n\nReturns a wide format pandas data frame for easier joining.\n\n\n\n\n\n\nTakes the air quality data set (air1_wide) that was just cleaned and join it with the raw dataset from UDAQ.\n\n\n\nclean_and_merge_air(air1_wide, raw_udaq)\n\n\n\n\nair1_wide = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.\nraw_udaq = Raw dataset from UDAQ. ADD MORE HERE!!!!!\n\n\n\n\nFirst cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.\n\n\n\nReturns a merged pandas dataframe that includes more data related to fires and station location.\n\n\n\n\n\n\nCleans the dataset which includes fires from Utah and surrounding states.\n\n\n\nclean_fires(raw_fires)\n\n\n\n\nraw_fires = Raw dataframe with fire information from Utah and surrounding states\n\n\n\n\nStandardizes datetime for the discovery date for the fire. Converts the latitude and longitude variables to numeric values.\n\n\n\nReturns a cleaned pandas data frame that is ready to be joined.\n\n\n\n\n\n\nCalculates the “great-circle” distance between latitude and longitude coordinates.\n\n\n\nhaversine_km(lat1, lon1, lat2, lon2)\n\n\n\n\nlat1 = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlon1 = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlat2 = Latitude coordinate for the discovery location of the fire from the fires dataset.\nlon2 = Longitude coordinate for the discovery location of the fire from the fires dataset.\n\n\n\n\nComputes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. \\(R = 6371\\) is the radius of the earth. We find \\(a\\) by \\(a = \\sin(phi/2)^2 + \\cos(phi1)\\times \\cos(phi2)\\times \\sin(lambda/2)^2\\). The final distance is calculated as \\(2\\times\\r\\times\\arcsin(\\sqrt(a))\\).\n\n\n\nReturns a numeric value which is the haversine distance between points.\n\n\n\n\n\n\nAttaches the fire information to the air quality data.\n\n\n\nadd_fire_metrics(air_df, fires_df, fire_name_col=\"IncidentName\", window_days=7, radius_km=100)\n\n\n\n\nair_df = Air quality dataframe.\nfires_df = Fires dataframe\nfire_name_col = Name of column listing the name of the fire. Default column name is IncidentName.\nwindow_days = Number of days to search for related fires. Default is 7 days.\nradius_km = Max distance for nearby fires. Default is 100 km.\n\n\n\n\nCreates the column in the dataset for the haversine distance using the haversine_km function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.\n\n\n\nReturns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.\n\n\n\n\n\n\nEnd to end pipeline of cleaning, merging, and adding fire proximity parameters\n\n\n\nbuild_final_dataset(raw_aqs, raw_udaq, raw_fires)\n\n\n\n\nraw_aqs = Raw AQS dataset.\nraw_udaq = Raw UDAQ dataset.\nraw_fires = Raw fires dataset.\n\n\n\n\nTakes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the clean_aqs_daily function and then using the pivot_aqs_wide function to pivot wider. Then, it uses the clean_and_merge_air function to clean raw_udaq and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using clean_fires. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the add_fire_metrics function.\n\n\n\nReturns a pandas dataframe that is cleaned, merged, and ready to be used for EDA."
   },
   {
