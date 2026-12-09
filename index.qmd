@@ -26,6 +26,8 @@ How does forest fires affect air pollution rate over time in Utah?
 # Exploratory Data Analysis
 
 ```{python}
+#| echo: false
+#| eval: true
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -46,6 +48,8 @@ df["date_local"] = pd.to_datetime(df["date_local"])
 
 ### Distribution of PM2.5
 ```{python}
+#| eval: true
+#| echo: false
 fig, ax = plot_distribution(
     df,
     variable ="pm25",
@@ -59,6 +63,8 @@ plt.show()
 ### Wildfire Activity and PM2.5 Over Time
 
 ```{python}
+#| echo: false 
+#| eval: true
 fig, axes = plot_activity_over_time(
     df,
     date_col="date_local",
@@ -78,6 +84,8 @@ plt.show()
 
 ### Distance from Wildfires and PM2.5
 ```{python}
+#| echo: false
+#| eval: true
 fig, ax = plot_binned_relationship(
     df,
     x_col="nearest_fire_km",
@@ -95,6 +103,8 @@ plt.show()
 
 ### Wildfire-associated PM2.5 Differences Across Counties
 ```{python}
+#| echo: false
+#| eval: true
 fig, ax = plot_group_differences(
     df,
     group_col="county",
@@ -111,6 +121,8 @@ plt.show()
 
 ### Identifying Wildfire Proximity Episodes
 ```{python}
+#| echo: false
+#| eval: true
 events = find_exposure_onsets(
     df,
     date_col="date_local",
@@ -124,11 +136,15 @@ events.head()
 ```
 
 ```{python}
+#| echo: false
+#| eval: true
 len(events)
 ```
 
 ### Preparing Event Windows
 ```{python}
+#| echo: false
+#| eval: true
 windows = create_aligned_windows(
     df,
     events,
@@ -145,12 +161,16 @@ windows.head()
 
 
 ```{python}
+#| echo: false
+#| eval: true
 windows["event_id"].nunique()
 ```
 
 ### Daily PM2.5 Relative to Wildfire Proximity Onset
 
 ```{python}
+#| echo: false
+#| eval: true
 fig, ax = plot_multiple_event_trends(
     windows,
     align="start",
@@ -170,6 +190,8 @@ plt.show()
 ### PM2.5 Changes Following Wildfire Proximity Episodes
 
 ```{python}
+#| echo: false 
+#| eval: true
 fig, ax = plot_multiple_event_trends(
     windows,
     align="end",
@@ -184,6 +206,7 @@ fig, ax = plot_multiple_event_trends(
 ax.set_title("PM2.5 Changes Relative to Event End")
 
 plt.show()
+
 ```
 
 # Discussion
