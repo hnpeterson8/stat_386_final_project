@@ -21,25 +21,156 @@ Below are the list of functions available in the package
 
 
 ## fetch_utah_aqs_daily
+### Description
+Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
 
+### Usage
+`fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")`
+
+### Arguments
+ - `start_year` = Start year for data collection.
+
+- `end_year` = End year for data collection.
+
+- `param_codes` = The air quality variables you want to pull. The `param_codes` that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
+
+- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website]("https://aqs.epa.gov/aqsweb/documents/data_api.html"). 
+
+### Details
+Before running this function, an API key and valid email must be saved in a `.env` file within the same folder as the script you are running. The API email must be saved as a variable named `EPA_AQS_EMAIL` and the API key must be saved as a variable named `EPA_AQS_KEY`. To get your own API key it takes about a minute. Go to the [EPA AQS website](https://aqs.epa.gov/aqsweb/documents/data_api.html) and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above. 
+
+### Value
+Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables. 
 
 ## clean_aqs_daily
+### Description
+The AQS dataset (`raw_aqs`) that is pulled using `fetch_utah_aqs_daily` is a very raw dataset needing cleaning before doing anything else. 
 
+### Usage
+`clean_aqs_daily(raw_aqs)`
+
+### Arguments
+- `raw_aqs` = Raw AQS pandas dataframe to be cleaned.
+
+### Details
+Cleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id's, and averaging values to ensure one row per day.
+
+### Value
+Returns a cleaned pandas dataframe.
 
 ## pivot_aqs_wide
+### Description
+Each row of the `daily_aqs` dataframe represents one day and one measurement. We want one row per day that includes all measurements.
 
+### Usage
+`pivot_aqs_wide(daily_aqs)`
+
+### Arguments
+- `daily_aqs` = cleaned AQS data frame
+
+### Details
+Puts the `daily_aqs` dataframe into wide format so that each of the pollutant measurements are their own column. 
+
+### Value
+Returns a wide format pandas data frame for easier joining.
 
 ## clean_and_merge_air
+### Description
+Takes the air quality data set (`air1_wide`) that was just cleaned and join it with the raw dataset from UDAQ. 
 
+### Usage
+`clean_and_merge_air(air1_wide, raw_udaq)`
+
+### Arguments
+- `air1_wide` = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.
+
+ - `raw_udaq` = Raw dataset from UDAQ. ADD MORE HERE!!!!!
+
+### Details
+First cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID's, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.
+
+### Value
+Returns a merged pandas dataframe that includes more data related to fires and station location.
 
 ## clean_fires
+### Description
+Cleans the dataset which includes fires from Utah and surrounding states. 
 
+### Usage
+`clean_fires(raw_fires)`
+
+### Arguments
+- `raw_fires` = Raw dataframe with fire information from Utah and surrounding states
+
+### Details
+Standardizes datetime for the discovery date for the fire. Converts the `latitude` and `longitude` variables to numeric values. 
+
+### Value
+Returns a cleaned pandas data frame that is ready to be joined.
 
 ## haversine_km
+### Description
+Calculates the "great-circle" distance between latitude and longitude coordinates.
 
+### Usage
+`haversine_km(lat1, lon1, lat2, lon2)`
+
+### Arguments
+- `lat1` = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.
+
+- `lon1` = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.
+
+- `lat2` = Latitude coordinate for the discovery location of the fire from the fires dataset.
+
+- `lon2` = Longitude coordinate for the discovery location of the fire from the fires dataset.
+
+### Details
+Computes the Haversine distance (accounts for earth's curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. $R = 6371$ is the radius of the earth. We find $a$ by $a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2$. The final distance is calculated as $2\times\r\times\arcsin(\sqrt(a))$.
+
+### Value
+Returns a numeric value which is the haversine distance between points. 
 
 ## add_fire_metrics
+### Description
+Attaches the fire information to the air quality data. 
 
+### Usage
+`add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)`
 
-## build_final_dataset
+### Arguments
+- `air_df` = Air quality dataframe.
+
+- `fires_df` = Fires dataframe
+
+- `fire_name_col` = Name of column listing the name of the fire. Default column name is `IncidentName`.
+
+- `window_days` = Number of days to search for related fires. Default is 7 days.
+
+- `radius_km` = Max distance for nearby fires. Default is 100 km.
+
+### Details
+Creates the column in the dataset for the haversine distance using the `haversine_km` function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.
+
+### Value
+Returns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.
+
+## build_final_dataset  
+### Description
+End to end pipeline of cleaning, merging, and adding fire proximity parameters
+
+### Usage
+`build_final_dataset(raw_aqs, raw_udaq, raw_fires)`
+
+### Arguments
+- `raw_aqs` = Raw AQS dataset.
+
+- `raw_udaq` = Raw UDAQ dataset.
+
+- `raw_fires` = Raw fires dataset.
+
+### Details
+Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the `clean_aqs_daily` function and then using the `pivot_aqs_wide` function to pivot wider. Then, it uses the `clean_and_merge_air` function to clean `raw_udaq` and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using `clean_fires`. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the `add_fire_metrics` function.
+
+### Value
+Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.
 

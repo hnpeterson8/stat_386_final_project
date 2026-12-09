@@ -315,9 +315,11 @@ def add_fire_metrics(
 def build_final_dataset(raw_aqs, raw_udaq, raw_fires):
     """end-to-end pipeline: clean all 3 datasets, align to their overlapping date window,
     merge air monitors, and attach wildfire proximity metrics."""
+    # clean and combine aqs and udaq
     daily_aqs = clean_aqs_daily(raw_aqs)
     air1_wide = pivot_aqs_wide(daily_aqs)
     air_combined = clean_and_merge_air(air1_wide, raw_udaq)
+    # clean fires
     fires = clean_fires(raw_fires)
 
     # Filter to exact overlapping timeframe across air and fire datasets
@@ -335,6 +337,7 @@ def build_final_dataset(raw_aqs, raw_udaq, raw_fires):
         fires["discovery_date"].between(start_date, end_date)
     ].copy()
 
+    # final dataset has the fire metrics added in
     final_df = add_fire_metrics(air_trimmed, fires_trimmed)
 
     # Integrity checks

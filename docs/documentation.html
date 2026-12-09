@@ -74,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -124,14 +153,70 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#function-documentation" id="toc-function-documentation" class="nav-link active" data-scroll-target="#function-documentation">Function Documentation</a>
   <ul class="collapse">
-  <li><a href="#fetch_utah_aqs_daily" id="toc-fetch_utah_aqs_daily" class="nav-link" data-scroll-target="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a></li>
-  <li><a href="#clean_aqs_daily" id="toc-clean_aqs_daily" class="nav-link" data-scroll-target="#clean_aqs_daily">clean_aqs_daily</a></li>
-  <li><a href="#pivot_aqs_wide" id="toc-pivot_aqs_wide" class="nav-link" data-scroll-target="#pivot_aqs_wide">pivot_aqs_wide</a></li>
-  <li><a href="#clean_and_merge_air" id="toc-clean_and_merge_air" class="nav-link" data-scroll-target="#clean_and_merge_air">clean_and_merge_air</a></li>
-  <li><a href="#clean_fires" id="toc-clean_fires" class="nav-link" data-scroll-target="#clean_fires">clean_fires</a></li>
-  <li><a href="#haversine_km" id="toc-haversine_km" class="nav-link" data-scroll-target="#haversine_km">haversine_km</a></li>
-  <li><a href="#add_fire_metrics" id="toc-add_fire_metrics" class="nav-link" data-scroll-target="#add_fire_metrics">add_fire_metrics</a></li>
-  <li><a href="#build_final_dataset" id="toc-build_final_dataset" class="nav-link" data-scroll-target="#build_final_dataset">build_final_dataset</a></li>
+  <li><a href="#fetch_utah_aqs_daily" id="toc-fetch_utah_aqs_daily" class="nav-link" data-scroll-target="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a>
+  <ul class="collapse">
+  <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
+  <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
+  <li><a href="#arguments" id="toc-arguments" class="nav-link" data-scroll-target="#arguments">Arguments</a></li>
+  <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
+  <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
+  </ul></li>
+  <li><a href="#clean_aqs_daily" id="toc-clean_aqs_daily" class="nav-link" data-scroll-target="#clean_aqs_daily">clean_aqs_daily</a>
+  <ul class="collapse">
+  <li><a href="#description-1" id="toc-description-1" class="nav-link" data-scroll-target="#description-1">Description</a></li>
+  <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1">Usage</a></li>
+  <li><a href="#arguments-1" id="toc-arguments-1" class="nav-link" data-scroll-target="#arguments-1">Arguments</a></li>
+  <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1">Details</a></li>
+  <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1">Value</a></li>
+  </ul></li>
+  <li><a href="#pivot_aqs_wide" id="toc-pivot_aqs_wide" class="nav-link" data-scroll-target="#pivot_aqs_wide">pivot_aqs_wide</a>
+  <ul class="collapse">
+  <li><a href="#description-2" id="toc-description-2" class="nav-link" data-scroll-target="#description-2">Description</a></li>
+  <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2">Usage</a></li>
+  <li><a href="#arguments-2" id="toc-arguments-2" class="nav-link" data-scroll-target="#arguments-2">Arguments</a></li>
+  <li><a href="#details-2" id="toc-details-2" class="nav-link" data-scroll-target="#details-2">Details</a></li>
+  <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2">Value</a></li>
+  </ul></li>
+  <li><a href="#clean_and_merge_air" id="toc-clean_and_merge_air" class="nav-link" data-scroll-target="#clean_and_merge_air">clean_and_merge_air</a>
+  <ul class="collapse">
+  <li><a href="#description-3" id="toc-description-3" class="nav-link" data-scroll-target="#description-3">Description</a></li>
+  <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3">Usage</a></li>
+  <li><a href="#arguments-3" id="toc-arguments-3" class="nav-link" data-scroll-target="#arguments-3">Arguments</a></li>
+  <li><a href="#details-3" id="toc-details-3" class="nav-link" data-scroll-target="#details-3">Details</a></li>
+  <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3">Value</a></li>
+  </ul></li>
+  <li><a href="#clean_fires" id="toc-clean_fires" class="nav-link" data-scroll-target="#clean_fires">clean_fires</a>
+  <ul class="collapse">
+  <li><a href="#description-4" id="toc-description-4" class="nav-link" data-scroll-target="#description-4">Description</a></li>
+  <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4">Usage</a></li>
+  <li><a href="#arguments-4" id="toc-arguments-4" class="nav-link" data-scroll-target="#arguments-4">Arguments</a></li>
+  <li><a href="#details-4" id="toc-details-4" class="nav-link" data-scroll-target="#details-4">Details</a></li>
+  <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4">Value</a></li>
+  </ul></li>
+  <li><a href="#haversine_km" id="toc-haversine_km" class="nav-link" data-scroll-target="#haversine_km">haversine_km</a>
+  <ul class="collapse">
+  <li><a href="#description-5" id="toc-description-5" class="nav-link" data-scroll-target="#description-5">Description</a></li>
+  <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5">Usage</a></li>
+  <li><a href="#arguments-5" id="toc-arguments-5" class="nav-link" data-scroll-target="#arguments-5">Arguments</a></li>
+  <li><a href="#details-5" id="toc-details-5" class="nav-link" data-scroll-target="#details-5">Details</a></li>
+  <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5">Value</a></li>
+  </ul></li>
+  <li><a href="#add_fire_metrics" id="toc-add_fire_metrics" class="nav-link" data-scroll-target="#add_fire_metrics">add_fire_metrics</a>
+  <ul class="collapse">
+  <li><a href="#description-6" id="toc-description-6" class="nav-link" data-scroll-target="#description-6">Description</a></li>
+  <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6">Usage</a></li>
+  <li><a href="#arguments-6" id="toc-arguments-6" class="nav-link" data-scroll-target="#arguments-6">Arguments</a></li>
+  <li><a href="#details-6" id="toc-details-6" class="nav-link" data-scroll-target="#details-6">Details</a></li>
+  <li><a href="#value-6" id="toc-value-6" class="nav-link" data-scroll-target="#value-6">Value</a></li>
+  </ul></li>
+  <li><a href="#build_final_dataset" id="toc-build_final_dataset" class="nav-link" data-scroll-target="#build_final_dataset">build_final_dataset</a>
+  <ul class="collapse">
+  <li><a href="#description-7" id="toc-description-7" class="nav-link" data-scroll-target="#description-7">Description</a></li>
+  <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7">Usage</a></li>
+  <li><a href="#arguments-7" id="toc-arguments-7" class="nav-link" data-scroll-target="#arguments-7">Arguments</a></li>
+  <li><a href="#details-7" id="toc-details-7" class="nav-link" data-scroll-target="#details-7">Details</a></li>
+  <li><a href="#value-7" id="toc-value-7" class="nav-link" data-scroll-target="#value-7">Value</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -172,29 +257,218 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <section id="fetch_utah_aqs_daily" class="level2">
 <h2 class="anchored" data-anchor-id="fetch_utah_aqs_daily">fetch_utah_aqs_daily</h2>
+<section id="description" class="level3">
+<h3 class="anchored" data-anchor-id="description">Description</h3>
+<p>Used to pull the data from EPA’s AQS database for a specific state across a specified timeframe.</p>
+</section>
+<section id="usage" class="level3">
+<h3 class="anchored" data-anchor-id="usage">Usage</h3>
+<p><code>fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")</code></p>
+</section>
+<section id="arguments" class="level3">
+<h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
+<ul>
+<li><p><code>start_year</code> = Start year for data collection.</p></li>
+<li><p><code>end_year</code> = End year for data collection.</p></li>
+<li><p><code>param_codes</code> = The air quality variables you want to pull. The <code>param_codes</code> that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.</p></li>
+<li><p><code>state_fips</code> = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the <a href="&quot;https://aqs.epa.gov/aqsweb/documents/data_api.html&quot;">EPA website</a>.</p></li>
+</ul>
+</section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Details</h3>
+<p>Before running this function, an API key and valid email must be saved in a <code>.env</code> file within the same folder as the script you are running. The API email must be saved as a variable named <code>EPA_AQS_EMAIL</code> and the API key must be saved as a variable named <code>EPA_AQS_KEY</code>. To get your own API key it takes about a minute. Go to the <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html">EPA AQS website</a> and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.</p>
+</section>
+<section id="value" class="level3">
+<h3 class="anchored" data-anchor-id="value">Value</h3>
+<p>Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.</p>
+</section>
 </section>
 <section id="clean_aqs_daily" class="level2">
 <h2 class="anchored" data-anchor-id="clean_aqs_daily">clean_aqs_daily</h2>
+<section id="description-1" class="level3">
+<h3 class="anchored" data-anchor-id="description-1">Description</h3>
+<p>The AQS dataset (<code>raw_aqs</code>) that is pulled using <code>fetch_utah_aqs_daily</code> is a very raw dataset needing cleaning before doing anything else.</p>
+</section>
+<section id="usage-1" class="level3">
+<h3 class="anchored" data-anchor-id="usage-1">Usage</h3>
+<p><code>clean_aqs_daily(raw_aqs)</code></p>
+</section>
+<section id="arguments-1" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-1">Arguments</h3>
+<ul>
+<li><code>raw_aqs</code> = Raw AQS pandas dataframe to be cleaned.</li>
+</ul>
+</section>
+<section id="details-1" class="level3">
+<h3 class="anchored" data-anchor-id="details-1">Details</h3>
+<p>Cleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.</p>
+</section>
+<section id="value-1" class="level3">
+<h3 class="anchored" data-anchor-id="value-1">Value</h3>
+<p>Returns a cleaned pandas dataframe.</p>
+</section>
 </section>
 <section id="pivot_aqs_wide" class="level2">
 <h2 class="anchored" data-anchor-id="pivot_aqs_wide">pivot_aqs_wide</h2>
+<section id="description-2" class="level3">
+<h3 class="anchored" data-anchor-id="description-2">Description</h3>
+<p>Each row of the <code>daily_aqs</code> dataframe represents one day and one measurement. We want one row per day that includes all measurements.</p>
+</section>
+<section id="usage-2" class="level3">
+<h3 class="anchored" data-anchor-id="usage-2">Usage</h3>
+<p><code>pivot_aqs_wide(daily_aqs)</code></p>
+</section>
+<section id="arguments-2" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-2">Arguments</h3>
+<ul>
+<li><code>daily_aqs</code> = cleaned AQS data frame</li>
+</ul>
+</section>
+<section id="details-2" class="level3">
+<h3 class="anchored" data-anchor-id="details-2">Details</h3>
+<p>Puts the <code>daily_aqs</code> dataframe into wide format so that each of the pollutant measurements are their own column.</p>
+</section>
+<section id="value-2" class="level3">
+<h3 class="anchored" data-anchor-id="value-2">Value</h3>
+<p>Returns a wide format pandas data frame for easier joining.</p>
+</section>
 </section>
 <section id="clean_and_merge_air" class="level2">
 <h2 class="anchored" data-anchor-id="clean_and_merge_air">clean_and_merge_air</h2>
+<section id="description-3" class="level3">
+<h3 class="anchored" data-anchor-id="description-3">Description</h3>
+<p>Takes the air quality data set (<code>air1_wide</code>) that was just cleaned and join it with the raw dataset from UDAQ.</p>
+</section>
+<section id="usage-3" class="level3">
+<h3 class="anchored" data-anchor-id="usage-3">Usage</h3>
+<p><code>clean_and_merge_air(air1_wide, raw_udaq)</code></p>
+</section>
+<section id="arguments-3" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-3">Arguments</h3>
+<ul>
+<li><p><code>air1_wide</code> = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.</p></li>
+<li><p><code>raw_udaq</code> = Raw dataset from UDAQ. ADD MORE HERE!!!!!</p></li>
+</ul>
+</section>
+<section id="details-3" class="level3">
+<h3 class="anchored" data-anchor-id="details-3">Details</h3>
+<p>First cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.</p>
+</section>
+<section id="value-3" class="level3">
+<h3 class="anchored" data-anchor-id="value-3">Value</h3>
+<p>Returns a merged pandas dataframe that includes more data related to fires and station location.</p>
+</section>
 </section>
 <section id="clean_fires" class="level2">
 <h2 class="anchored" data-anchor-id="clean_fires">clean_fires</h2>
+<section id="description-4" class="level3">
+<h3 class="anchored" data-anchor-id="description-4">Description</h3>
+<p>Cleans the dataset which includes fires from Utah and surrounding states.</p>
+</section>
+<section id="usage-4" class="level3">
+<h3 class="anchored" data-anchor-id="usage-4">Usage</h3>
+<p><code>clean_fires(raw_fires)</code></p>
+</section>
+<section id="arguments-4" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-4">Arguments</h3>
+<ul>
+<li><code>raw_fires</code> = Raw dataframe with fire information from Utah and surrounding states</li>
+</ul>
+</section>
+<section id="details-4" class="level3">
+<h3 class="anchored" data-anchor-id="details-4">Details</h3>
+<p>Standardizes datetime for the discovery date for the fire. Converts the <code>latitude</code> and <code>longitude</code> variables to numeric values.</p>
+</section>
+<section id="value-4" class="level3">
+<h3 class="anchored" data-anchor-id="value-4">Value</h3>
+<p>Returns a cleaned pandas data frame that is ready to be joined.</p>
+</section>
 </section>
 <section id="haversine_km" class="level2">
 <h2 class="anchored" data-anchor-id="haversine_km">haversine_km</h2>
+<section id="description-5" class="level3">
+<h3 class="anchored" data-anchor-id="description-5">Description</h3>
+<p>Calculates the “great-circle” distance between latitude and longitude coordinates.</p>
+</section>
+<section id="usage-5" class="level3">
+<h3 class="anchored" data-anchor-id="usage-5">Usage</h3>
+<p><code>haversine_km(lat1, lon1, lat2, lon2)</code></p>
+</section>
+<section id="arguments-5" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-5">Arguments</h3>
+<ul>
+<li><p><code>lat1</code> = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.</p></li>
+<li><p><code>lon1</code> = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.</p></li>
+<li><p><code>lat2</code> = Latitude coordinate for the discovery location of the fire from the fires dataset.</p></li>
+<li><p><code>lon2</code> = Longitude coordinate for the discovery location of the fire from the fires dataset.</p></li>
+</ul>
+</section>
+<section id="details-5" class="level3">
+<h3 class="anchored" data-anchor-id="details-5">Details</h3>
+<p>Computes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. <span class="math inline">\(R = 6371\)</span> is the radius of the earth. We find <span class="math inline">\(a\)</span> by <span class="math inline">\(a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2\)</span>. The final distance is calculated as <span class="math inline">\(2\times\r\times\arcsin(\sqrt(a))\)</span>.</p>
+</section>
+<section id="value-5" class="level3">
+<h3 class="anchored" data-anchor-id="value-5">Value</h3>
+<p>Returns a numeric value which is the haversine distance between points.</p>
+</section>
 </section>
 <section id="add_fire_metrics" class="level2">
 <h2 class="anchored" data-anchor-id="add_fire_metrics">add_fire_metrics</h2>
+<section id="description-6" class="level3">
+<h3 class="anchored" data-anchor-id="description-6">Description</h3>
+<p>Attaches the fire information to the air quality data.</p>
+</section>
+<section id="usage-6" class="level3">
+<h3 class="anchored" data-anchor-id="usage-6">Usage</h3>
+<p><code>add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)</code></p>
+</section>
+<section id="arguments-6" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-6">Arguments</h3>
+<ul>
+<li><p><code>air_df</code> = Air quality dataframe.</p></li>
+<li><p><code>fires_df</code> = Fires dataframe</p></li>
+<li><p><code>fire_name_col</code> = Name of column listing the name of the fire. Default column name is <code>IncidentName</code>.</p></li>
+<li><p><code>window_days</code> = Number of days to search for related fires. Default is 7 days.</p></li>
+<li><p><code>radius_km</code> = Max distance for nearby fires. Default is 100 km.</p></li>
+</ul>
+</section>
+<section id="details-6" class="level3">
+<h3 class="anchored" data-anchor-id="details-6">Details</h3>
+<p>Creates the column in the dataset for the haversine distance using the <code>haversine_km</code> function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.</p>
+</section>
+<section id="value-6" class="level3">
+<h3 class="anchored" data-anchor-id="value-6">Value</h3>
+<p>Returns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.</p>
+</section>
 </section>
 <section id="build_final_dataset" class="level2">
 <h2 class="anchored" data-anchor-id="build_final_dataset">build_final_dataset</h2>
+<section id="description-7" class="level3">
+<h3 class="anchored" data-anchor-id="description-7">Description</h3>
+<p>End to end pipeline of cleaning, merging, and adding fire proximity parameters</p>
+</section>
+<section id="usage-7" class="level3">
+<h3 class="anchored" data-anchor-id="usage-7">Usage</h3>
+<p><code>build_final_dataset(raw_aqs, raw_udaq, raw_fires)</code></p>
+</section>
+<section id="arguments-7" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-7">Arguments</h3>
+<ul>
+<li><p><code>raw_aqs</code> = Raw AQS dataset.</p></li>
+<li><p><code>raw_udaq</code> = Raw UDAQ dataset.</p></li>
+<li><p><code>raw_fires</code> = Raw fires dataset.</p></li>
+</ul>
+</section>
+<section id="details-7" class="level3">
+<h3 class="anchored" data-anchor-id="details-7">Details</h3>
+<p>Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the <code>clean_aqs_daily</code> function and then using the <code>pivot_aqs_wide</code> function to pivot wider. Then, it uses the <code>clean_and_merge_air</code> function to clean <code>raw_udaq</code> and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using <code>clean_fires</code>. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the <code>add_fire_metrics</code> function.</p>
+</section>
+<section id="value-7" class="level3">
+<h3 class="anchored" data-anchor-id="value-7">Value</h3>
+<p>Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.</p>
 
 
+</section>
 </section>
 </section>
 
