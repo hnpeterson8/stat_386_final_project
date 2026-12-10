@@ -1,5 +1,10 @@
 import pandas as pd
+
 #import matplotlib.pyplot as plt
+from stat_386_final_project.visualization import (
+    create_aligned_windows,
+    find_exposure_onsets,
+)
 
 DATA_PATH = "data/clean/final_data.csv"
 df = pd.read_csv(DATA_PATH)
@@ -84,3 +89,113 @@ if not paired.empty:
         "Share of matched station-months where near readings were higher:",
         round((paired["near_minus_far_pm25"] > 0).mean(), 3),
     )
+
+
+
+#########################
+### A Better Analysis ###
+#########################
+DATA_PATH = "data/clean/final_data.csv"
+df = pd.read_csv(DATA_PATH)
+
+# Station proximity episodes
+### (episode after 14 days with no fires within 25km)
+events = find_exposure_onsets(
+    df,
+    date_col="date_local",
+    station_col="station_id",
+    distance_col="nearest_fire_km",
+    threshold=25,
+    clean_days=14,
+)
+print("Proximity Episodes found:", len(events))
+
+windows = create_aligned_windows(
+    df,
+    events,
+    date_col="date_local",
+    value_col="pm25",
+    station_col="station_id",
+    days_before=14,
+    days_after=30,
+    min_baseline_days=7,
+)
+print("Episodes with useable windows:", windows["event_id"].nunique())
+
+# Summarize episodes
+event_results = []
+for event_id, group in windows.groupby("event_id", sort=False):
+    # define events
+    group = group.sort_values("date")
+    event_start = group["event_start"].iloc[0]
+    event_end = group["event_end"].iloc[0]
+    baseline = group["baseline"].iloc[0]
+
+    during = group.loc[(group["period"] == "During") & group["value"].notna()]
+    if during.empty:
+        continue
+    
+    # find peak
+    peak = during.loc[during["value"].idxmax()]
+    peak_pm25 = peak["value"]
+    peak_increase = peak_pm25 - baseline
+    days_to_peak = int(peak["relative_day_start"])
+
+    # recovery
+    post = group.loc[group["date"] > event_end].sort_values("date")
+    recovery_date = pd.NaT
+
+    for i in range(len(post)-2):
+        three_days = post.iloc[i: i+3]
+        consecutive_days = (
+            three_days["date"].diff().dropna().eq(pd.Timedelta(days=1)).all()
+        )
+        readings_available = three_days["value"].notna().all()
+        at_or_below_baseline = (three_days["value"] <= baseline).all()
+
+        if consecutive_days and readings_available and at_or_below_baseline:
+            recovery_date = three_days["date"].iloc[0]
+            break
+    if pd.notna(recovery_date):
+        days_to_recover = (recovery_date - event_end).days
+    else:
+        days_to_recover = pd.NA
+        
+        # append results
+    event_results.append(
+        {"event_id": event_id,
+        "station_id": group["station"].iloc[0],
+        "event_start": event_start,
+        "event_end": event_end,
+        "baseline_pm25": baseline,
+        "peak_pm25": peak_pm25,
+        "peak_increase_pm25": peak_increase,
+        "days_to_peak": days_to_peak,
+        "recovery_date": recovery_date,
+        "days_to_recover": days_to_recover,}
+    )
+
+event_summary = pd.DataFrame(event_results)
+print("Episodes with 1+ PM2.5 reading during episodes:", len(event_summary))
+
+if not event_summary.empty:
+    print("Episode-level summary:")
+    print(event_summary[
+        ["baseline_pm25",
+        "peak_pm25",
+        "peak_increase_pm25",
+        "days_to_peak",
+        "days_to_recover",]
+        ].describe().round(2))
+
+    recovered = event_summary["days_to_recover"].notna()
+
+    print(f"Recovered within 30 days:"
+        f"{recovered.sum()} of {len(event_summary)} episodes")
+
+    if recovered.any():
+        print("Median days to recovery:", event_summary.loc[recovered, "days_to_recover"].median())
+
+else:
+    print("No episodes had PM2.5 reading during episode.")
+     
