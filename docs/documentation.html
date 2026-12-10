@@ -132,7 +132,7 @@ window.Quarto = {
 <span class="menu-text">Package Documentation</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./streamlit.html"> 
+    <a class="nav-link" href="https://stat386finalproject-fire.streamlit.app/"> 
 <span class="menu-text">Streamlit App</span></a>
   </li>  
 </ul>
@@ -153,6 +153,7 @@ window.Quarto = {
   <ul>
   <li><a href="#function-documentation" id="toc-function-documentation" class="nav-link active" data-scroll-target="#function-documentation">Function Documentation</a>
   <ul class="collapse">
+  <li><a href="#data-pulling-and-data-cleaning" id="toc-data-pulling-and-data-cleaning" class="nav-link" data-scroll-target="#data-pulling-and-data-cleaning"><strong>Data Pulling and Data Cleaning</strong></a></li>
   <li><a href="#fetch_utah_aqs_daily" id="toc-fetch_utah_aqs_daily" class="nav-link" data-scroll-target="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
@@ -161,7 +162,7 @@ window.Quarto = {
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   </ul></li>
-  <li><a href="#clean_aqs_daily" id="toc-clean_aqs_daily" class="nav-link" data-scroll-target="#clean_aqs_daily">clean_aqs_daily</a>
+  <li><a href="#fetch_udaq_pm25" id="toc-fetch_udaq_pm25" class="nav-link" data-scroll-target="#fetch_udaq_pm25">fetch_udaq_pm25</a>
   <ul class="collapse">
   <li><a href="#description-1" id="toc-description-1" class="nav-link" data-scroll-target="#description-1">Description</a></li>
   <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1">Usage</a></li>
@@ -169,7 +170,7 @@ window.Quarto = {
   <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1">Details</a></li>
   <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1">Value</a></li>
   </ul></li>
-  <li><a href="#pivot_aqs_wide" id="toc-pivot_aqs_wide" class="nav-link" data-scroll-target="#pivot_aqs_wide">pivot_aqs_wide</a>
+  <li><a href="#fetch_udaq_station_info" id="toc-fetch_udaq_station_info" class="nav-link" data-scroll-target="#fetch_udaq_station_info">fetch_udaq_station_info</a>
   <ul class="collapse">
   <li><a href="#description-2" id="toc-description-2" class="nav-link" data-scroll-target="#description-2">Description</a></li>
   <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2">Usage</a></li>
@@ -177,7 +178,7 @@ window.Quarto = {
   <li><a href="#details-2" id="toc-details-2" class="nav-link" data-scroll-target="#details-2">Details</a></li>
   <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2">Value</a></li>
   </ul></li>
-  <li><a href="#clean_and_merge_air" id="toc-clean_and_merge_air" class="nav-link" data-scroll-target="#clean_and_merge_air">clean_and_merge_air</a>
+  <li><a href="#clean_udaq_pm25" id="toc-clean_udaq_pm25" class="nav-link" data-scroll-target="#clean_udaq_pm25">clean_udaq_pm25</a>
   <ul class="collapse">
   <li><a href="#description-3" id="toc-description-3" class="nav-link" data-scroll-target="#description-3">Description</a></li>
   <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3">Usage</a></li>
@@ -185,7 +186,7 @@ window.Quarto = {
   <li><a href="#details-3" id="toc-details-3" class="nav-link" data-scroll-target="#details-3">Details</a></li>
   <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3">Value</a></li>
   </ul></li>
-  <li><a href="#clean_fires" id="toc-clean_fires" class="nav-link" data-scroll-target="#clean_fires">clean_fires</a>
+  <li><a href="#clean_udaq_station_info" id="toc-clean_udaq_station_info" class="nav-link" data-scroll-target="#clean_udaq_station_info">clean_udaq_station_info</a>
   <ul class="collapse">
   <li><a href="#description-4" id="toc-description-4" class="nav-link" data-scroll-target="#description-4">Description</a></li>
   <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4">Usage</a></li>
@@ -193,7 +194,7 @@ window.Quarto = {
   <li><a href="#details-4" id="toc-details-4" class="nav-link" data-scroll-target="#details-4">Details</a></li>
   <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4">Value</a></li>
   </ul></li>
-  <li><a href="#haversine_km" id="toc-haversine_km" class="nav-link" data-scroll-target="#haversine_km">haversine_km</a>
+  <li><a href="#build_udaq_dataset" id="toc-build_udaq_dataset" class="nav-link" data-scroll-target="#build_udaq_dataset">build_udaq_dataset</a>
   <ul class="collapse">
   <li><a href="#description-5" id="toc-description-5" class="nav-link" data-scroll-target="#description-5">Description</a></li>
   <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5">Usage</a></li>
@@ -201,7 +202,7 @@ window.Quarto = {
   <li><a href="#details-5" id="toc-details-5" class="nav-link" data-scroll-target="#details-5">Details</a></li>
   <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5">Value</a></li>
   </ul></li>
-  <li><a href="#add_fire_metrics" id="toc-add_fire_metrics" class="nav-link" data-scroll-target="#add_fire_metrics">add_fire_metrics</a>
+  <li><a href="#clean_aqs_daily" id="toc-clean_aqs_daily" class="nav-link" data-scroll-target="#clean_aqs_daily">clean_aqs_daily</a>
   <ul class="collapse">
   <li><a href="#description-6" id="toc-description-6" class="nav-link" data-scroll-target="#description-6">Description</a></li>
   <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6">Usage</a></li>
@@ -209,13 +210,118 @@ window.Quarto = {
   <li><a href="#details-6" id="toc-details-6" class="nav-link" data-scroll-target="#details-6">Details</a></li>
   <li><a href="#value-6" id="toc-value-6" class="nav-link" data-scroll-target="#value-6">Value</a></li>
   </ul></li>
-  <li><a href="#build_final_dataset" id="toc-build_final_dataset" class="nav-link" data-scroll-target="#build_final_dataset">build_final_dataset</a>
+  <li><a href="#pivot_aqs_wide" id="toc-pivot_aqs_wide" class="nav-link" data-scroll-target="#pivot_aqs_wide">pivot_aqs_wide</a>
   <ul class="collapse">
   <li><a href="#description-7" id="toc-description-7" class="nav-link" data-scroll-target="#description-7">Description</a></li>
   <li><a href="#usage-7" id="toc-usage-7" class="nav-link" data-scroll-target="#usage-7">Usage</a></li>
   <li><a href="#arguments-7" id="toc-arguments-7" class="nav-link" data-scroll-target="#arguments-7">Arguments</a></li>
   <li><a href="#details-7" id="toc-details-7" class="nav-link" data-scroll-target="#details-7">Details</a></li>
   <li><a href="#value-7" id="toc-value-7" class="nav-link" data-scroll-target="#value-7">Value</a></li>
+  </ul></li>
+  <li><a href="#clean_and_merge_air" id="toc-clean_and_merge_air" class="nav-link" data-scroll-target="#clean_and_merge_air">clean_and_merge_air</a>
+  <ul class="collapse">
+  <li><a href="#description-8" id="toc-description-8" class="nav-link" data-scroll-target="#description-8">Description</a></li>
+  <li><a href="#usage-8" id="toc-usage-8" class="nav-link" data-scroll-target="#usage-8">Usage</a></li>
+  <li><a href="#arguments-8" id="toc-arguments-8" class="nav-link" data-scroll-target="#arguments-8">Arguments</a></li>
+  <li><a href="#details-8" id="toc-details-8" class="nav-link" data-scroll-target="#details-8">Details</a></li>
+  <li><a href="#value-8" id="toc-value-8" class="nav-link" data-scroll-target="#value-8">Value</a></li>
+  </ul></li>
+  <li><a href="#clean_fires" id="toc-clean_fires" class="nav-link" data-scroll-target="#clean_fires">clean_fires</a>
+  <ul class="collapse">
+  <li><a href="#description-9" id="toc-description-9" class="nav-link" data-scroll-target="#description-9">Description</a></li>
+  <li><a href="#usage-9" id="toc-usage-9" class="nav-link" data-scroll-target="#usage-9">Usage</a></li>
+  <li><a href="#arguments-9" id="toc-arguments-9" class="nav-link" data-scroll-target="#arguments-9">Arguments</a></li>
+  <li><a href="#details-9" id="toc-details-9" class="nav-link" data-scroll-target="#details-9">Details</a></li>
+  <li><a href="#value-9" id="toc-value-9" class="nav-link" data-scroll-target="#value-9">Value</a></li>
+  </ul></li>
+  <li><a href="#haversine_km" id="toc-haversine_km" class="nav-link" data-scroll-target="#haversine_km">haversine_km</a>
+  <ul class="collapse">
+  <li><a href="#description-10" id="toc-description-10" class="nav-link" data-scroll-target="#description-10">Description</a></li>
+  <li><a href="#usage-10" id="toc-usage-10" class="nav-link" data-scroll-target="#usage-10">Usage</a></li>
+  <li><a href="#arguments-10" id="toc-arguments-10" class="nav-link" data-scroll-target="#arguments-10">Arguments</a></li>
+  <li><a href="#details-10" id="toc-details-10" class="nav-link" data-scroll-target="#details-10">Details</a></li>
+  <li><a href="#value-10" id="toc-value-10" class="nav-link" data-scroll-target="#value-10">Value</a></li>
+  </ul></li>
+  <li><a href="#add_fire_metrics" id="toc-add_fire_metrics" class="nav-link" data-scroll-target="#add_fire_metrics">add_fire_metrics</a>
+  <ul class="collapse">
+  <li><a href="#description-11" id="toc-description-11" class="nav-link" data-scroll-target="#description-11">Description</a></li>
+  <li><a href="#usage-11" id="toc-usage-11" class="nav-link" data-scroll-target="#usage-11">Usage</a></li>
+  <li><a href="#arguments-11" id="toc-arguments-11" class="nav-link" data-scroll-target="#arguments-11">Arguments</a></li>
+  <li><a href="#details-11" id="toc-details-11" class="nav-link" data-scroll-target="#details-11">Details</a></li>
+  <li><a href="#value-11" id="toc-value-11" class="nav-link" data-scroll-target="#value-11">Value</a></li>
+  </ul></li>
+  <li><a href="#build_final_dataset" id="toc-build_final_dataset" class="nav-link" data-scroll-target="#build_final_dataset">build_final_dataset</a>
+  <ul class="collapse">
+  <li><a href="#description-12" id="toc-description-12" class="nav-link" data-scroll-target="#description-12">Description</a></li>
+  <li><a href="#usage-12" id="toc-usage-12" class="nav-link" data-scroll-target="#usage-12">Usage</a></li>
+  <li><a href="#arguments-12" id="toc-arguments-12" class="nav-link" data-scroll-target="#arguments-12">Arguments</a></li>
+  <li><a href="#details-12" id="toc-details-12" class="nav-link" data-scroll-target="#details-12">Details</a></li>
+  <li><a href="#value-12" id="toc-value-12" class="nav-link" data-scroll-target="#value-12">Value</a></li>
+  </ul></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><strong>Visualization</strong></a></li>
+  <li><a href="#plot_distribution" id="toc-plot_distribution" class="nav-link" data-scroll-target="#plot_distribution">plot_boxplot</a>
+  <ul class="collapse">
+  <li><a href="#description-13" id="toc-description-13" class="nav-link" data-scroll-target="#description-13">Description</a></li>
+  <li><a href="#usage-13" id="toc-usage-13" class="nav-link" data-scroll-target="#usage-13">Usage</a></li>
+  <li><a href="#arguments-13" id="toc-arguments-13" class="nav-link" data-scroll-target="#arguments-13">Arguments</a></li>
+  <li><a href="#details-13" id="toc-details-13" class="nav-link" data-scroll-target="#details-13">Details</a></li>
+  <li><a href="#value-13" id="toc-value-13" class="nav-link" data-scroll-target="#value-13">Value</a></li>
+  </ul></li>
+  <li><a href="#plot_relationship" id="toc-plot_relationship" class="nav-link" data-scroll-target="#plot_relationship">plot_relationship</a>
+  <ul class="collapse">
+  <li><a href="#description-14" id="toc-description-14" class="nav-link" data-scroll-target="#description-14">Description</a></li>
+  <li><a href="#usage-14" id="toc-usage-14" class="nav-link" data-scroll-target="#usage-14">Usage</a></li>
+  <li><a href="#arguments-14" id="toc-arguments-14" class="nav-link" data-scroll-target="#arguments-14">Arguments</a></li>
+  <li><a href="#details-14" id="toc-details-14" class="nav-link" data-scroll-target="#details-14">Details</a></li>
+  <li><a href="#value-14" id="toc-value-14" class="nav-link" data-scroll-target="#value-14">Value</a></li>
+  </ul></li>
+  <li><a href="#plot_activity_over_time" id="toc-plot_activity_over_time" class="nav-link" data-scroll-target="#plot_activity_over_time">plot_activity_over_time</a>
+  <ul class="collapse">
+  <li><a href="#description-15" id="toc-description-15" class="nav-link" data-scroll-target="#description-15">Description</a></li>
+  <li><a href="#usage-15" id="toc-usage-15" class="nav-link" data-scroll-target="#usage-15">Usage</a></li>
+  <li><a href="#arguments-15" id="toc-arguments-15" class="nav-link" data-scroll-target="#arguments-15">Arguments</a></li>
+  <li><a href="#details-15" id="toc-details-15" class="nav-link" data-scroll-target="#details-15">Details</a></li>
+  <li><a href="#value-15" id="toc-value-15" class="nav-link" data-scroll-target="#value-15">Value</a></li>
+  </ul></li>
+  <li><a href="#plot_binned_relationship" id="toc-plot_binned_relationship" class="nav-link" data-scroll-target="#plot_binned_relationship">plot_binned_relationship</a>
+  <ul class="collapse">
+  <li><a href="#description-16" id="toc-description-16" class="nav-link" data-scroll-target="#description-16">Description</a></li>
+  <li><a href="#usage-16" id="toc-usage-16" class="nav-link" data-scroll-target="#usage-16">Usage</a></li>
+  <li><a href="#arguments-16" id="toc-arguments-16" class="nav-link" data-scroll-target="#arguments-16">Arguments</a></li>
+  <li><a href="#details-16" id="toc-details-16" class="nav-link" data-scroll-target="#details-16">Details</a></li>
+  <li><a href="#value-16" id="toc-value-16" class="nav-link" data-scroll-target="#value-16">Value</a></li>
+  </ul></li>
+  <li><a href="#plot_group_differences" id="toc-plot_group_differences" class="nav-link" data-scroll-target="#plot_group_differences">plot_group_differences</a>
+  <ul class="collapse">
+  <li><a href="#description-17" id="toc-description-17" class="nav-link" data-scroll-target="#description-17">Description</a></li>
+  <li><a href="#usage-17" id="toc-usage-17" class="nav-link" data-scroll-target="#usage-17">Usage</a></li>
+  <li><a href="#arguments-17" id="toc-arguments-17" class="nav-link" data-scroll-target="#arguments-17">Arguments</a></li>
+  <li><a href="#details-17" id="toc-details-17" class="nav-link" data-scroll-target="#details-17">Details</a></li>
+  <li><a href="#value-17" id="toc-value-17" class="nav-link" data-scroll-target="#value-17">Value</a></li>
+  </ul></li>
+  <li><a href="#create_aligned_windows" id="toc-create_aligned_windows" class="nav-link" data-scroll-target="#create_aligned_windows">create_aligned_windows</a>
+  <ul class="collapse">
+  <li><a href="#description-18" id="toc-description-18" class="nav-link" data-scroll-target="#description-18">Description</a></li>
+  <li><a href="#usage-18" id="toc-usage-18" class="nav-link" data-scroll-target="#usage-18">Usage</a></li>
+  <li><a href="#arguments-18" id="toc-arguments-18" class="nav-link" data-scroll-target="#arguments-18">Arguments</a></li>
+  <li><a href="#details-18" id="toc-details-18" class="nav-link" data-scroll-target="#details-18">Details</a></li>
+  <li><a href="#value-18" id="toc-value-18" class="nav-link" data-scroll-target="#value-18">Value</a></li>
+  </ul></li>
+  <li><a href="#find_exposure_onsets" id="toc-find_exposure_onsets" class="nav-link" data-scroll-target="#find_exposure_onsets">find_exposure_onsets</a>
+  <ul class="collapse">
+  <li><a href="#description-19" id="toc-description-19" class="nav-link" data-scroll-target="#description-19">Description</a></li>
+  <li><a href="#usage-19" id="toc-usage-19" class="nav-link" data-scroll-target="#usage-19">Usage</a></li>
+  <li><a href="#arguments-19" id="toc-arguments-19" class="nav-link" data-scroll-target="#arguments-19">Arguments</a></li>
+  <li><a href="#details-19" id="toc-details-19" class="nav-link" data-scroll-target="#details-19">Details</a></li>
+  <li><a href="#value-19" id="toc-value-19" class="nav-link" data-scroll-target="#value-19">Value</a></li>
+  </ul></li>
+  <li><a href="#plot_multiple_event_trends" id="toc-plot_multiple_event_trends" class="nav-link" data-scroll-target="#plot_multiple_event_trends">plot_multiple_event_trends</a>
+  <ul class="collapse">
+  <li><a href="#description-20" id="toc-description-20" class="nav-link" data-scroll-target="#description-20">Description</a></li>
+  <li><a href="#usage-20" id="toc-usage-20" class="nav-link" data-scroll-target="#usage-20">Usage</a></li>
+  <li><a href="#arguments-20" id="toc-arguments-20" class="nav-link" data-scroll-target="#arguments-20">Arguments</a></li>
+  <li><a href="#details-20" id="toc-details-20" class="nav-link" data-scroll-target="#details-20">Details</a></li>
+  <li><a href="#value-20" id="toc-value-20" class="nav-link" data-scroll-target="#value-20">Value</a></li>
   </ul></li>
   </ul></li>
   </ul>
@@ -245,8 +351,14 @@ window.Quarto = {
 
 <section id="function-documentation" class="level1">
 <h1>Function Documentation</h1>
-<p>Below are the list of functions available in the package - <a href="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a></p>
+<p>Below are the list of functions available in the package -</p>
 <ul>
+<li><p><a href="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a></p></li>
+<li><p><a href="#fetch_udaq_pm25">fetch_udaq_pm25</a></p></li>
+<li><p><a href="#fetch_udaq_station_info">fetch_udaq_station_info</a></p></li>
+<li><p><a href="#clean_udaq_pm25">clean_udaq_pm25</a></p></li>
+<li><p><a href="#clean_udaq_station_info">clean_udaq_station_info</a></p></li>
+<li><p><a href="#build_udaq_dataset">build_udaq_dataset</a></p></li>
 <li><p><a href="#clean_aqs_daily">clean_aqs_daily</a></p></li>
 <li><p><a href="#pivot_aqs_wide">pivot_aqs_wide</a></p></li>
 <li><p><a href="#clean_and_merge_air">clean_and_merge_air</a></p></li>
@@ -254,7 +366,18 @@ window.Quarto = {
 <li><p><a href="#haversine_km">haversine_km</a></p></li>
 <li><p><a href="#add_fire_metrics">add_fire_metrics</a></p></li>
 <li><p><a href="#build_final_dataset">build_final_dataset</a></p></li>
+<li><p><a href="#plot_distribution">plot_distribution</a></p></li>
+<li><p><a href="#plot_relationship">plot_relationship</a></p></li>
+<li><p><a href="#plot_activity_over_time">plot_activity_over_time</a></p></li>
+<li><p><a href="#plot_binned_relationship">plot_binned_relationship</a></p></li>
+<li><p><a href="#plot_group_differences">plot_group_differences</a></p></li>
+<li><p><a href="#create_aligned_windows">create_aligned_windows</a></p></li>
+<li><p><a href="#find_exposure_onsets">find_exposure_onsets</a></p></li>
+<li><p><a href="#plot_multiple_event_trends">plot_multiple_event_trends</a></p></li>
 </ul>
+<section id="data-pulling-and-data-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-pulling-and-data-cleaning"><strong>Data Pulling and Data Cleaning</strong></h2>
+</section>
 <section id="fetch_utah_aqs_daily" class="level2">
 <h2 class="anchored" data-anchor-id="fetch_utah_aqs_daily">fetch_utah_aqs_daily</h2>
 <section id="description" class="level3">
@@ -281,121 +404,219 @@ window.Quarto = {
 <section id="value" class="level3">
 <h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.</p>
+<hr>
+</section>
+</section>
+<section id="fetch_udaq_pm25" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_udaq_pm25">fetch_udaq_pm25</h2>
+<section id="description-1" class="level3">
+<h3 class="anchored" data-anchor-id="description-1">Description</h3>
+<p>Downloads yearly PM2.5 datasets from the Utah Division of Air Quality (UDAQ) website and saves them as CSV files in the specified directory.</p>
+</section>
+<section id="usage-1" class="level3">
+<h3 class="anchored" data-anchor-id="usage-1">Usage</h3>
+<p><code>fetch_udaq_pm25(raw_dir, start_year=2020, end_year=2025)</code></p>
+</section>
+<section id="arguments-1" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-1">Arguments</h3>
+<p><code>raw_dir</code> = A string or Path object specifying the directory where the downloaded CSV files will be saved.</p>
+<p><code>start_year</code> = An integer specifying the first year of data to download. Defaults to 2020.</p>
+<p><code>end_year</code> = An integer specifying the last year of data to download (inclusive). Defaults to 2025.</p>
+</section>
+<section id="details-1" class="level3">
+<h3 class="anchored" data-anchor-id="details-1">Details</h3>
+<p>The function downloads PM2.5 data for each year within the specified range from the UDAQ data archive. If the specified directory does not exist, the function creates it automatically. Each dataset is saved as `{year}-PM2.5.csv`. The function raises an error if `start_year` is greater than `end_year` or if the download request fails.</p>
+</section>
+<section id="value-1" class="level3">
+<h3 class="anchored" data-anchor-id="value-1">Value</h3>
+</section>
+</section>
+<section id="fetch_udaq_station_info" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_udaq_station_info">fetch_udaq_station_info</h2>
+<section id="description-2" class="level3">
+<h3 class="anchored" data-anchor-id="description-2">Description</h3>
+</section>
+<section id="usage-2" class="level3">
+<h3 class="anchored" data-anchor-id="usage-2">Usage</h3>
+</section>
+<section id="arguments-2" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-2">Arguments</h3>
+</section>
+<section id="details-2" class="level3">
+<h3 class="anchored" data-anchor-id="details-2">Details</h3>
+</section>
+<section id="value-2" class="level3">
+<h3 class="anchored" data-anchor-id="value-2">Value</h3>
+</section>
+</section>
+<section id="clean_udaq_pm25" class="level2">
+<h2 class="anchored" data-anchor-id="clean_udaq_pm25">clean_udaq_pm25</h2>
+<section id="description-3" class="level3">
+<h3 class="anchored" data-anchor-id="description-3">Description</h3>
+</section>
+<section id="usage-3" class="level3">
+<h3 class="anchored" data-anchor-id="usage-3">Usage</h3>
+</section>
+<section id="arguments-3" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-3">Arguments</h3>
+</section>
+<section id="details-3" class="level3">
+<h3 class="anchored" data-anchor-id="details-3">Details</h3>
+</section>
+<section id="value-3" class="level3">
+<h3 class="anchored" data-anchor-id="value-3">Value</h3>
+</section>
+</section>
+<section id="clean_udaq_station_info" class="level2">
+<h2 class="anchored" data-anchor-id="clean_udaq_station_info">clean_udaq_station_info</h2>
+<section id="description-4" class="level3">
+<h3 class="anchored" data-anchor-id="description-4">Description</h3>
+</section>
+<section id="usage-4" class="level3">
+<h3 class="anchored" data-anchor-id="usage-4">Usage</h3>
+</section>
+<section id="arguments-4" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-4">Arguments</h3>
+</section>
+<section id="details-4" class="level3">
+<h3 class="anchored" data-anchor-id="details-4">Details</h3>
+</section>
+<section id="value-4" class="level3">
+<h3 class="anchored" data-anchor-id="value-4">Value</h3>
+</section>
+</section>
+<section id="build_udaq_dataset" class="level2">
+<h2 class="anchored" data-anchor-id="build_udaq_dataset">build_udaq_dataset</h2>
+<section id="description-5" class="level3">
+<h3 class="anchored" data-anchor-id="description-5">Description</h3>
+</section>
+<section id="usage-5" class="level3">
+<h3 class="anchored" data-anchor-id="usage-5">Usage</h3>
+</section>
+<section id="arguments-5" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-5">Arguments</h3>
+</section>
+<section id="details-5" class="level3">
+<h3 class="anchored" data-anchor-id="details-5">Details</h3>
+</section>
+<section id="value-5" class="level3">
+<h3 class="anchored" data-anchor-id="value-5">Value</h3>
+<hr>
 </section>
 </section>
 <section id="clean_aqs_daily" class="level2">
 <h2 class="anchored" data-anchor-id="clean_aqs_daily">clean_aqs_daily</h2>
-<section id="description-1" class="level3">
-<h3 class="anchored" data-anchor-id="description-1">Description</h3>
+<section id="description-6" class="level3">
+<h3 class="anchored" data-anchor-id="description-6">Description</h3>
 <p>The AQS dataset (<code>raw_aqs</code>) that is pulled using <code>fetch_utah_aqs_daily</code> is a very raw dataset needing cleaning before doing anything else.</p>
 </section>
-<section id="usage-1" class="level3">
-<h3 class="anchored" data-anchor-id="usage-1">Usage</h3>
+<section id="usage-6" class="level3">
+<h3 class="anchored" data-anchor-id="usage-6">Usage</h3>
 <p><code>clean_aqs_daily(raw_aqs)</code></p>
 </section>
-<section id="arguments-1" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-1">Arguments</h3>
+<section id="arguments-6" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-6">Arguments</h3>
 <ul>
 <li><code>raw_aqs</code> = Raw AQS pandas dataframe to be cleaned.</li>
 </ul>
 </section>
-<section id="details-1" class="level3">
-<h3 class="anchored" data-anchor-id="details-1">Details</h3>
+<section id="details-6" class="level3">
+<h3 class="anchored" data-anchor-id="details-6">Details</h3>
 <p>Cleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.</p>
 </section>
-<section id="value-1" class="level3">
-<h3 class="anchored" data-anchor-id="value-1">Value</h3>
+<section id="value-6" class="level3">
+<h3 class="anchored" data-anchor-id="value-6">Value</h3>
 <p>Returns a cleaned pandas dataframe.</p>
 </section>
 </section>
 <section id="pivot_aqs_wide" class="level2">
 <h2 class="anchored" data-anchor-id="pivot_aqs_wide">pivot_aqs_wide</h2>
-<section id="description-2" class="level3">
-<h3 class="anchored" data-anchor-id="description-2">Description</h3>
+<section id="description-7" class="level3">
+<h3 class="anchored" data-anchor-id="description-7">Description</h3>
 <p>Each row of the <code>daily_aqs</code> dataframe represents one day and one measurement. We want one row per day that includes all measurements.</p>
 </section>
-<section id="usage-2" class="level3">
-<h3 class="anchored" data-anchor-id="usage-2">Usage</h3>
+<section id="usage-7" class="level3">
+<h3 class="anchored" data-anchor-id="usage-7">Usage</h3>
 <p><code>pivot_aqs_wide(daily_aqs)</code></p>
 </section>
-<section id="arguments-2" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-2">Arguments</h3>
+<section id="arguments-7" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-7">Arguments</h3>
 <ul>
 <li><code>daily_aqs</code> = cleaned AQS data frame</li>
 </ul>
 </section>
-<section id="details-2" class="level3">
-<h3 class="anchored" data-anchor-id="details-2">Details</h3>
+<section id="details-7" class="level3">
+<h3 class="anchored" data-anchor-id="details-7">Details</h3>
 <p>Puts the <code>daily_aqs</code> dataframe into wide format so that each of the pollutant measurements are their own column.</p>
 </section>
-<section id="value-2" class="level3">
-<h3 class="anchored" data-anchor-id="value-2">Value</h3>
+<section id="value-7" class="level3">
+<h3 class="anchored" data-anchor-id="value-7">Value</h3>
 <p>Returns a wide format pandas data frame for easier joining.</p>
 </section>
 </section>
 <section id="clean_and_merge_air" class="level2">
 <h2 class="anchored" data-anchor-id="clean_and_merge_air">clean_and_merge_air</h2>
-<section id="description-3" class="level3">
-<h3 class="anchored" data-anchor-id="description-3">Description</h3>
+<section id="description-8" class="level3">
+<h3 class="anchored" data-anchor-id="description-8">Description</h3>
 <p>Takes the air quality data set (<code>air1_wide</code>) that was just cleaned and join it with the raw dataset from UDAQ.</p>
 </section>
-<section id="usage-3" class="level3">
-<h3 class="anchored" data-anchor-id="usage-3">Usage</h3>
+<section id="usage-8" class="level3">
+<h3 class="anchored" data-anchor-id="usage-8">Usage</h3>
 <p><code>clean_and_merge_air(air1_wide, raw_udaq)</code></p>
 </section>
-<section id="arguments-3" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-3">Arguments</h3>
+<section id="arguments-8" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-8">Arguments</h3>
 <ul>
 <li><p><code>air1_wide</code> = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.</p></li>
 <li><p><code>raw_udaq</code> = Raw dataset from UDAQ. ADD MORE HERE!!!!!</p></li>
 </ul>
 </section>
-<section id="details-3" class="level3">
-<h3 class="anchored" data-anchor-id="details-3">Details</h3>
+<section id="details-8" class="level3">
+<h3 class="anchored" data-anchor-id="details-8">Details</h3>
 <p>First cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.</p>
 </section>
-<section id="value-3" class="level3">
-<h3 class="anchored" data-anchor-id="value-3">Value</h3>
+<section id="value-8" class="level3">
+<h3 class="anchored" data-anchor-id="value-8">Value</h3>
 <p>Returns a merged pandas dataframe that includes more data related to fires and station location.</p>
 </section>
 </section>
 <section id="clean_fires" class="level2">
 <h2 class="anchored" data-anchor-id="clean_fires">clean_fires</h2>
-<section id="description-4" class="level3">
-<h3 class="anchored" data-anchor-id="description-4">Description</h3>
+<section id="description-9" class="level3">
+<h3 class="anchored" data-anchor-id="description-9">Description</h3>
 <p>Cleans the dataset which includes fires from Utah and surrounding states.</p>
 </section>
-<section id="usage-4" class="level3">
-<h3 class="anchored" data-anchor-id="usage-4">Usage</h3>
+<section id="usage-9" class="level3">
+<h3 class="anchored" data-anchor-id="usage-9">Usage</h3>
 <p><code>clean_fires(raw_fires)</code></p>
 </section>
-<section id="arguments-4" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-4">Arguments</h3>
+<section id="arguments-9" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-9">Arguments</h3>
 <ul>
 <li><code>raw_fires</code> = Raw dataframe with fire information from Utah and surrounding states</li>
 </ul>
 </section>
-<section id="details-4" class="level3">
-<h3 class="anchored" data-anchor-id="details-4">Details</h3>
+<section id="details-9" class="level3">
+<h3 class="anchored" data-anchor-id="details-9">Details</h3>
 <p>Standardizes datetime for the discovery date for the fire. Converts the <code>latitude</code> and <code>longitude</code> variables to numeric values.</p>
 </section>
-<section id="value-4" class="level3">
-<h3 class="anchored" data-anchor-id="value-4">Value</h3>
+<section id="value-9" class="level3">
+<h3 class="anchored" data-anchor-id="value-9">Value</h3>
 <p>Returns a cleaned pandas data frame that is ready to be joined.</p>
 </section>
 </section>
 <section id="haversine_km" class="level2">
 <h2 class="anchored" data-anchor-id="haversine_km">haversine_km</h2>
-<section id="description-5" class="level3">
-<h3 class="anchored" data-anchor-id="description-5">Description</h3>
+<section id="description-10" class="level3">
+<h3 class="anchored" data-anchor-id="description-10">Description</h3>
 <p>Calculates the “great-circle” distance between latitude and longitude coordinates.</p>
 </section>
-<section id="usage-5" class="level3">
-<h3 class="anchored" data-anchor-id="usage-5">Usage</h3>
+<section id="usage-10" class="level3">
+<h3 class="anchored" data-anchor-id="usage-10">Usage</h3>
 <p><code>haversine_km(lat1, lon1, lat2, lon2)</code></p>
 </section>
-<section id="arguments-5" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-5">Arguments</h3>
+<section id="arguments-10" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-10">Arguments</h3>
 <ul>
 <li><p><code>lat1</code> = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.</p></li>
 <li><p><code>lon1</code> = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.</p></li>
@@ -403,27 +624,27 @@ window.Quarto = {
 <li><p><code>lon2</code> = Longitude coordinate for the discovery location of the fire from the fires dataset.</p></li>
 </ul>
 </section>
-<section id="details-5" class="level3">
-<h3 class="anchored" data-anchor-id="details-5">Details</h3>
+<section id="details-10" class="level3">
+<h3 class="anchored" data-anchor-id="details-10">Details</h3>
 <p>Computes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. <span class="math inline">\(R = 6371\)</span> is the radius of the earth. We find <span class="math inline">\(a\)</span> by <span class="math inline">\(a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2\)</span>. The final distance is calculated as <span class="math inline">\(2\times\r\times\arcsin(\sqrt(a))\)</span>.</p>
 </section>
-<section id="value-5" class="level3">
-<h3 class="anchored" data-anchor-id="value-5">Value</h3>
+<section id="value-10" class="level3">
+<h3 class="anchored" data-anchor-id="value-10">Value</h3>
 <p>Returns a numeric value which is the haversine distance between points.</p>
 </section>
 </section>
 <section id="add_fire_metrics" class="level2">
 <h2 class="anchored" data-anchor-id="add_fire_metrics">add_fire_metrics</h2>
-<section id="description-6" class="level3">
-<h3 class="anchored" data-anchor-id="description-6">Description</h3>
+<section id="description-11" class="level3">
+<h3 class="anchored" data-anchor-id="description-11">Description</h3>
 <p>Attaches the fire information to the air quality data.</p>
 </section>
-<section id="usage-6" class="level3">
-<h3 class="anchored" data-anchor-id="usage-6">Usage</h3>
+<section id="usage-11" class="level3">
+<h3 class="anchored" data-anchor-id="usage-11">Usage</h3>
 <p><code>add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)</code></p>
 </section>
-<section id="arguments-6" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-6">Arguments</h3>
+<section id="arguments-11" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-11">Arguments</h3>
 <ul>
 <li><p><code>air_df</code> = Air quality dataframe.</p></li>
 <li><p><code>fires_df</code> = Fires dataframe</p></li>
@@ -432,40 +653,188 @@ window.Quarto = {
 <li><p><code>radius_km</code> = Max distance for nearby fires. Default is 100 km.</p></li>
 </ul>
 </section>
-<section id="details-6" class="level3">
-<h3 class="anchored" data-anchor-id="details-6">Details</h3>
+<section id="details-11" class="level3">
+<h3 class="anchored" data-anchor-id="details-11">Details</h3>
 <p>Creates the column in the dataset for the haversine distance using the <code>haversine_km</code> function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.</p>
 </section>
-<section id="value-6" class="level3">
-<h3 class="anchored" data-anchor-id="value-6">Value</h3>
+<section id="value-11" class="level3">
+<h3 class="anchored" data-anchor-id="value-11">Value</h3>
 <p>Returns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.</p>
 </section>
 </section>
 <section id="build_final_dataset" class="level2">
 <h2 class="anchored" data-anchor-id="build_final_dataset">build_final_dataset</h2>
-<section id="description-7" class="level3">
-<h3 class="anchored" data-anchor-id="description-7">Description</h3>
+<section id="description-12" class="level3">
+<h3 class="anchored" data-anchor-id="description-12">Description</h3>
 <p>End to end pipeline of cleaning, merging, and adding fire proximity parameters</p>
 </section>
-<section id="usage-7" class="level3">
-<h3 class="anchored" data-anchor-id="usage-7">Usage</h3>
+<section id="usage-12" class="level3">
+<h3 class="anchored" data-anchor-id="usage-12">Usage</h3>
 <p><code>build_final_dataset(raw_aqs, raw_udaq, raw_fires)</code></p>
 </section>
-<section id="arguments-7" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-7">Arguments</h3>
+<section id="arguments-12" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-12">Arguments</h3>
 <ul>
 <li><p><code>raw_aqs</code> = Raw AQS dataset.</p></li>
 <li><p><code>raw_udaq</code> = Raw UDAQ dataset.</p></li>
 <li><p><code>raw_fires</code> = Raw fires dataset.</p></li>
 </ul>
 </section>
-<section id="details-7" class="level3">
-<h3 class="anchored" data-anchor-id="details-7">Details</h3>
+<section id="details-12" class="level3">
+<h3 class="anchored" data-anchor-id="details-12">Details</h3>
 <p>Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the <code>clean_aqs_daily</code> function and then using the <code>pivot_aqs_wide</code> function to pivot wider. Then, it uses the <code>clean_and_merge_air</code> function to clean <code>raw_udaq</code> and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using <code>clean_fires</code>. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the <code>add_fire_metrics</code> function.</p>
 </section>
-<section id="value-7" class="level3">
-<h3 class="anchored" data-anchor-id="value-7">Value</h3>
+<section id="value-12" class="level3">
+<h3 class="anchored" data-anchor-id="value-12">Value</h3>
 <p>Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.</p>
+<hr>
+</section>
+</section>
+<section id="visualization" class="level2">
+<h2 class="anchored" data-anchor-id="visualization"><strong>Visualization</strong></h2>
+</section>
+<section id="plot_distribution" class="level2">
+<h2 class="anchored" data-anchor-id="plot_distribution">plot_boxplot</h2>
+<section id="description-13" class="level3">
+<h3 class="anchored" data-anchor-id="description-13">Description</h3>
+</section>
+<section id="usage-13" class="level3">
+<h3 class="anchored" data-anchor-id="usage-13">Usage</h3>
+</section>
+<section id="arguments-13" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-13">Arguments</h3>
+</section>
+<section id="details-13" class="level3">
+<h3 class="anchored" data-anchor-id="details-13">Details</h3>
+</section>
+<section id="value-13" class="level3">
+<h3 class="anchored" data-anchor-id="value-13">Value</h3>
+</section>
+</section>
+<section id="plot_relationship" class="level2">
+<h2 class="anchored" data-anchor-id="plot_relationship">plot_relationship</h2>
+<section id="description-14" class="level3">
+<h3 class="anchored" data-anchor-id="description-14">Description</h3>
+</section>
+<section id="usage-14" class="level3">
+<h3 class="anchored" data-anchor-id="usage-14">Usage</h3>
+</section>
+<section id="arguments-14" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-14">Arguments</h3>
+</section>
+<section id="details-14" class="level3">
+<h3 class="anchored" data-anchor-id="details-14">Details</h3>
+</section>
+<section id="value-14" class="level3">
+<h3 class="anchored" data-anchor-id="value-14">Value</h3>
+</section>
+</section>
+<section id="plot_activity_over_time" class="level2">
+<h2 class="anchored" data-anchor-id="plot_activity_over_time">plot_activity_over_time</h2>
+<section id="description-15" class="level3">
+<h3 class="anchored" data-anchor-id="description-15">Description</h3>
+</section>
+<section id="usage-15" class="level3">
+<h3 class="anchored" data-anchor-id="usage-15">Usage</h3>
+</section>
+<section id="arguments-15" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-15">Arguments</h3>
+</section>
+<section id="details-15" class="level3">
+<h3 class="anchored" data-anchor-id="details-15">Details</h3>
+</section>
+<section id="value-15" class="level3">
+<h3 class="anchored" data-anchor-id="value-15">Value</h3>
+</section>
+</section>
+<section id="plot_binned_relationship" class="level2">
+<h2 class="anchored" data-anchor-id="plot_binned_relationship">plot_binned_relationship</h2>
+<section id="description-16" class="level3">
+<h3 class="anchored" data-anchor-id="description-16">Description</h3>
+</section>
+<section id="usage-16" class="level3">
+<h3 class="anchored" data-anchor-id="usage-16">Usage</h3>
+</section>
+<section id="arguments-16" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-16">Arguments</h3>
+</section>
+<section id="details-16" class="level3">
+<h3 class="anchored" data-anchor-id="details-16">Details</h3>
+</section>
+<section id="value-16" class="level3">
+<h3 class="anchored" data-anchor-id="value-16">Value</h3>
+</section>
+</section>
+<section id="plot_group_differences" class="level2">
+<h2 class="anchored" data-anchor-id="plot_group_differences">plot_group_differences</h2>
+<section id="description-17" class="level3">
+<h3 class="anchored" data-anchor-id="description-17">Description</h3>
+</section>
+<section id="usage-17" class="level3">
+<h3 class="anchored" data-anchor-id="usage-17">Usage</h3>
+</section>
+<section id="arguments-17" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-17">Arguments</h3>
+</section>
+<section id="details-17" class="level3">
+<h3 class="anchored" data-anchor-id="details-17">Details</h3>
+</section>
+<section id="value-17" class="level3">
+<h3 class="anchored" data-anchor-id="value-17">Value</h3>
+</section>
+</section>
+<section id="create_aligned_windows" class="level2">
+<h2 class="anchored" data-anchor-id="create_aligned_windows">create_aligned_windows</h2>
+<section id="description-18" class="level3">
+<h3 class="anchored" data-anchor-id="description-18">Description</h3>
+</section>
+<section id="usage-18" class="level3">
+<h3 class="anchored" data-anchor-id="usage-18">Usage</h3>
+</section>
+<section id="arguments-18" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-18">Arguments</h3>
+</section>
+<section id="details-18" class="level3">
+<h3 class="anchored" data-anchor-id="details-18">Details</h3>
+</section>
+<section id="value-18" class="level3">
+<h3 class="anchored" data-anchor-id="value-18">Value</h3>
+</section>
+</section>
+<section id="find_exposure_onsets" class="level2">
+<h2 class="anchored" data-anchor-id="find_exposure_onsets">find_exposure_onsets</h2>
+<section id="description-19" class="level3">
+<h3 class="anchored" data-anchor-id="description-19">Description</h3>
+</section>
+<section id="usage-19" class="level3">
+<h3 class="anchored" data-anchor-id="usage-19">Usage</h3>
+</section>
+<section id="arguments-19" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-19">Arguments</h3>
+</section>
+<section id="details-19" class="level3">
+<h3 class="anchored" data-anchor-id="details-19">Details</h3>
+</section>
+<section id="value-19" class="level3">
+<h3 class="anchored" data-anchor-id="value-19">Value</h3>
+</section>
+</section>
+<section id="plot_multiple_event_trends" class="level2">
+<h2 class="anchored" data-anchor-id="plot_multiple_event_trends">plot_multiple_event_trends</h2>
+<section id="description-20" class="level3">
+<h3 class="anchored" data-anchor-id="description-20">Description</h3>
+</section>
+<section id="usage-20" class="level3">
+<h3 class="anchored" data-anchor-id="usage-20">Usage</h3>
+</section>
+<section id="arguments-20" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-20">Arguments</h3>
+</section>
+<section id="details-20" class="level3">
+<h3 class="anchored" data-anchor-id="details-20">Details</h3>
+</section>
+<section id="value-20" class="level3">
+<h3 class="anchored" data-anchor-id="value-20">Value</h3>
 
 
 </section>

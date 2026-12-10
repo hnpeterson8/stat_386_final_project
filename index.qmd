@@ -33,13 +33,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from stat_386_final_project.visualization import (
-    plot_distribution,
     plot_activity_over_time,
     plot_binned_relationship,
     plot_group_differences,
     find_exposure_onsets,
     create_aligned_windows,
-    plot_multiple_event_trends
+    plot_multiple_event_trends,
+    plot_boxplot
 )
 
 df = pd.read_csv("data/clean/final_data.csv")
@@ -50,15 +50,20 @@ df["date_local"] = pd.to_datetime(df["date_local"])
 ```{python}
 #| eval: true
 #| echo: false
-fig, ax = plot_distribution(
+fig, ax = plot_boxplot(
     df,
-    variable ="pm25",
-    bins=50
+    value_col="pm25",
+    xlabel="PM2.5 Concentration (µg/m³)",
+    show_outliers=True
 )
 
-ax.set_title("Distribution of PM2.5 Concentrations")
+ax.set_title("Distribution of Daily PM2.5 Concentrations")
+
 plt.show()
+plt.close(fig)
 ```
+
+This plot shows the distribution of PM2.5. THe distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outliers points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.
 
 ### Wildfire Activity and PM2.5 Over Time
 
@@ -82,6 +87,10 @@ fig.tight_layout()
 plt.show()
 ```
 
+This plot shows that nearby wildfire activity follows a yearly pattern, having majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, where we have higher wildfire activity, especially in 2020 and 2021. 
+
+However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when it has low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
+
 ### Distance from Wildfires and PM2.5
 ```{python}
 #| echo: false
@@ -100,6 +109,8 @@ ax.set_title("PM2.5 by Distance from Wildfires")
 
 plt.show()
 ```
+
+The mean and median of PM2.5 concentrations tend to decrease as the distance from the nearest wildfire increases up to 200 km. This suggests that areas closer to wildfires tend to have higher PM2.5 concentrations. However, both the mean and median concentrations start to increase again beyond 200 km. This may be due to other factors, such as wind direction, and other sources of air pollution. Also, the number of observations decreases as the distance increases, which should be also considered when comparing these groups. Overall, the results suggest an association between wildfire proximity and PM2.5 concentrations.
 
 ### Wildfire-associated PM2.5 Differences Across Counties
 ```{python}
@@ -238,6 +249,8 @@ EDA and Insights, direct answer to question:
 
 Limitations and next steps:
 Limitations: the inversion
+wild fires ar enot fullyi independent
+could be better to involve the temperature to distinguish whether it is from other air pollution factors or from wild fire.
 
 
 Group member contributions:
