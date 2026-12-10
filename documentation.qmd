@@ -57,7 +57,6 @@ Below are the list of functions available in the package -
 Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
 
 ### Usage
-
 `fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")`
 
 ### Arguments
@@ -68,7 +67,7 @@ Used to pull the data from EPA's AQS database for a specific state across a spec
 
 - `param_codes` = The air quality variables you want to pull. The `param_codes` that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
 
-- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website](%22https://aqs.epa.gov/aqsweb/documents/data_api.html%22).
+- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website]("https://aqs.epa.gov/aqsweb/documents/data_api.html"). 
 
 ### Details
 
@@ -157,16 +156,17 @@ The function downloads PM2.5 data for each year within the specified range from 
 ## clean_aqs_daily {#clean_aqs_daily}
 
 ### Description
-
-The AQS dataset (`raw_aqs`) that is pulled using `fetch_utah_aqs_daily` is a very raw dataset needing cleaning before doing anything else.
+The AQS dataset (`raw_aqs`) that is pulled using `fetch_utah_aqs_daily` is a very raw dataset needing cleaning before doing anything else. 
 
 ### Usage
-
 `clean_aqs_daily(raw_aqs)`
 
 ### Arguments
 
 - `raw_aqs` = Raw AQS pandas dataframe to be cleaned.
+
+### Usage
+`clean_aqs_daily(raw_aqs)`
 
 ### Details
 
@@ -183,12 +183,14 @@ Returns a cleaned pandas dataframe.
 Each row of the `daily_aqs` dataframe represents one day and one measurement. We want one row per day that includes all measurements.
 
 ### Usage
-
 `pivot_aqs_wide(daily_aqs)`
 
 ### Arguments
 
 - `daily_aqs` = cleaned AQS data frame
+
+### Usage
+`pivot_aqs_wide(daily_aqs)`
 
 ### Details
 
@@ -201,11 +203,9 @@ Returns a wide format pandas data frame for easier joining.
 ## clean_and_merge_air {#clean_and_merge_air}
 
 ### Description
-
-Takes the air quality data set (`air1_wide`) that was just cleaned and join it with the raw dataset from UDAQ.
+Takes the air quality data set (`air1_wide`) that was just cleaned and join it with the raw dataset from UDAQ. 
 
 ### Usage
-
 `clean_and_merge_air(air1_wide, raw_udaq)`
 
 ### Arguments
@@ -213,6 +213,9 @@ Takes the air quality data set (`air1_wide`) that was just cleaned and join it w
 - `air1_wide` = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.
 
 - `raw_udaq` = Raw dataset from UDAQ. ADD MORE HERE!!!!!
+
+### Usage
+`clean_and_merge_air(air1_wide, raw_udaq)`
 
 ### Details
 
@@ -225,16 +228,17 @@ Returns a merged pandas dataframe that includes more data related to fires and s
 ## clean_fires {#clean_fires}
 
 ### Description
-
-Cleans the dataset which includes fires from Utah and surrounding states.
+Cleans the dataset which includes fires from Utah and surrounding states. 
 
 ### Usage
-
 `clean_fires(raw_fires)`
 
 ### Arguments
 
 - `raw_fires` = Raw dataframe with fire information from Utah and surrounding states
+
+### Usage
+`clean_fires(raw_fires)`
 
 ### Details
 
@@ -251,7 +255,6 @@ Returns a cleaned pandas data frame that is ready to be joined.
 Calculates the "great-circle" distance between latitude and longitude coordinates.
 
 ### Usage
-
 `haversine_km(lat1, lon1, lat2, lon2)`
 
 ### Arguments
@@ -264,8 +267,10 @@ Calculates the "great-circle" distance between latitude and longitude coordinate
 
 - `lon2` = Longitude coordinate for the discovery location of the fire from the fires dataset.
 
-### Details
+### Usage
+`haversine_km(lat1, lon1, lat2, lon2)`
 
+### Details
 Computes the Haversine distance (accounts for earth's curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. $R = 6371$ is the radius of the earth. We find $a$ by $a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2$. The final distance is calculated as $2\times\r\times\arcsin(\sqrt(a))$.
 
 ### Value
@@ -275,11 +280,9 @@ Returns a numeric value which is the haversine distance between points.
 ## add_fire_metrics {#add_fire_metrics}
 
 ### Description
-
-Attaches the fire information to the air quality data.
+Attaches the fire information to the air quality data. 
 
 ### Usage
-
 `add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)`
 
 ### Arguments
@@ -293,6 +296,9 @@ Attaches the fire information to the air quality data.
 - `window_days` = Number of days to search for related fires. Default is 7 days.
 
 - `radius_km` = Max distance for nearby fires. Default is 100 km.
+
+### Usage
+`add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)`
 
 ### Details
 
@@ -309,7 +315,6 @@ Returns the air quality dataset with columns markers if there are nearby fires, 
 End to end pipeline of cleaning, merging, and adding fire proximity parameters
 
 ### Usage
-
 `build_final_dataset(raw_aqs, raw_udaq, raw_fires)`
 
 ### Arguments
@@ -319,6 +324,9 @@ End to end pipeline of cleaning, merging, and adding fire proximity parameters
 - `raw_udaq` = Raw UDAQ dataset.
 
 - `raw_fires` = Raw fires dataset.
+
+### Usage
+`build_final_dataset(raw_aqs, raw_udaq, raw_fires)`
 
 ### Details
 

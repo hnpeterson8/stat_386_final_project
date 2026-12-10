@@ -12,6 +12,8 @@ website:
         text: Package Documentation
       - href: https://stat386finalproject-fire.streamlit.app/
         text: Streamlit App
+      - href: data_struct.qmd
+        text: Data Structure Table
 
 format:
   html:
