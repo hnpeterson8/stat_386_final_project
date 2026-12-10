@@ -1,5 +1,6 @@
 .venv/
 .env
+#data/
 data/raw/
 data/clean/*.geojson
 data/clean/regional_fire_incidents_clean.csv

@@ -1,0 +1,27 @@
+---
+title: "Custom Fire Dataset Dictionary"
+author: "Hailey Peterson, Allie McDonald, April Baik"
+---
+
+| Attribute | Type | Description | Values |
+| :-- | :-- | :-- | :-- |
+| date_local | datetime64[us] (str when reading from csv) |  |  |
+| station_id | str |  |  |
+| local_site_name | str |  |  | 
+latitude | float64 |  |  | 
+longitude | float64 |  |  | 
+arithmetic_mean_ozone float64 |  |  | 
+arithmetic_mean_pm10 | float64 |  |  | 
+aqi_ozone | float64 |  |  | 
+aqi_pm10 | float64 |  |  | 
+aqi_pm25 | float64 |  |  | 
+event_type | str |  |  | 
+epa_event_flag | bool |  |  | 
+station_name_clean | str |  |  | 
+pm25 | float64 |  |  | 
+county | str |  |  | 
+fips | float64 |  |  | 
+nearest_fire_km | float64 |  |  | 
+nearest_fire_name | str |  |  | 
+fires_within_100km | int64 |  |  | 
+nearby_fire_flag | bool |  |  | 

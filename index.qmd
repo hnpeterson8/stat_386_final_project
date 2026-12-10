@@ -217,17 +217,18 @@ Why it matters: Forest fires have always been a concern for the desert areas of 
 
 Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
 
-Data Sources: 
+Data Sources and Data Acquisition Methods: 
 
-- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). Scraped using API key.
+- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
 
-- UDAQ 
+- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality) 
 
-- Fire
+- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
 
-Data acquisition methods:
 
 Dataset structure:
+INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS
+For a more in-depth data structure table see [here](data_struct.qmd).
 
 Preparation decisions:
 Decided to normalize datasets to keep same time period across the various datasets. 
