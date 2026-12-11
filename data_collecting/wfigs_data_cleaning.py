@@ -8,7 +8,6 @@ from typing import Iterable
 
 import pandas as pd
 
-
 STATE_CODES = {
     "Arizona": "US-AZ",
     "California": "US-CA",
@@ -85,7 +84,7 @@ def _state_codes(states: Iterable[str] | str | None) -> list[str] | None:
     return codes
 
 
-def clean_incidents(
+def clean_wfigs_incidents(
     input_path: str | Path | None = None,
     output_path: str | Path | None = None,
     *,
@@ -190,6 +189,6 @@ def clean_incidents(
     return incidents
 
 if __name__ == "__main__":
-    clean_incidents()
+    clean_wfigs_incidents()
 
     

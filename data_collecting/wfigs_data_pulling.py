@@ -12,7 +12,6 @@ from typing import Iterable
 import pandas as pd
 import requests
 
-
 INCIDENT_QUERY_URL = (
     "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/"
     "InFORM_FireOccurrence_Public/FeatureServer/0/query"
@@ -30,7 +29,7 @@ STATE_CODES = {
 }
 
 # Keep the states used by the earlier regional collection script. Pass a
-# different list to pull_incidents() to change the region for a project.
+# different list to pull_wfigs_incidents() to change the region for a project.
 DEFAULT_STATES = tuple(STATE_CODES)
 
 INCIDENT_FIELDS = (
@@ -116,7 +115,7 @@ def _request_page(
     return result
 
 
-def fetch_incidents(
+def fetch_wfigs_incidents(
     states: Iterable[str] | str | None = DEFAULT_STATES,
     *,
     page_size: int = DEFAULT_PAGE_SIZE,
@@ -177,7 +176,7 @@ def fetch_incidents(
     return incidents
 
 
-def pull_incidents(
+def pull_wfigs_incidents(
     states: Iterable[str] | str | None = DEFAULT_STATES,
     *,
     output_path: str | Path | None = None,
@@ -193,7 +192,7 @@ def pull_incidents(
     ``project_root`` (or beside this module's project directory). The existing
     file is left untouched if the API request fails before the download ends.
     """
-    incidents = fetch_incidents(
+    incidents = fetch_wfigs_incidents(
         states=states,
         page_size=page_size,
         timeout=timeout,
@@ -217,4 +216,4 @@ def pull_incidents(
 
 
 if __name__ == "__main__":
-    pull_incidents()
+    pull_wfigs_incidents()

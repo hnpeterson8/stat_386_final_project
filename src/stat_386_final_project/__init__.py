@@ -8,6 +8,12 @@ from .visualization import (
     plot_boxplot
 )
 
+from .analysis import (
+    summarize_distance_groups,
+    analyze_proximity_events,
+    main
+)
+
 def main() -> None:
     print("Hello from stat-386-final-project!")
 

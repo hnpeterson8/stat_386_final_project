@@ -220,6 +220,104 @@ plt.show()
 
 ```
 
+# Analysis
+```{python}
+from stat_386_final_project.analysis import (
+    analyze_proximity_events,
+    summarize_distance_groups,
+)
+
+distance_summary, matched_station_months = summarize_distance_groups(df)
+
+events, windows, event_summary = analyze_proximity_events(
+    df,
+    distance_threshold_km=25,
+    clean_days=14,
+    days_before=14,
+    days_after=30,
+    min_baseline_days=7,
+    recovery_consecutive_days=3,
+)
+```
+
+## Distance Results
+``` {python}
+#| echo: false
+
+distance_summary.round(2)
+```
+
+```{python}
+#| echo: false
+
+matched_summary = pd.DataFrame(
+    {
+        "Statistic": [
+            "Matched station-months",
+            "Mean near-minus-far PM2.5 (µg/m³)",
+            "Median near-minus-far PM2.5 (µg/m³)",
+            "Share where near readings were higher",
+        ],
+        "Result": [
+            len(matched_station_months),
+            matched_station_months["near_minus_far_pm25"].mean(),
+            matched_station_months["near_minus_far_pm25"].median(),
+            (
+                matched_station_months["near_minus_far_pm25"] > 0
+            ).mean(),
+        ],
+    }
+)
+
+matched_summary.round(3)
+```
+
+Explain analytical choices
+
+## Event Response Results
+``` {python}
+#| echo: false
+
+recovered = event_summary["days_to_recover"].notna()
+
+event_results_table = pd.DataFrame(
+    {
+        "Measure": [
+            "Episodes found",
+            "Episodes with usable windows",
+            "Episodes with PM2.5 during the episode",
+            "Mean baseline PM2.5 (µg/m³)",
+            "Mean peak PM2.5 (µg/m³)",
+            "Mean peak increase over baseline (µg/m³)",
+            "Median peak increase over baseline (µg/m³)",
+            "Median days from episode start to peak",
+            "Episodes meeting the recovery rule within 30 days",
+            "Median days to recovery among recovered episodes",
+        ],
+        "Result": [
+            events["event_id"].nunique(),
+            windows["event_id"].nunique(),
+            len(event_summary),
+            event_summary["baseline_pm25"].mean(),
+            event_summary["peak_pm25"].mean(),
+            event_summary["peak_increase_pm25"].mean(),
+            event_summary["peak_increase_pm25"].median(),
+            event_summary["days_to_peak"].median(),
+            f"{recovered.sum()} of {len(event_summary)} ({recovered.mean():.1%})",
+            (
+                event_summary.loc[recovered, "days_to_recover"].median()
+                if recovered.any()
+                else "No episodes met the recovery rule"
+            ),
+        ],
+    }
+)
+
+event_results_table.round(2)
+```
+
+Explain analytical choices
+
 # Discussion
 evidence, limitations, and reasonable next steps.
 Clear motivating question: How do forest fires impact Utah's air pollution rate over time? 
@@ -258,8 +356,8 @@ Group member contributions:
 
 - Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.
 
-- Allie: Scraped and cleaned the WFIGS (fire) data.
+- Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.
 
 - April: Scraped and cleaned the UDAQ data.
 
-AI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea. 
+AI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea. AI also was used to turn analysis into functions.

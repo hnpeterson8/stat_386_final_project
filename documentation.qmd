@@ -18,6 +18,12 @@ Below are the list of functions available in the package -
 
 - [build_udaq_dataset](#build_udaq_dataset)
 
+- [fetch_wfigs_incidents](#fetch_wfigs_incidents)
+
+- [pull_wfigs_incidents](#pull_wfigs_incidents)
+
+- [clean_wfigs_incidents](#clean_wfigs_incidents)
+
 - [clean_aqs_daily](#clean_aqs_daily)
 
 - [pivot_aqs_wide](#pivot_aqs_wide)
@@ -47,6 +53,10 @@ Below are the list of functions available in the package -
 - [find_exposure_onsets](#find_exposure_onsets)
 
 - [plot_multiple_event_trends](#plot_multiple_event_trends)
+
+- [summarize_distance_groups](#summarize_distance_groups)
+
+- [analyze_proximity_events](#analyze_proximity_events)
 
 ## **Data Pulling and Data Cleaning**
 
@@ -140,6 +150,42 @@ The function downloads PM2.5 data for each year within the specified range from 
 ### Value
 
 ## build_udaq_dataset {#build_udaq_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## fetch_wfigs_dataset {#fetch_wfigs_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## pull_wfigs_dataset {#pull_wfigs_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## clean_wfigs_dataset {#clean_wfigs_dataset}
 
 ### Description
 
@@ -425,6 +471,30 @@ Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA
 ### Value
 
 ## plot_multiple_event_trends {#plot_multiple_event_trends}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## summarize_distance_groups {#summarize_distance_groups}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## analyze_proximity_events {#analyze_proximity_events}
 
 ### Description
 
