@@ -485,23 +485,72 @@ Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA
 ## summarize_distance_groups {#summarize_distance_groups}
 
 ### Description
+Summarize PM2.5 readings across 3 groups based on distance to the nearest active fire. Compares near and far groups within the same station, year, and month.
 
 ### Usage
+`distance_summary, matched_station_months = summarized_distance_groups(df)`
 
 ### Arguments
+- `df` = Station-day air-quality DataFrame.
+
+- `date_col` = Date column, defaults to `date_local`.
+
+- `station_col` = Monitoring-station column, defaults to `station_id`.
+
+- `value_col` = PM2.5 column, defaults to `pm25`.
+
+- `distance_col` = Distance-to-fire column, defaults to `nearest_fire_km`.
+
+- `months` = Months to include, defaults to May through October.
+
+- `min_readings` = Minimum readings required in each distance group of a station-month, defaults to 3.
 
 ### Details
+Distance groups include 25km or less, over 25km-100km, and over 100km. Table includes all useable station-day readings in selected months. Matched comparisons only include station-months with at least the minimum number of readings in both nearest and farthest groups.
 
 ### Value
+Returns a tuple:
+-`distance_summary`: one row per distance group with reading count, mean, and median PM2.5, and number of stations
+-`matched_station_months`: one row per distance group with near and far medians and near_minus_far_pm25.
 
 ## analyze_proximity_events {#analyze_proximity_events}
 
 ### Description
+Summarize PM2.5 readings around station-level episodes when a station is close to an active fire.
 
 ### Usage
+`events, windows, event_summary = analyze_proximity_events(df)`
 
 ### Arguments
+- `df` = Station-day air-quality DataFrame.
+
+- `date_col` = Date column, defaults to `date_local`.
+
+- `station_col` = Monitoring-station column, defaults to `station_id`.
+
+- `value_col` = PM2.5 column, defaults to `pm25`.
+
+- `distance_col` = Distance-to-fire column, defaults to `nearest_fire_km`.
+
+- `distance_threshold_km` = Distance defining exposed station-day, defaults to 25 km.
+
+- `clean_days` = Required known days outside distance threshold before new episode, defaults to 14.
+
+- `days_before` = Baseline-window length before episode, defaults to 14.
+
+- `days_after` = Number of days after episode ends to search for recovery, defaults to 30.
+
+- `min_baseline_days` = Minimum PM2.5 readings required in baseline window, defaults to 7.
+
+- `recovery_consecutive_days` = Consecutive measured days needed to count as recovered, defaults to 3.
+
+- `recovery_tolerance` = Amount allowed above baseline for recovery, defaults to 0.
 
 ### Details
+Station-level proximity episodes, not unique fire counts. The baseline is calculated from available PM2.5 readings before episode. A reading is counted as recovered when the specified number of consecutive days after episode ends have measured at or below baseline plus tolerance. Episodes without enough data or without qualifying recovery run are represented as such in returned results.
 
 ### Value
+Returns a tuple:
+- `events`: Detected proximity episodes with station, start date, and end date.
+- `windows`: Daily PM2.5 values around each usable episode, including baseline and change from baseline
+- `event_summary`: One row per episode with at least one PM2.5 reading during it including baseline, peak, peak increase, days to peak, recovery information. Missing days_to_recover means recovery was not confirmed in available post-episode window.
