@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-# histogram
+# boxplot
 def plot_boxplot(df, value_col, xlabel=None, show_outliers=True):
     """
     Create a horizontal boxplot of a numerical variable.
@@ -29,11 +29,7 @@ def plot_boxplot(df, value_col, xlabel=None, show_outliers=True):
         data,
         vert=False,
         showfliers=show_outliers,
-        flierprops={
-            "marker": "o",
-            "markersize": 3,
-            "alpha": 0.3
-        }
+        flierprops={"marker": "o", "markersize": 3, "alpha": 0.3},
     )
 
     ax.set_xlabel(xlabel or value_col)
