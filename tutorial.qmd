@@ -25,6 +25,8 @@ uv sync
 
 For instructions on collecting and preparing the dataset, refer to our [GitHub repository](https://github.com/hnpeterson8/stat_386_final_project).
 
+# ?? include cleaning and pulling tutorial??
+
 # 2. Import Required Packages
 
 ```{python}
@@ -88,12 +90,6 @@ plt.show()
 
 The `show_outliers` argument allows users to choose whether to display outliers.
 
-## Interpretation
-
-```{=html}
-<!-- Explain how to interpret the median, spread,
-and outliers in the boxplot. -->
-```
 
 # 6. Explore PM2.5 and Wildfire Activity Over Time
 
@@ -114,13 +110,6 @@ plt.show()
 ```
 
 The `frequency` argument allows users to change the time interval used to summarize the data.
-
-## Interpretation
-
-```{=html}
-<!-- Explain how users can compare temporal trends
-between PM2.5 and wildfire activity. -->
-```
 
 # 7. Explore Wildfire Proximity
 
@@ -143,12 +132,6 @@ Users can modify the `bins` argument to define different distance groups.
 
 The `min_count` argument specifies the minimum number of observations required to display a group.
 
-## Interpretation
-
-```{=html}
-<!-- Explain how to compare the mean and median
-PM2.5 concentrations across distance groups. -->
-```
 
 # 8. Compare PM2.5 Across Counties
 
@@ -166,13 +149,8 @@ fig, ax = plot_group_differences(
 plt.show()
 ```
 
-## Interpretation
 
-```{=html}
-<!-- Explain what positive and negative differences
-represent in this visualization. -->
-```
-# ANALYSIS TUTORIAL
+# ADD ANALYSIS TUTORIAL!!
 
 
 

@@ -148,6 +148,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./data_struct.html"> 
 <span class="menu-text">Data Structure Table</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./tutorial.html" aria-current="page"> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -169,22 +173,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#import-required-packages" id="toc-import-required-packages" class="nav-link" data-scroll-target="#import-required-packages">2. Import Required Packages</a></li>
   <li><a href="#load-the-dataset" id="toc-load-the-dataset" class="nav-link" data-scroll-target="#load-the-dataset">3. Load the Dataset</a></li>
   <li><a href="#select-a-county" id="toc-select-a-county" class="nav-link" data-scroll-target="#select-a-county">4. Select a County</a></li>
-  <li><a href="#explore-the-distribution-of-pm2.5" id="toc-explore-the-distribution-of-pm2.5" class="nav-link" data-scroll-target="#explore-the-distribution-of-pm2.5">5. Explore the Distribution of PM2.5</a>
-  <ul class="collapse">
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
-  </ul></li>
-  <li><a href="#explore-pm2.5-and-wildfire-activity-over-time" id="toc-explore-pm2.5-and-wildfire-activity-over-time" class="nav-link" data-scroll-target="#explore-pm2.5-and-wildfire-activity-over-time">6. Explore PM2.5 and Wildfire Activity Over Time</a>
-  <ul class="collapse">
-  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1">Interpretation</a></li>
-  </ul></li>
-  <li><a href="#explore-wildfire-proximity" id="toc-explore-wildfire-proximity" class="nav-link" data-scroll-target="#explore-wildfire-proximity">7. Explore Wildfire Proximity</a>
-  <ul class="collapse">
-  <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2">Interpretation</a></li>
-  </ul></li>
-  <li><a href="#compare-pm2.5-across-counties" id="toc-compare-pm2.5-across-counties" class="nav-link" data-scroll-target="#compare-pm2.5-across-counties">8. Compare PM2.5 Across Counties</a>
-  <ul class="collapse">
-  <li><a href="#interpretation-3" id="toc-interpretation-3" class="nav-link" data-scroll-target="#interpretation-3">Interpretation</a></li>
-  </ul></li>
+  <li><a href="#explore-the-distribution-of-pm2.5" id="toc-explore-the-distribution-of-pm2.5" class="nav-link" data-scroll-target="#explore-the-distribution-of-pm2.5">5. Explore the Distribution of PM2.5</a></li>
+  <li><a href="#explore-pm2.5-and-wildfire-activity-over-time" id="toc-explore-pm2.5-and-wildfire-activity-over-time" class="nav-link" data-scroll-target="#explore-pm2.5-and-wildfire-activity-over-time">6. Explore PM2.5 and Wildfire Activity Over Time</a></li>
+  <li><a href="#explore-wildfire-proximity" id="toc-explore-wildfire-proximity" class="nav-link" data-scroll-target="#explore-wildfire-proximity">7. Explore Wildfire Proximity</a></li>
+  <li><a href="#compare-pm2.5-across-counties" id="toc-compare-pm2.5-across-counties" class="nav-link" data-scroll-target="#compare-pm2.5-across-counties">8. Compare PM2.5 Across Counties</a></li>
   <li><a href="#analysis-tutorial" id="toc-analysis-tutorial" class="nav-link" data-scroll-target="#analysis-tutorial">ANALYSIS TUTORIAL</a></li>
   <li><a href="#further-exploration" id="toc-further-exploration" class="nav-link" data-scroll-target="#further-exploration">Further Exploration</a></li>
   </ul>
@@ -227,7 +219,7 @@ uv sync</code></pre>
 </section>
 <section id="import-required-packages" class="level1">
 <h1>2. Import Required Packages</h1>
-<div id="fa1a332b" class="cell" data-execution_count="1">
+<div id="639d2163" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -247,12 +239,12 @@ uv sync</code></pre>
 <section id="load-the-dataset" class="level1">
 <h1>3. Load the Dataset</h1>
 <p>We will use the cleaned dataset that contains daily air quality measurements and wildfire information.</p>
-<div id="1f4d9a95" class="cell" data-execution_count="2">
+<div id="126bf939" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/clean/final_data.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date_local"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date_local"</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="37">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
 
@@ -409,13 +401,13 @@ uv sync</code></pre>
 <section id="select-a-county" class="level1">
 <h1>4. Select a County</h1>
 <p>For this tutorial, we will focus on Salt Lake County.</p>
-<div id="258e8237" class="cell" data-execution_count="3">
+<div id="cb11d0f5" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>county <span class="op">=</span> <span class="st">"Salt Lake"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>county_df <span class="op">=</span> df[df[<span class="st">"county"</span>] <span class="op">==</span> county].copy()</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>county_df[<span class="st">"pm25"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="38">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>count    22240.000000
 mean         7.533272
 std          6.281734
@@ -432,7 +424,7 @@ Name: pm25, dtype: float64</code></pre>
 <section id="explore-the-distribution-of-pm2.5" class="level1">
 <h1>5. Explore the Distribution of PM2.5</h1>
 <p>We can use the <code>plot_boxplot()</code> function to explore the distribution of PM2.5 concentrations.</p>
-<div id="9bf02318" class="cell" data-execution_count="4">
+<div id="ccb81537" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_boxplot(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"pm25"</span>,</span>
@@ -450,16 +442,11 @@ Name: pm25, dtype: float64</code></pre>
 </div>
 </div>
 <p>The <code>show_outliers</code> argument allows users to choose whether to display outliers.</p>
-<section id="interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
-<!-- Explain how to interpret the median, spread,
-and outliers in the boxplot. -->
-</section>
 </section>
 <section id="explore-pm2.5-and-wildfire-activity-over-time" class="level1">
 <h1>6. Explore PM2.5 and Wildfire Activity Over Time</h1>
 <p>We can use the <code>plot_activity_over_time()</code> function to compare monthly PM2.5 concentrations and nearby wildfire activity.</p>
-<div id="b05ee305" class="cell" data-execution_count="5">
+<div id="62cfc927" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plot_activity_over_time(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
@@ -480,16 +467,11 @@ and outliers in the boxplot. -->
 </div>
 </div>
 <p>The <code>frequency</code> argument allows users to change the time interval used to summarize the data.</p>
-<section id="interpretation-1" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation-1">Interpretation</h2>
-<!-- Explain how users can compare temporal trends
-between PM2.5 and wildfire activity. -->
-</section>
 </section>
 <section id="explore-wildfire-proximity" class="level1">
 <h1>7. Explore Wildfire Proximity</h1>
 <p>The <code>plot_binned_relationship()</code> function allows us to compare PM2.5 concentrations across different wildfire distance groups.</p>
-<div id="861c3aef" class="cell" data-execution_count="6">
+<div id="fdbc6256" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_binned_relationship(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    x_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
@@ -510,16 +492,11 @@ between PM2.5 and wildfire activity. -->
 </div>
 <p>Users can modify the <code>bins</code> argument to define different distance groups.</p>
 <p>The <code>min_count</code> argument specifies the minimum number of observations required to display a group.</p>
-<section id="interpretation-2" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation-2">Interpretation</h2>
-<!-- Explain how to compare the mean and median
-PM2.5 concentrations across distance groups. -->
-</section>
 </section>
 <section id="compare-pm2.5-across-counties" class="level1">
 <h1>8. Compare PM2.5 Across Counties</h1>
 <p>We can also use the full dataset to compare differences in PM2.5 concentrations between days with and without nearby wildfires across counties.</p>
-<div id="82593271" class="cell" data-execution_count="7">
+<div id="bd9b4420" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_group_differences(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    group_col<span class="op">=</span><span class="st">"county"</span>,</span>
@@ -537,11 +514,6 @@ PM2.5 concentrations across distance groups. -->
 </div>
 </div>
 </div>
-<section id="interpretation-3" class="level2">
-<h2 class="anchored" data-anchor-id="interpretation-3">Interpretation</h2>
-<!-- Explain what positive and negative differences
-represent in this visualization. -->
-</section>
 </section>
 <section id="analysis-tutorial" class="level1">
 <h1>ANALYSIS TUTORIAL</h1>
