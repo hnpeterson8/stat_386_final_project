@@ -351,8 +351,9 @@ could be better to involve the temperature to distinguish whether it is from oth
 - April: Scraped and cleaned the UDAQ data, created and verify visualization functions, and ran visualization.
 
 ### AI use: 
-- help create the functions that pull and clean the data. 
-- helping find the data sources and polish the project idea. 
-- turn analysis into functions.
-- develop the visualization functions: 
+- Help create the functions that pull and clean the data. 
+- Helping find the data sources and polish the project idea. 
+- Turn analysis into functions.
+- Develop the visualization functions: 
     To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is documented in visualization_verification.ipynb.
+- generate skeleton format for the tutorial.qmd

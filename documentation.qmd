@@ -58,36 +58,7 @@ Below are the list of functions available in the package -
 
 - [analyze_proximity_events](#analyze_proximity_events)
 
-## **Data Pulling and Data Cleaning**
-
-## fetch_utah_aqs_daily {#fetch_utah_aqs_daily}
-
-### Description
-
-Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
-
-### Usage
-`fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")`
-
-### Arguments
-
-- `start_year` = Start year for data collection.
-
-- `end_year` = End year for data collection.
-
-- `param_codes` = The air quality variables you want to pull. The `param_codes` that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
-
-- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website]("https://aqs.epa.gov/aqsweb/documents/data_api.html"). 
-
-### Details
-
-Before running this function, an API key and valid email must be saved in a `.env` file within the same folder as the script you are running. The API email must be saved as a variable named `EPA_AQS_EMAIL` and the API key must be saved as a variable named `EPA_AQS_KEY`. To get your own API key it takes about a minute. Go to the [EPA AQS website](https://aqs.epa.gov/aqsweb/documents/data_api.html) and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.
-
-### Value
-
-Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.
-
------------------
+# **Data Pulling**
 
 ## fetch_udaq_pm25 {#fetch_udaq_pm25}
 
@@ -160,6 +131,37 @@ The function downloads PM2.5 data for each year within the specified range from 
 ### Details
 
 ### Value
+
+# **Data Cleaning**
+
+## fetch_utah_aqs_daily {#fetch_utah_aqs_daily}
+
+### Description
+
+Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
+
+### Usage
+`fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")`
+
+### Arguments
+
+- `start_year` = Start year for data collection.
+
+- `end_year` = End year for data collection.
+
+- `param_codes` = The air quality variables you want to pull. The `param_codes` that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
+
+- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website]("https://aqs.epa.gov/aqsweb/documents/data_api.html"). 
+
+### Details
+
+Before running this function, an API key and valid email must be saved in a `.env` file within the same folder as the script you are running. The API email must be saved as a variable named `EPA_AQS_EMAIL` and the API key must be saved as a variable named `EPA_AQS_KEY`. To get your own API key it takes about a minute. Go to the [EPA AQS website](https://aqs.epa.gov/aqsweb/documents/data_api.html) and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.
+
+### Value
+
+Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.
+
+
 
 ## fetch_wfigs_dataset {#fetch_wfigs_dataset}
 
@@ -384,7 +386,7 @@ Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA
 
 -------------------------------
 
-## **Visualization**
+# **Visualization**
 
 ## plot_boxplot {#plot_distribution}
 

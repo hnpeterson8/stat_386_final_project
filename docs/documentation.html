@@ -155,10 +155,10 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#function-documentation" id="toc-function-documentation" class="nav-link active" data-scroll-target="#function-documentation">Function Documentation</a>
+  <li><a href="#function-documentation" id="toc-function-documentation" class="nav-link active" data-scroll-target="#function-documentation">Function Documentation</a></li>
+  <li><a href="#data-pulling" id="toc-data-pulling" class="nav-link" data-scroll-target="#data-pulling"><strong>Data Pulling</strong></a>
   <ul class="collapse">
-  <li><a href="#data-pulling-and-data-cleaning" id="toc-data-pulling-and-data-cleaning" class="nav-link" data-scroll-target="#data-pulling-and-data-cleaning"><strong>Data Pulling and Data Cleaning</strong></a></li>
-  <li><a href="#fetch_utah_aqs_daily" id="toc-fetch_utah_aqs_daily" class="nav-link" data-scroll-target="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a>
+  <li><a href="#fetch_udaq_pm25" id="toc-fetch_udaq_pm25" class="nav-link" data-scroll-target="#fetch_udaq_pm25">fetch_udaq_pm25</a>
   <ul class="collapse">
   <li><a href="#description" id="toc-description" class="nav-link" data-scroll-target="#description">Description</a></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a></li>
@@ -166,7 +166,7 @@ window.Quarto = {
   <li><a href="#details" id="toc-details" class="nav-link" data-scroll-target="#details">Details</a></li>
   <li><a href="#value" id="toc-value" class="nav-link" data-scroll-target="#value">Value</a></li>
   </ul></li>
-  <li><a href="#fetch_udaq_pm25" id="toc-fetch_udaq_pm25" class="nav-link" data-scroll-target="#fetch_udaq_pm25">fetch_udaq_pm25</a>
+  <li><a href="#fetch_udaq_station_info" id="toc-fetch_udaq_station_info" class="nav-link" data-scroll-target="#fetch_udaq_station_info">fetch_udaq_station_info</a>
   <ul class="collapse">
   <li><a href="#description-1" id="toc-description-1" class="nav-link" data-scroll-target="#description-1">Description</a></li>
   <li><a href="#usage-1" id="toc-usage-1" class="nav-link" data-scroll-target="#usage-1">Usage</a></li>
@@ -174,7 +174,7 @@ window.Quarto = {
   <li><a href="#details-1" id="toc-details-1" class="nav-link" data-scroll-target="#details-1">Details</a></li>
   <li><a href="#value-1" id="toc-value-1" class="nav-link" data-scroll-target="#value-1">Value</a></li>
   </ul></li>
-  <li><a href="#fetch_udaq_station_info" id="toc-fetch_udaq_station_info" class="nav-link" data-scroll-target="#fetch_udaq_station_info">fetch_udaq_station_info</a>
+  <li><a href="#clean_udaq_pm25" id="toc-clean_udaq_pm25" class="nav-link" data-scroll-target="#clean_udaq_pm25">clean_udaq_pm25</a>
   <ul class="collapse">
   <li><a href="#description-2" id="toc-description-2" class="nav-link" data-scroll-target="#description-2">Description</a></li>
   <li><a href="#usage-2" id="toc-usage-2" class="nav-link" data-scroll-target="#usage-2">Usage</a></li>
@@ -182,7 +182,7 @@ window.Quarto = {
   <li><a href="#details-2" id="toc-details-2" class="nav-link" data-scroll-target="#details-2">Details</a></li>
   <li><a href="#value-2" id="toc-value-2" class="nav-link" data-scroll-target="#value-2">Value</a></li>
   </ul></li>
-  <li><a href="#clean_udaq_pm25" id="toc-clean_udaq_pm25" class="nav-link" data-scroll-target="#clean_udaq_pm25">clean_udaq_pm25</a>
+  <li><a href="#clean_udaq_station_info" id="toc-clean_udaq_station_info" class="nav-link" data-scroll-target="#clean_udaq_station_info">clean_udaq_station_info</a>
   <ul class="collapse">
   <li><a href="#description-3" id="toc-description-3" class="nav-link" data-scroll-target="#description-3">Description</a></li>
   <li><a href="#usage-3" id="toc-usage-3" class="nav-link" data-scroll-target="#usage-3">Usage</a></li>
@@ -190,7 +190,7 @@ window.Quarto = {
   <li><a href="#details-3" id="toc-details-3" class="nav-link" data-scroll-target="#details-3">Details</a></li>
   <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3">Value</a></li>
   </ul></li>
-  <li><a href="#clean_udaq_station_info" id="toc-clean_udaq_station_info" class="nav-link" data-scroll-target="#clean_udaq_station_info">clean_udaq_station_info</a>
+  <li><a href="#build_udaq_dataset" id="toc-build_udaq_dataset" class="nav-link" data-scroll-target="#build_udaq_dataset">build_udaq_dataset</a>
   <ul class="collapse">
   <li><a href="#description-4" id="toc-description-4" class="nav-link" data-scroll-target="#description-4">Description</a></li>
   <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4">Usage</a></li>
@@ -198,7 +198,10 @@ window.Quarto = {
   <li><a href="#details-4" id="toc-details-4" class="nav-link" data-scroll-target="#details-4">Details</a></li>
   <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4">Value</a></li>
   </ul></li>
-  <li><a href="#build_udaq_dataset" id="toc-build_udaq_dataset" class="nav-link" data-scroll-target="#build_udaq_dataset">build_udaq_dataset</a>
+  </ul></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning"><strong>Data Cleaning</strong></a>
+  <ul class="collapse">
+  <li><a href="#fetch_utah_aqs_daily" id="toc-fetch_utah_aqs_daily" class="nav-link" data-scroll-target="#fetch_utah_aqs_daily">fetch_utah_aqs_daily</a>
   <ul class="collapse">
   <li><a href="#description-5" id="toc-description-5" class="nav-link" data-scroll-target="#description-5">Description</a></li>
   <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5">Usage</a></li>
@@ -293,7 +296,9 @@ window.Quarto = {
   <li><a href="#details-15" id="toc-details-15" class="nav-link" data-scroll-target="#details-15">Details</a></li>
   <li><a href="#value-15" id="toc-value-15" class="nav-link" data-scroll-target="#value-15">Value</a></li>
   </ul></li>
-  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><strong>Visualization</strong></a></li>
+  </ul></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><strong>Visualization</strong></a>
+  <ul class="collapse">
   <li><a href="#plot_distribution" id="toc-plot_distribution" class="nav-link" data-scroll-target="#plot_distribution">plot_boxplot</a>
   <ul class="collapse">
   <li><a href="#description-16" id="toc-description-16" class="nav-link" data-scroll-target="#description-16">Description</a></li>
@@ -431,64 +436,53 @@ window.Quarto = {
 <li><p><a href="#summarize_distance_groups">summarize_distance_groups</a></p></li>
 <li><p><a href="#analyze_proximity_events">analyze_proximity_events</a></p></li>
 </ul>
-<section id="data-pulling-and-data-cleaning" class="level2">
-<h2 class="anchored" data-anchor-id="data-pulling-and-data-cleaning"><strong>Data Pulling and Data Cleaning</strong></h2>
 </section>
-<section id="fetch_utah_aqs_daily" class="level2">
-<h2 class="anchored" data-anchor-id="fetch_utah_aqs_daily">fetch_utah_aqs_daily</h2>
+<section id="data-pulling" class="level1">
+<h1><strong>Data Pulling</strong></h1>
+<section id="fetch_udaq_pm25" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_udaq_pm25">fetch_udaq_pm25</h2>
 <section id="description" class="level3">
 <h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Used to pull the data from EPA’s AQS database for a specific state across a specified timeframe.</p>
+<p>Downloads yearly PM2.5 datasets from the Utah Division of Air Quality (UDAQ) website and saves them as CSV files in the specified directory.</p>
 </section>
 <section id="usage" class="level3">
 <h3 class="anchored" data-anchor-id="usage">Usage</h3>
-<p><code>fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")</code></p>
+<p><code>fetch_udaq_pm25(raw_dir, start_year=2020, end_year=2025)</code></p>
 </section>
 <section id="arguments" class="level3">
 <h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
-<ul>
-<li><p><code>start_year</code> = Start year for data collection.</p></li>
-<li><p><code>end_year</code> = End year for data collection.</p></li>
-<li><p><code>param_codes</code> = The air quality variables you want to pull. The <code>param_codes</code> that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.</p></li>
-<li><p><code>state_fips</code> = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the <a href="&quot;https://aqs.epa.gov/aqsweb/documents/data_api.html&quot;">EPA website</a>.</p></li>
-</ul>
-</section>
-<section id="details" class="level3">
-<h3 class="anchored" data-anchor-id="details">Details</h3>
-<p>Before running this function, an API key and valid email must be saved in a <code>.env</code> file within the same folder as the script you are running. The API email must be saved as a variable named <code>EPA_AQS_EMAIL</code> and the API key must be saved as a variable named <code>EPA_AQS_KEY</code>. To get your own API key it takes about a minute. Go to the <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html">EPA AQS website</a> and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.</p>
-</section>
-<section id="value" class="level3">
-<h3 class="anchored" data-anchor-id="value">Value</h3>
-<p>Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.</p>
-<hr>
-</section>
-</section>
-<section id="fetch_udaq_pm25" class="level2">
-<h2 class="anchored" data-anchor-id="fetch_udaq_pm25">fetch_udaq_pm25</h2>
-<section id="description-1" class="level3">
-<h3 class="anchored" data-anchor-id="description-1">Description</h3>
-<p>Downloads yearly PM2.5 datasets from the Utah Division of Air Quality (UDAQ) website and saves them as CSV files in the specified directory.</p>
-</section>
-<section id="usage-1" class="level3">
-<h3 class="anchored" data-anchor-id="usage-1">Usage</h3>
-<p><code>fetch_udaq_pm25(raw_dir, start_year=2020, end_year=2025)</code></p>
-</section>
-<section id="arguments-1" class="level3">
-<h3 class="anchored" data-anchor-id="arguments-1">Arguments</h3>
 <p><code>raw_dir</code> = A string or Path object specifying the directory where the downloaded CSV files will be saved.</p>
 <p><code>start_year</code> = An integer specifying the first year of data to download. Defaults to 2020.</p>
 <p><code>end_year</code> = An integer specifying the last year of data to download (inclusive). Defaults to 2025.</p>
 </section>
+<section id="details" class="level3">
+<h3 class="anchored" data-anchor-id="details">Details</h3>
+<p>The function downloads PM2.5 data for each year within the specified range from the UDAQ data archive. If the specified directory does not exist, the function creates it automatically. Each dataset is saved as `{year}-PM2.5.csv`. The function raises an error if `start_year` is greater than `end_year` or if the download request fails.</p>
+</section>
+<section id="value" class="level3">
+<h3 class="anchored" data-anchor-id="value">Value</h3>
+</section>
+</section>
+<section id="fetch_udaq_station_info" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_udaq_station_info">fetch_udaq_station_info</h2>
+<section id="description-1" class="level3">
+<h3 class="anchored" data-anchor-id="description-1">Description</h3>
+</section>
+<section id="usage-1" class="level3">
+<h3 class="anchored" data-anchor-id="usage-1">Usage</h3>
+</section>
+<section id="arguments-1" class="level3">
+<h3 class="anchored" data-anchor-id="arguments-1">Arguments</h3>
+</section>
 <section id="details-1" class="level3">
 <h3 class="anchored" data-anchor-id="details-1">Details</h3>
-<p>The function downloads PM2.5 data for each year within the specified range from the UDAQ data archive. If the specified directory does not exist, the function creates it automatically. Each dataset is saved as `{year}-PM2.5.csv`. The function raises an error if `start_year` is greater than `end_year` or if the download request fails.</p>
 </section>
 <section id="value-1" class="level3">
 <h3 class="anchored" data-anchor-id="value-1">Value</h3>
 </section>
 </section>
-<section id="fetch_udaq_station_info" class="level2">
-<h2 class="anchored" data-anchor-id="fetch_udaq_station_info">fetch_udaq_station_info</h2>
+<section id="clean_udaq_pm25" class="level2">
+<h2 class="anchored" data-anchor-id="clean_udaq_pm25">clean_udaq_pm25</h2>
 <section id="description-2" class="level3">
 <h3 class="anchored" data-anchor-id="description-2">Description</h3>
 </section>
@@ -505,8 +499,8 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="value-2">Value</h3>
 </section>
 </section>
-<section id="clean_udaq_pm25" class="level2">
-<h2 class="anchored" data-anchor-id="clean_udaq_pm25">clean_udaq_pm25</h2>
+<section id="clean_udaq_station_info" class="level2">
+<h2 class="anchored" data-anchor-id="clean_udaq_station_info">clean_udaq_station_info</h2>
 <section id="description-3" class="level3">
 <h3 class="anchored" data-anchor-id="description-3">Description</h3>
 </section>
@@ -523,8 +517,8 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="value-3">Value</h3>
 </section>
 </section>
-<section id="clean_udaq_station_info" class="level2">
-<h2 class="anchored" data-anchor-id="clean_udaq_station_info">clean_udaq_station_info</h2>
+<section id="build_udaq_dataset" class="level2">
+<h2 class="anchored" data-anchor-id="build_udaq_dataset">build_udaq_dataset</h2>
 <section id="description-4" class="level3">
 <h3 class="anchored" data-anchor-id="description-4">Description</h3>
 </section>
@@ -541,22 +535,35 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="value-4">Value</h3>
 </section>
 </section>
-<section id="build_udaq_dataset" class="level2">
-<h2 class="anchored" data-anchor-id="build_udaq_dataset">build_udaq_dataset</h2>
+</section>
+<section id="data-cleaning" class="level1">
+<h1><strong>Data Cleaning</strong></h1>
+<section id="fetch_utah_aqs_daily" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_utah_aqs_daily">fetch_utah_aqs_daily</h2>
 <section id="description-5" class="level3">
 <h3 class="anchored" data-anchor-id="description-5">Description</h3>
+<p>Used to pull the data from EPA’s AQS database for a specific state across a specified timeframe.</p>
 </section>
 <section id="usage-5" class="level3">
 <h3 class="anchored" data-anchor-id="usage-5">Usage</h3>
+<p><code>fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")</code></p>
 </section>
 <section id="arguments-5" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-5">Arguments</h3>
+<ul>
+<li><p><code>start_year</code> = Start year for data collection.</p></li>
+<li><p><code>end_year</code> = End year for data collection.</p></li>
+<li><p><code>param_codes</code> = The air quality variables you want to pull. The <code>param_codes</code> that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.</p></li>
+<li><p><code>state_fips</code> = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the <a href="&quot;https://aqs.epa.gov/aqsweb/documents/data_api.html&quot;">EPA website</a>.</p></li>
+</ul>
 </section>
 <section id="details-5" class="level3">
 <h3 class="anchored" data-anchor-id="details-5">Details</h3>
+<p>Before running this function, an API key and valid email must be saved in a <code>.env</code> file within the same folder as the script you are running. The API email must be saved as a variable named <code>EPA_AQS_EMAIL</code> and the API key must be saved as a variable named <code>EPA_AQS_KEY</code>. To get your own API key it takes about a minute. Go to the <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html">EPA AQS website</a> and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.</p>
 </section>
 <section id="value-5" class="level3">
 <h3 class="anchored" data-anchor-id="value-5">Value</h3>
+<p>Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.</p>
 </section>
 </section>
 <section id="fetch_wfigs_dataset" class="level2">
@@ -828,9 +835,9 @@ window.Quarto = {
 <hr>
 </section>
 </section>
-<section id="visualization" class="level2">
-<h2 class="anchored" data-anchor-id="visualization"><strong>Visualization</strong></h2>
 </section>
+<section id="visualization" class="level1">
+<h1><strong>Visualization</strong></h1>
 <section id="plot_distribution" class="level2">
 <h2 class="anchored" data-anchor-id="plot_distribution">plot_boxplot</h2>
 <section id="description-16" class="level3">
