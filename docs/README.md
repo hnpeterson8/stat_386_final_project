@@ -10,7 +10,9 @@ Now that you have the API key set up, you can start pulling the data. Use the `f
 
 GETTING THE OTHER 2 DATASETS!!!
 
-To pull the UDAQ dataset, use the `'fetch_udaq_pm25'` function as follows: `fetch_udaq_pm25(raw_dir=raw_dir,start_year=2020,end_year=2025)`, where raw_dir is the path in which the data will be saved. Then, use the `'fetch_udaq_station_info'` to pull the information of the station abbreviation information: `fetch_udaq_station_info(output_path=raw_dir / "udaq_station_info.csv")`, where the output path will be the path where the data will be saved. Next, you can clean the data using the `'build_udaq_dataset'`: `build_udaq_dataset(raw_dir=raw_dir, station_filepath=raw_dir / "udaq_station_info.csv",output_path=clean_dir / "udaq_pm25_clean.csv")`. The raw_dir is the directory containing raw PM2.5 CSV files. The station_filepath is the directory containing the station information data. Lastly, the output path is where the cleaned data will be saved.
+To pull the UDAQ dataset, use the `'fetch_udaq_pm25'` function as follows: `fetch_udaq_pm25(raw_dir=raw_dir,start_year=2020,end_year=2025)`, where raw_dir is the path in which the data will be saved. Then, use the `'fetch_udaq_station_info'` to pull the information of the station abbreviation information: `fetch_udaq_station_info(output_path=raw_dir / "udaq_station_info.csv")`, where the output path will be the path where the data will be saved. 
+
+Next, you can clean the data using the `'build_udaq_dataset'` to clean the station information from the UDAQ PM 2.5 dataset: `build_udaq_dataset(raw_dir=raw_dir, station_filepath=raw_dir / "udaq_station_info.csv",output_path=clean_dir / "udaq_pm25_clean.csv")`. The raw_dir is the directory containing raw PM2.5 CSV files. The station_filepath is the directory containing the station information data. Lastly, the output path is where the cleaned data will be saved.
 
 Once all datasets have been collected and saved, on an empty python script run the following code:
 
