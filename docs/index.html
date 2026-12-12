@@ -186,7 +186,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#distance-results" id="toc-distance-results" class="nav-link" data-scroll-target="#distance-results">Distance Results</a></li>
   <li><a href="#event-response-results" id="toc-event-response-results" class="nav-link" data-scroll-target="#event-response-results">Event Response Results</a></li>
   </ul></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#group-member-contributions" id="toc-group-member-contributions" class="nav-link" data-scroll-target="#group-member-contributions">Group member contributions</a></li>
+  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use">AI use:</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -224,10 +228,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
+<p>Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to <em>normal</em>?</p>
 <section id="research-questions" class="level2">
 <h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
 <p><strong>How does forest fires affect air pollution rate over time in Utah? </strong></p>
-<p>Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to <em>normal</em>?</p>
 <p>Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.</p>
 </section>
 </section>
@@ -236,7 +240,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Data Sources and Data Acquisition Methods:</p>
 <ul>
 <li><p>EPA’s Air Quality System <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html">API</a> (referred to throughout as aqs dataset). This dataset was scraped using an API key.</p></li>
-<li><p><a href="https://air.utah.gov/">UDAQ</a> (Utah Division of Air Quality) This data was pulled using the csv provided in the website, using the requests library to automate the pulling process.</p></li>
+<li><p><a href="https://air.utah.gov/">UDAQ</a> (Utah Division of Air Quality). This data was pulled using the csv provided in the website, using the requests library to automate the pulling process.</p></li>
 <li><p>Fire data from <a href="https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data">WFIGS</a> (Wildland Fire Interagency Geospatial Services)</p></li>
 </ul>
 </section>
@@ -250,7 +254,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Exploratory Data Analysis</h1>
 <section id="distribution-of-pm2.5" class="level3">
 <h3 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h3>
-<div id="be6ed8fa" class="cell" data-execution_count="2">
+<div id="0a78c4e6" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -263,7 +267,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wildfire-activity-and-pm2.5-over-time" class="level3">
 <h3 class="anchored" data-anchor-id="wildfire-activity-and-pm2.5-over-time">Wildfire Activity and PM2.5 Over Time</h3>
-<div id="c55a7efa" class="cell" data-execution_count="3">
+<div id="25d802f2" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -277,7 +281,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="distance-from-wildfires-and-pm2.5" class="level3">
 <h3 class="anchored" data-anchor-id="distance-from-wildfires-and-pm2.5">Distance from Wildfires and PM2.5</h3>
-<div id="8f43637a" class="cell" data-execution_count="4">
+<div id="16fa33c3" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -290,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wildfire-associated-pm2.5-differences-across-counties" class="level3">
 <h3 class="anchored" data-anchor-id="wildfire-associated-pm2.5-differences-across-counties">Wildfire-associated PM2.5 Differences Across Counties</h3>
-<div id="3bda38fc" class="cell" data-execution_count="5">
+<div id="5320afa7" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -303,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="daily-pm2.5-relative-to-wildfire-proximity-onset" class="level3">
 <h3 class="anchored" data-anchor-id="daily-pm2.5-relative-to-wildfire-proximity-onset">Daily PM2.5 Relative to Wildfire Proximity Onset</h3>
-<div id="3ce07648" class="cell" data-execution_count="10">
+<div id="2f513845" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -315,7 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="pm2.5-changes-following-wildfire-proximity-episodes" class="level3">
 <h3 class="anchored" data-anchor-id="pm2.5-changes-following-wildfire-proximity-episodes">PM2.5 Changes Following Wildfire Proximity Episodes</h3>
-<div id="83643299" class="cell" data-execution_count="11">
+<div id="93d5926c" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -328,7 +332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="analysis" class="level1">
 <h1>Analysis</h1>
-<div id="785ec176" class="cell" data-execution_count="12">
+<div id="83ae9f0d" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.analysis <span class="im">import</span> (</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    analyze_proximity_events,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    summarize_distance_groups,</span>
@@ -348,8 +352,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="distance-results" class="level2">
 <h2 class="anchored" data-anchor-id="distance-results">Distance Results</h2>
-<div id="4d3c8d99" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div id="9fab3f6f" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="133">
 <div>
 
 
@@ -395,8 +399,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="7623662f" class="cell" data-execution_count="14">
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div id="f74123d5" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="134">
 <div>
 
 
@@ -439,8 +443,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="event-response-results" class="level2">
 <h2 class="anchored" data-anchor-id="event-response-results">Event Response Results</h2>
-<div id="815eb2fc" class="cell" data-execution_count="15">
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div id="fba1cd3d" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="135">
 <div>
 
 
@@ -517,14 +521,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>evidence, limitations, and reasonable next steps.</p>
 <p>EDA and Insights, direct answer to question:</p>
 <p>Limitations and next steps: Limitations: the inversion wild fires are not fully independent could be better to involve the temperature to distinguish whether it is from other air pollution factors or from wild fire.</p>
-<p>Group member contributions:</p>
+<section id="group-member-contributions" class="level3">
+<h3 class="anchored" data-anchor-id="group-member-contributions">Group member contributions</h3>
 <ul>
 <li><p>Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.</p></li>
 <li><p>Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.</p></li>
-<li><p>April: Scraped and cleaned the UDAQ data, created functions and ran visualization. was also AI use: AI was used to help create the functions that pull, clean, visualize the data. AI was also used in helping find the data sources and polish the project idea. AI was also used to turn analysis into functions.</p></li>
+<li><p>April: Scraped and cleaned the UDAQ data, created and verify visualization functions, and ran visualization.</p></li>
+</ul>
+</section>
+<section id="ai-use" class="level3">
+<h3 class="anchored" data-anchor-id="ai-use">AI use:</h3>
+<ul>
+<li>help create the functions that pull and clean the data.</li>
+<li>helping find the data sources and polish the project idea.</li>
+<li>turn analysis into functions.</li>
+<li>develop the visualization functions: To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is documented in visualization_verification.ipynb.</li>
 </ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
