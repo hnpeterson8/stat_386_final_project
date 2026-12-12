@@ -8,23 +8,35 @@ author: "Hailey Peterson, Allie McDonald, April Baik"
 How to get the data How to use the package Findings
 
 # Introduction
+Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
 
 ## Research Questions
+**How does forest fires affect air pollution rate over time in Utah? **
 
-How does forest fires affect air pollution rate over time in Utah? 
+### Scope of project
+Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
+
 # Data Collection
+Data Sources and Data Acquisition Methods: 
 
-## EPA Air Quality Data
+- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
 
-## UDAQ Air Quality Data
+- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality). This data was pulled using the csv provided in the website, using the requests library to automate the pulling process.
 
-## WFIGS Wildfire Data
+- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
+
 
 # Data Cleaning and Preparation
+Dataset structure:
+INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS
+For a more in-depth data structure table see [here](data_struct.qmd).
 
+Preparation decisions:
+Decided to normalize datasets to keep same time period across the various datasets. 
+
+Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
 
 # Exploratory Data Analysis
-
 ```{python}
 #| echo: false
 #| eval: true
@@ -66,7 +78,6 @@ plt.close(fig)
 This plot shows the distribution of PM2.5. THe distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outliers points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.
 
 ### Wildfire Activity and PM2.5 Over Time
-
 ```{python}
 #| echo: false 
 #| eval: true
@@ -89,7 +100,7 @@ plt.show()
 
 This plot shows that nearby wildfire activity follows a yearly pattern, having majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, where we have higher wildfire activity, especially in 2020 and 2021. 
 
-However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when it has low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
+However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when it has low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence the PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
 
 ### Distance from Wildfires and PM2.5
 ```{python}
@@ -110,7 +121,7 @@ ax.set_title("PM2.5 by Distance from Wildfires")
 plt.show()
 ```
 
-The mean and median of PM2.5 concentrations tend to decrease as the distance from the nearest wildfire increases up to 200 km. This suggests that areas closer to wildfires tend to have higher PM2.5 concentrations. However, both the mean and median concentrations start to increase again beyond 200 km. This may be due to other factors, such as wind direction, and other sources of air pollution. Also, the number of observations decreases as the distance increases, which should be also considered when comparing these groups. Overall, the results suggest an association between wildfire proximity and PM2.5 concentrations.
+Both mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas nearby wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction, and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different number of observations when comparing these groups.
 
 ### Wildfire-associated PM2.5 Differences Across Counties
 ```{python}
@@ -130,10 +141,11 @@ ax.set_title("PM2.5 Differences by Nearby Wildfire Activity")
 plt.show()
 ```
 
-### Identifying Wildfire Proximity Episodes
+The plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution. 
 ```{python}
 #| echo: false
-#| eval: true
+#| output: false
+# Identifying Wildfire Proximity Episodes
 events = find_exposure_onsets(
     df,
     date_col="date_local",
@@ -148,14 +160,15 @@ events.head()
 
 ```{python}
 #| echo: false
-#| eval: true
+#| output: false
 len(events)
 ```
 
-### Preparing Event Windows
+
 ```{python}
 #| echo: false
-#| eval: true
+#| output: false
+# Preparing Event Windows
 windows = create_aligned_windows(
     df,
     events,
@@ -173,12 +186,11 @@ windows.head()
 
 ```{python}
 #| echo: false
-#| eval: true
+#| output: false
 windows["event_id"].nunique()
 ```
 
 ### Daily PM2.5 Relative to Wildfire Proximity Onset
-
 ```{python}
 #| echo: false
 #| eval: true
@@ -198,8 +210,8 @@ ax.set_title("Daily PM2.5 Relative to Event Start")
 plt.show()
 ```
 
-### PM2.5 Changes Following Wildfire Proximity Episodes
 
+### PM2.5 Changes Following Wildfire Proximity Episodes
 ```{python}
 #| echo: false 
 #| eval: true
@@ -219,6 +231,7 @@ ax.set_title("PM2.5 Changes Relative to Event End")
 plt.show()
 
 ```
+
 
 # Analysis
 ```{python}
@@ -320,44 +333,26 @@ Explain analytical choices
 
 # Discussion
 evidence, limitations, and reasonable next steps.
-Clear motivating question: How do forest fires impact Utah's air pollution rate over time? 
-
-Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
-
-Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
-
-Data Sources and Data Acquisition Methods: 
-
-- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
-
-- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality) 
-
-- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
-
-
-Dataset structure:
-INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS
-For a more in-depth data structure table see [here](data_struct.qmd).
-
-Preparation decisions:
-Decided to normalize datasets to keep same time period across the various datasets. 
-
-Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
 
 EDA and Insights, direct answer to question:
 
 Limitations and next steps:
 Limitations: the inversion
-wild fires ar enot fullyi independent
+wild fires are not fully independent
 could be better to involve the temperature to distinguish whether it is from other air pollution factors or from wild fire.
 
 
-Group member contributions:
+### Group member contributions
 
 - Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.
 
 - Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.
 
-- April: Scraped and cleaned the UDAQ data.
+- April: Scraped and cleaned the UDAQ data, created and verify visualization functions, and ran visualization.
 
-AI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea. AI also was used to turn analysis into functions.
+### AI use: 
+- help create the functions that pull and clean the data. 
+- helping find the data sources and polish the project idea. 
+- turn analysis into functions.
+- develop the visualization functions: 
+    To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is documented in visualization_verification.ipynb.
