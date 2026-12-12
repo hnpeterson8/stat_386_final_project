@@ -1,0 +1,192 @@
+---
+title: "Package Tutorial"
+format:
+  html:
+    toc: true
+    code-fold: false
+jupyter: python3
+---
+
+# Introduction
+
+This is a tutorial that walks through how to use our package to explore the relationship between wildfires and PM2.5 concentrations in Utah.
+
+We will use Salt Lake County as an example, but users can follow the same steps to explore other counties in Utah.
+
+# 1. Installation
+
+Clone the GitHub repository and install the required dependencies in the terminal.
+
+```         
+git clone https://github.com/hnpeterson8/stat_386_final_project.git
+cd stat_386_final_project
+uv sync
+```
+
+For instructions on collecting and preparing the dataset, refer to our [GitHub repository](https://github.com/hnpeterson8/stat_386_final_project).
+
+# 2. Import Required Packages
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from stat_386_final_project.visualization import (
+    plot_boxplot,
+    plot_activity_over_time,
+    plot_binned_relationship,
+    plot_group_differences
+)
+from stat_386_final_project.analysis import (
+    analyze_proximity_events,
+    summarize_distance_groups,
+)
+```
+
+# 3. Load the Dataset
+
+We will use the cleaned dataset that contains daily air quality measurements and wildfire information.
+
+```{python}
+df = pd.read_csv("data/clean/final_data.csv")
+df["date_local"] = pd.to_datetime(df["date_local"])
+
+df.head()
+```
+
+For more information about the variables in the dataset, see [Data Structure](data_struct.qmd). For more information about scraping and cleaning the dataset, see [README](README.md).
+
+# 4. Select a County
+
+For this tutorial, we will focus on Salt Lake County.
+
+```{python}
+county = "Salt Lake"
+
+county_df = df[df["county"] == county].copy()
+
+county_df["pm25"].describe()
+```
+
+Users can change the `county` variable to explore air quality in other counties.
+
+# 5. Explore the Distribution of PM2.5
+
+We can use the `plot_boxplot()` function to explore the distribution of PM2.5 concentrations.
+
+```{python}
+fig, ax = plot_boxplot(
+    county_df,
+    value_col="pm25",
+    xlabel="PM2.5 Concentration (µg/m³)",
+    show_outliers=True
+)
+
+plt.show()
+```
+
+The `show_outliers` argument allows users to choose whether to display outliers.
+
+## Interpretation
+
+```{=html}
+<!-- Explain how to interpret the median, spread,
+and outliers in the boxplot. -->
+```
+
+# 6. Explore PM2.5 and Wildfire Activity Over Time
+
+We can use the `plot_activity_over_time()` function to compare monthly PM2.5 concentrations and nearby wildfire activity.
+
+```{python}
+fig, axes = plot_activity_over_time(
+    county_df,
+    date_col="date_local",
+    value_col="pm25",
+    activity_col="fires_within_100km",
+    frequency="MS",
+    ylabel="Mean PM2.5 (µg/m³)",
+    activity_label="Mean Nearby Fire Count"
+)
+
+plt.show()
+```
+
+The `frequency` argument allows users to change the time interval used to summarize the data.
+
+## Interpretation
+
+```{=html}
+<!-- Explain how users can compare temporal trends
+between PM2.5 and wildfire activity. -->
+```
+
+# 7. Explore Wildfire Proximity
+
+The `plot_binned_relationship()` function allows us to compare PM2.5 concentrations across different wildfire distance groups.
+
+```{python}
+fig, ax = plot_binned_relationship(
+    county_df,
+    x_col="nearest_fire_km",
+    value_col="pm25",
+    bins=[0, 25, 50, 100, 200, 400, np.inf],
+    min_count=30,
+    ylabel="PM2.5 Concentration (µg/m³)"
+)
+
+plt.show()
+```
+
+Users can modify the `bins` argument to define different distance groups.
+
+The `min_count` argument specifies the minimum number of observations required to display a group.
+
+## Interpretation
+
+```{=html}
+<!-- Explain how to compare the mean and median
+PM2.5 concentrations across distance groups. -->
+```
+
+# 8. Compare PM2.5 Across Counties
+
+We can also use the full dataset to compare differences in PM2.5 concentrations between days with and without nearby wildfires across counties.
+
+```{python}
+fig, ax = plot_group_differences(
+    df,
+    group_col="county",
+    exposure_col="nearby_fire_flag",
+    value_col="pm25",
+    min_count=30
+)
+
+plt.show()
+```
+
+## Interpretation
+
+```{=html}
+<!-- Explain what positive and negative differences
+represent in this visualization. -->
+```
+# ANALYSIS TUTORIAL
+
+
+
+
+
+# Further Exploration
+
+Users can further explore the dataset by:
+
+- Selecting a different county.
+- Changing the time period.
+- Modifying the wildfire distance groups.
+- Comparing other air pollutants available in the dataset.
+
+For more information about the available functions and their arguments, see our [Package Documentation](documentation.qmd).
+
+Users can also explore the data through our Streamlit app.
