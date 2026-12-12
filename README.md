@@ -2,7 +2,7 @@
 
 For more details about any function referenced below, see https://hnpeterson8.github.io/stat_386_final_project/documentation.html.
 
-# Tutorial:
+# Reproducing the Dataset:
 
 Before doing anything with code, go to https://aqs.epa.gov/aqsweb/documents/data_api.html and request an API key by clicking on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. In the repo there is a template `.env` file named `.env.env`. Follow this template to put your own API key and email into your `.env`.
 
