@@ -2,28 +2,39 @@
 title: "How Fires Impact Air Quality"
 author: "Hailey Peterson, Allie McDonald, April Baik"
 ---
-
-# Final Report
-
-How to get the data How to use the package Findings
-
-# Introduction
+# 1. Introduction
 
 ## Research Questions
 
 How does forest fires affect air pollution rate over time in Utah? 
-# Data Collection
+# 2. Data Collection
 
-## EPA Air Quality Data
+- EPA Air Quality Data
 
-## UDAQ Air Quality Data
+- UDAQ Air Quality Data
 
-## WFIGS Wildfire Data
+- WFIGS Wildfire Data
 
-# Data Cleaning and Preparation
+# 3. Data Cleaning and Preparation
+Data Sources and Data Acquisition Methods: 
+
+- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
+
+- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality) 
+
+- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
 
 
-# Exploratory Data Analysis
+Dataset structure:
+The final dataset has 78,282 rows and 20 columns with a variety of data types including, booleans, strings, and floats. 
+For a more in-depth data structure table see [here](data_struct.qmd).
+
+Preparation decisions:
+For data preparation, we decided to scrape data from the same time period, using data since 2020 since this would be the most relevant. We chose to keep our pollutant data within the state of Utah to make sure the data scraping would not take too long. We also had to standardize date-time values and station naming systems for accurate merging.
+
+Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
+
+# 4. Exploratory Data Analysis
 
 ```{python}
 #| echo: false
@@ -209,31 +220,13 @@ plt.show()
 
 ```
 
-# Discussion
+# 4. Discussion
 evidence, limitations, and reasonable next steps.
 Clear motivating question: How do forest fires impact Utah's air pollution rate over time? 
 
 Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
 
 Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
-
-Data Sources and Data Acquisition Methods: 
-
-- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
-
-- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality) 
-
-- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
-
-
-Dataset structure:
-INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS
-For a more in-depth data structure table see [here](data_struct.qmd).
-
-Preparation decisions:
-Decided to normalize datasets to keep same time period across the various datasets. 
-
-Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
 
 EDA and Insights, direct answer to question:
 
@@ -243,7 +236,7 @@ Limitations: the inversion
 
 Group member contributions:
 
-- Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.
+- Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions. Created the dataset table. 
 
 - Allie: Scraped and cleaned the WFIGS (fire) data.
 

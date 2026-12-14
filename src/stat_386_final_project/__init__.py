@@ -8,6 +8,16 @@ from .visualization import (
     plot_multiple_event_trends
 )
 
+from .clean import(
+    clean_aqs_daily,
+    pivot_aqs_wide,
+    clean_and_merge_air,
+    clean_fires,
+    haversine_km,
+    add_fire_metrics,
+    build_final_dataset
+)
+
 def main() -> None:
     print("Hello from stat-386-final-project!")
 
