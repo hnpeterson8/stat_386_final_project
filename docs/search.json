@@ -1,199 +1,317 @@
 [
   {
+    "objectID": "data_struct.html",
+    "href": "data_struct.html",
+    "title": "Custom Fire Dataset Dictionary",
+    "section": "",
+    "text": "Attribute\nType\nDescription\nValues\n\n\n\n\ndate_local\ndatetime64[us] (str when reading from csv)\n\n\n\n\nstation_id\nstr\n\n\n\n\nlocal_site_name\nstr\n\n\n\n\nlatitude\nfloat64\n\n\n\n\nlongitude\nfloat64\n\n\n\n\narithmetic_mean_ozone float64\n\n\n\n\n\narithmetic_mean_pm10\nfloat64\n\n\n\n\naqi_ozone\nfloat64\n\n\n\n\naqi_pm10\nfloat64\n\n\n\n\naqi_pm25\nfloat64\n\n\n\n\nevent_type\nstr\n\n\n\n\nepa_event_flag\nbool\n\n\n\n\nstation_name_clean\nstr\n\n\n\n\npm25\nfloat64\n\n\n\n\ncounty\nstr\n\n\n\n\nfips\nfloat64\n\n\n\n\nnearest_fire_km\nfloat64\n\n\n\n\nnearest_fire_name\nstr\n\n\n\n\nfires_within_100km\nint64\n\n\n\n\nnearby_fire_flag\nbool"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "How Fires Impact Air Quality",
     "section": "",
-    "text": "Final Report\nHow to get the data How to use the package Findings\nClear motivating question: How do forest fires impact Utah’s air pollution rate over time?\nWhy it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to normal?\nScope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.\nData Sources:\n\nEPA’s Air Quality System API (referred to throughout as aqs dataset). Scraped using API key.\nUDAQ\nFire\n\nData acquisition methods:\nDataset structure:\nPreparation decisions: Decided to normalize datasets to keep same time period across the various datasets.\nEthical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.\nEDA and Insights, direct answer to question:\nLimitations and next steps: Limitations: the inversion\nGroup member contributions:\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.\nAllie: Scraped and cleaned the WFIGS (fire) data.\nApril: Scraped and cleaned the UDAQ data.\n\nAI use: AI was used to help create the functions that pull and clean the data. AI was also used in helping find the data sources and polishing the project idea."
-  },
-  {
-    "objectID": "documentation.html",
-    "href": "documentation.html",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset"
-  },
-  {
-    "objectID": "index.html#motivation",
-    "href": "index.html#motivation",
-    "title": "How Fires Impact Air Quality",
-    "section": "Motivation",
-    "text": "Motivation"
+    "text": "How to get the data How to use the package Findings"
   },
   {
     "objectID": "index.html#research-questions",
     "href": "index.html#research-questions",
     "title": "How Fires Impact Air Quality",
     "section": "Research Questions",
-    "text": "Research Questions\nHow does forest fires affect air pollution rate over time in Utah? # Data Collection"
+    "text": "Research Questions\nHow does forest fires affect air pollution rate over time in Utah?"
   },
   {
-    "objectID": "index.html#epa-air-quality-data",
-    "href": "index.html#epa-air-quality-data",
+    "objectID": "index.html#distance-results",
+    "href": "index.html#distance-results",
     "title": "How Fires Impact Air Quality",
-    "section": "EPA Air Quality Data",
-    "text": "EPA Air Quality Data"
+    "section": "Distance Results",
+    "text": "Distance Results\n\n\n\n\n\n\n\n\n\ndistance_group\nreadings\nmean_pm25\nmedian_pm25\nstations\n\n\n\n\n0\n0–25 km\n14836\n7.82\n6.46\n31\n\n\n1\nOver 25–100 km\n12366\n6.59\n5.37\n31\n\n\n2\nOver 100 km\n1220\n4.65\n4.30\n29\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nStatistic\nResult\n\n\n\n\n0\nMatched station-months\n68.000\n\n\n1\nMean near-minus-far PM2.5 (µg/m³)\n-0.269\n\n\n2\nMedian near-minus-far PM2.5 (µg/m³)\n-0.213\n\n\n3\nShare where near readings were higher\n0.412\n\n\n\n\n\n\n\nExplain analytical choices"
   },
   {
-    "objectID": "index.html#udaq-air-quality-data",
-    "href": "index.html#udaq-air-quality-data",
+    "objectID": "index.html#event-response-results",
+    "href": "index.html#event-response-results",
     "title": "How Fires Impact Air Quality",
-    "section": "UDAQ Air Quality Data",
-    "text": "UDAQ Air Quality Data"
+    "section": "Event Response Results",
+    "text": "Event Response Results\n\n\n\n\n\n\n\n\n\nMeasure\nResult\n\n\n\n\n0\nEpisodes found\n652\n\n\n1\nEpisodes with usable windows\n437\n\n\n2\nEpisodes with PM2.5 during the episode\n437\n\n\n3\nMean baseline PM2.5 (µg/m³)\n5.875323\n\n\n4\nMean peak PM2.5 (µg/m³)\n11.152996\n\n\n5\nMean peak increase over baseline (µg/m³)\n5.277673\n\n\n6\nMedian peak increase over baseline (µg/m³)\n3.471429\n\n\n7\nMedian days from episode start to peak\n4.0\n\n\n8\nEpisodes meeting the recovery rule within 30 days\n345 of 437 (78.9%)\n\n\n9\nMedian days to recovery among recovered episodes\n3.0\n\n\n\n\n\n\n\nExplain analytical choices"
   },
   {
-    "objectID": "index.html#wfigs-wildfire-data",
-    "href": "index.html#wfigs-wildfire-data",
+    "objectID": "tutorial.html",
+    "href": "tutorial.html",
+    "title": "Package Tutorial",
+    "section": "",
+    "text": "Introduction\nThis tutorial walks through how to use our package to explore the relationship between wildfires and air quality in Utah.\nWhile our technical report mainly focuses on PM2.5, we will also explore other pollutants, such as PM10 and ozone, to demonstrate how the package can be used for different variables.\nWe will use Salt Lake County as an example, but users can follow the same steps to explore other counties in Utah.\n\n\n1. Installation\nClone the GitHub repository and install the required dependencies in the terminal.\ngit clone https://github.com/hnpeterson8/stat_386_final_project.git\ncd stat_386_final_project\nuv sync\nFor instructions on collecting and preparing the dataset, refer to our GitHub repository.\n\n\n2. Import Required Packages\n\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nfrom stat_386_final_project.visualization import (\n    plot_boxplot,\n    plot_activity_over_time,\n    plot_binned_relationship,\n    plot_group_differences\n)\nfrom stat_386_final_project.analysis import (\n    analyze_proximity_events,\n    summarize_distance_groups,\n)\n\n\n\n3. Load the Dataset\nWe will use the cleaned dataset that contains daily air quality measurements and wildfire information.\n\ndf = pd.read_csv(\"data/clean/final_data.csv\")\ndf[\"date_local\"] = pd.to_datetime(df[\"date_local\"])\n\ndf.head()\n\n\n\n\n\n\n\n\ndate_local\nstation_id\nlocal_site_name\nlatitude\nlongitude\narithmetic_mean_ozone\narithmetic_mean_pm10\naqi_ozone\naqi_pm10\naqi_pm25\nevent_type\nepa_event_flag\nstation_name_clean\npm25\ncounty\nfips\nnearest_fire_km\nnearest_fire_name\nfires_within_100km\nnearby_fire_flag\n\n\n\n\n0\n2020-01-01\n49003-7001\nWASHAKIE\n41.945874\n-112.233973\n0.038538\nNaN\n39.0\nNaN\nNaN\nNo Events\nFalse\nNaN\nNaN\nBox Elder\n49003.0\n986.747240\nLAC-403301\n0\nFalse\n\n\n1\n2020-01-01\nMagna\nNaN\n40.709100\n-112.101600\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN\nFalse\nMagna\n2.187500\nSalt Lake\nNaN\n884.091411\nLAC-403301\n0\nFalse\n\n\n2\n2020-01-01\nAir Monitoring Center\nNaN\n40.736400\n-111.872200\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN\nFalse\nAir Monitoring Center\n2.908333\nSalt Lake\nNaN\n897.183108\nSUGAR\n0\nFalse\n\n\n3\n2020-01-01\n49057-1003\nHarrisville\n41.303614\n-111.987871\n0.029786\n11.0\n34.0\n10.0\n46.0\nNo Events\nFalse\nHarrisville\n7.850000\nWeber\n49057.0\n941.350293\nLAC-403301\n0\nFalse\n\n\n4\n2020-01-01\n49055-9000\nCapitol Reef NP\n38.302177\n-111.293349\nNaN\nNaN\nNaN\nNaN\n8.0\nNo Events\nFalse\nNaN\n1.400000\nWayne\n49055.0\n720.524793\nSUGAR\n0\nFalse\n\n\n\n\n\n\n\nFor more information about the variables in the dataset, see Data Structure. For more information about scraping and cleaning the dataset, see README.\n\n\n4. Select a County\nFor this tutorial, we will select Salt Lake County for visualizations.\n\ncounty = \"Salt Lake\"\n\ncounty_df = df[df[\"county\"] == county].copy()\n\ncounty_df[\"aqi_pm10\"].describe()\n\ncount    8546.000000\nmean       20.606834\nstd        14.035077\nmin         0.000000\n25%        10.000000\n50%        18.000000\n75%        27.000000\nmax       230.000000\nName: aqi_pm10, dtype: float64\n\n\nUsers can change the county variable to explore air quality in other counties.\n\n\n5. Explore the Distribution of PM10 AQI\nWe can use the plot_boxplot() function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let’s use PM10 AQI for this example.\n\nfig, ax = plot_boxplot(\n    county_df,\n    value_col=\"aqi_pm10\",\n    xlabel=\"PM10 AQI\",\n    show_outliers=True\n)\n\nplt.show()\n\n\n\n\n\n\n\n\nThe show_outliers argument allows users to choose whether to display outliers.\n\n\n6. Explore PM10 AQI and Wildfire Activity Over Time\nWe can use the plot_activity_over_time() function to compare daily mean PM10 AQI and nearby wildfire activity.\n\nfig, axes = plot_activity_over_time(\n    county_df,\n    date_col=\"date_local\",\n    value_col=\"aqi_pm10\",\n    activity_col=\"fires_within_100km\",\n    frequency=\"D\", #Daily\n    ylabel=\"Mean PM10 AQI\",\n    activity_label=\"Mean Nearby Fire Count\"\n)\n\nplt.show()\n\n\n\n\n\n\n\n\nThese two plots shows how PM10 AQI and nearby wildfire activity change over time and whether they show similar patterns. The frequency argument allows users to change the time interval used to summarize the data.\n\n\n7. Explore Wildfire Proximity\nThe plot_binned_relationship() function allows us to compare Ozone AQI across different wildfire distance groups.\n\nfig, ax = plot_binned_relationship(\n    county_df,\n    x_col=\"nearest_fire_km\",\n    value_col=\"aqi_ozone\",\n    bins=[0, 25, 50, 100, 200, 400, np.inf],\n    min_count=45,\n    ylabel=\"Ozone AQI\"\n)\n\nplt.show()\n\n\n\n\n\n\n\n\nUsers can modify the bins argument to define different distance groups.\nThe min_count argument specifies the minimum number of observations required to display a group.\n\n\n8. Compare Ozone AQI Across Counties\nWe can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.\n\nfig, ax = plot_group_differences(\n    df,\n    group_col=\"county\",\n    exposure_col=\"nearby_fire_flag\",\n    value_col=\"aqi_ozone\",\n    min_count=30,\n    ylabel=\"Difference in Mean Ozone AQI\"\n)\n\nplt.show()\n\n\n\n\n\n\n\n\n\n\nTUTORIAL FOR THE ANALYSIS!!\n\n\nFurther Exploration\nUsers can further explore the dataset by:\n\nSelecting a different county.\nSpecifying the time period.\nModifying the wildfire distance groups.\nComparing other air pollutant columns in the dataset.\n\nFor more information about the available functions and their arguments, see our Package Documentation.\nUsers can also explore the data through our Streamlit app."
+  },
+  {
+    "objectID": "documentation.html",
+    "href": "documentation.html",
+    "title": "Package Documentation",
+    "section": "",
+    "text": "Below are the list of functions available in the package -\n\nfetch_utah_aqs_daily\nfetch_udaq_pm25\nfetch_udaq_station_info\nclean_udaq_pm25\nclean_udaq_station_info\nbuild_udaq_dataset\nfetch_wfigs_incidents\npull_wfigs_incidents\nclean_wfigs_incidents\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset\nplot_distribution\nplot_relationship\nplot_activity_over_time\nplot_binned_relationship\nplot_group_differences\ncreate_aligned_windows\nfind_exposure_onsets\nplot_multiple_event_trends\nsummarize_distance_groups\nanalyze_proximity_events"
+  },
+  {
+    "objectID": "documentation.html#fetch_udaq_pm25",
+    "href": "documentation.html#fetch_udaq_pm25",
+    "title": "Package Documentation",
+    "section": "fetch_udaq_pm25",
+    "text": "fetch_udaq_pm25\n\nDescription\nDownloads yearly PM2.5 datasets from the Utah Division of Air Quality (UDAQ) website and saves them as CSV files in the specified directory.\n\n\nUsage\nfetch_udaq_pm25(raw_dir, start_year=2020, end_year=2025)\n\n\nArguments\n\nraw_dir = A string or Path object specifying the directory where the downloaded CSV files will be saved.\nstart_year = An integer specifying the first year of data to download. Defaults to 2020.\nend_year = An integer specifying the last year of data to download (inclusive). Defaults to 2025.\n\n\n\nDetails\nThe function downloads yearly PM2.5 data from the specified range from the UDAQ data archive in csv format. If the specified directory does not exist, the function creates it automatically. The function raises an error if the start year is greater than the end year or if the download request fails.\n\n\nValue\nReturns paths to the downloaded CSV files."
+  },
+  {
+    "objectID": "documentation.html#fetch_udaq_station_info",
+    "href": "documentation.html#fetch_udaq_station_info",
+    "title": "Package Documentation",
+    "section": "fetch_udaq_station_info",
+    "text": "fetch_udaq_station_info\n\nDescription\nThe function retrieves station information from the UDAQ website.\n\n\nUsage\nfetch_udaq_station_info(output_path=None)\n\n\nArguments\noutput_path(optional): Path to save the station information CSV.\n\n\nDetails\nThis function retrieves HTML tables from the UDAQ website and extracts the first table. The station information is used later in the data cleaning process to match station abbreviations with their corresponding station names and counties. If an output path is provided, the function saves the retrieved data as a CSV file.\n\n\nValue\nReturns a pandas dataframe containing the station information retrieved from the UDAQ website."
+  },
+  {
+    "objectID": "documentation.html#clean_udaq_pm25",
+    "href": "documentation.html#clean_udaq_pm25",
+    "title": "Package Documentation",
+    "section": "clean_udaq_pm25",
+    "text": "clean_udaq_pm25\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#clean_udaq_station_info",
+    "href": "documentation.html#clean_udaq_station_info",
+    "title": "Package Documentation",
+    "section": "clean_udaq_station_info",
+    "text": "clean_udaq_station_info\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#build_udaq_dataset",
+    "href": "documentation.html#build_udaq_dataset",
+    "title": "Package Documentation",
+    "section": "build_udaq_dataset",
+    "text": "build_udaq_dataset\n\nDescription\nThe function builds a cleaned UDAQ PM2.5 dataset.\n\n\nUsage\nbuild_udaq_dataset(raw_dir, station_filepath, output_path=None)\n\n\nArguments\n\nraw_dir (str or Path): Directory containing PM2.5 CSV files.\nstation_filepath (str or Path): Station information CSV path.\noutput_path (str or Path, optional): Path to save cleaned data.\n\n\n\nDetails\nThis function builds a cleaned UDAQ PM2.5 dataset using two helper functions, clean_udaq_pm25() and clean_udaq_station_info(). These functions clean the raw PM2.5 data and station information separately. Then, the cleaned datasets are merged to match each PM2.5 observation with its corresponding monitoring station and county information.\n\n\nValue\nReturns cleaned PM2.5 data with station information."
+  },
+  {
+    "objectID": "documentation.html#fetch_utah_aqs_daily",
+    "href": "documentation.html#fetch_utah_aqs_daily",
+    "title": "Package Documentation",
+    "section": "fetch_utah_aqs_daily",
+    "text": "fetch_utah_aqs_daily\n\nDescription\nUsed to pull the data from EPA’s AQS database for a specific state across a specified timeframe.\n\n\nUsage\nfetch_utah_aqs_daily(start_year, end_year, param_codes = “88101,88502,81102,44201”, state_fips = “49”)\n\n\nArguments\n\nstart_year = Start year for data collection.\nend_year = End year for data collection.\nparam_codes = The air quality variables you want to pull. The param_codes that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.\nstate_fips = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the EPA website.\n\n\n\nDetails\nBefore running this function, an API key and valid email must be saved in a .env file within the same folder as the script you are running. The API email must be saved as a variable named EPA_AQS_EMAIL and the API key must be saved as a variable named EPA_AQS_KEY. To get your own API key it takes about a minute. Go to the EPA AQS website and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.\n\n\nValue\nReturns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables."
+  },
+  {
+    "objectID": "documentation.html#fetch_wfigs_dataset",
+    "href": "documentation.html#fetch_wfigs_dataset",
+    "title": "Package Documentation",
+    "section": "fetch_wfigs_dataset",
+    "text": "fetch_wfigs_dataset\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#pull_wfigs_dataset",
+    "href": "documentation.html#pull_wfigs_dataset",
+    "title": "Package Documentation",
+    "section": "pull_wfigs_dataset",
+    "text": "pull_wfigs_dataset\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#clean_wfigs_dataset",
+    "href": "documentation.html#clean_wfigs_dataset",
+    "title": "Package Documentation",
+    "section": "clean_wfigs_dataset",
+    "text": "clean_wfigs_dataset\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#clean_aqs_daily",
+    "href": "documentation.html#clean_aqs_daily",
+    "title": "Package Documentation",
+    "section": "clean_aqs_daily",
+    "text": "clean_aqs_daily\n\nDescription\nThe AQS dataset (raw_aqs) that is pulled using fetch_utah_aqs_daily is a very raw dataset needing cleaning before doing anything else.\n\n\nUsage\nclean_aqs_daily(raw_aqs)\n\n\nArguments\n\nraw_aqs = Raw AQS pandas dataframe to be cleaned.\n\n\n\nUsage\nclean_aqs_daily(raw_aqs)\n\n\nDetails\nCleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.\n\n\nValue\nReturns a cleaned pandas dataframe."
+  },
+  {
+    "objectID": "documentation.html#pivot_aqs_wide",
+    "href": "documentation.html#pivot_aqs_wide",
+    "title": "Package Documentation",
+    "section": "pivot_aqs_wide",
+    "text": "pivot_aqs_wide\n\nDescription\nEach row of the daily_aqs dataframe represents one day and one measurement. We want one row per day that includes all measurements.\n\n\nUsage\npivot_aqs_wide(daily_aqs)\n\n\nArguments\n\ndaily_aqs = cleaned AQS data frame\n\n\n\nUsage\npivot_aqs_wide(daily_aqs)\n\n\nDetails\nPuts the daily_aqs dataframe into wide format so that each of the pollutant measurements are their own column.\n\n\nValue\nReturns a wide format pandas data frame for easier joining."
+  },
+  {
+    "objectID": "documentation.html#clean_and_merge_air",
+    "href": "documentation.html#clean_and_merge_air",
+    "title": "Package Documentation",
+    "section": "clean_and_merge_air",
+    "text": "clean_and_merge_air\n\nDescription\nTakes the air quality data set (air1_wide) that was just cleaned and join it with the raw dataset from UDAQ.\n\n\nUsage\nclean_and_merge_air(air1_wide, raw_udaq)\n\n\nArguments\n\nair1_wide = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.\nraw_udaq = Raw dataset from UDAQ. ADD MORE HERE!!!!!\n\n\n\nUsage\nclean_and_merge_air(air1_wide, raw_udaq)\n\n\nDetails\nFirst cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.\n\n\nValue\nReturns a merged pandas dataframe that includes more data related to fires and station location."
+  },
+  {
+    "objectID": "documentation.html#clean_fires",
+    "href": "documentation.html#clean_fires",
+    "title": "Package Documentation",
+    "section": "clean_fires",
+    "text": "clean_fires\n\nDescription\nCleans the dataset which includes fires from Utah and surrounding states.\n\n\nUsage\nclean_fires(raw_fires)\n\n\nArguments\n\nraw_fires = Raw dataframe with fire information from Utah and surrounding states\n\n\n\nUsage\nclean_fires(raw_fires)\n\n\nDetails\nStandardizes datetime for the discovery date for the fire. Converts the latitude and longitude variables to numeric values.\n\n\nValue\nReturns a cleaned pandas data frame that is ready to be joined."
+  },
+  {
+    "objectID": "documentation.html#haversine_km",
+    "href": "documentation.html#haversine_km",
+    "title": "Package Documentation",
+    "section": "haversine_km",
+    "text": "haversine_km\n\nDescription\nCalculates the “great-circle” distance between latitude and longitude coordinates.\n\n\nUsage\nhaversine_km(lat1, lon1, lat2, lon2)\n\n\nArguments\n\nlat1 = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlon1 = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlat2 = Latitude coordinate for the discovery location of the fire from the fires dataset.\nlon2 = Longitude coordinate for the discovery location of the fire from the fires dataset.\n\n\n\nUsage\nhaversine_km(lat1, lon1, lat2, lon2)\n\n\nDetails\nComputes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. \\(R = 6371\\) is the radius of the earth. We find \\(a\\) by \\(a = \\sin(phi/2)^2 + \\cos(phi1)\\times \\cos(phi2)\\times \\sin(lambda/2)^2\\). The final distance is calculated as \\(2\\times\\r\\times\\arcsin(\\sqrt(a))\\).\n\n\nValue\nReturns a numeric value which is the haversine distance between points."
+  },
+  {
+    "objectID": "documentation.html#add_fire_metrics",
+    "href": "documentation.html#add_fire_metrics",
+    "title": "Package Documentation",
+    "section": "add_fire_metrics",
+    "text": "add_fire_metrics\n\nDescription\nAttaches the fire information to the air quality data.\n\n\nUsage\nadd_fire_metrics(air_df, fires_df, fire_name_col=“IncidentName”, window_days=7, radius_km=100)\n\n\nArguments\n\nair_df = Air quality dataframe.\nfires_df = Fires dataframe\nfire_name_col = Name of column listing the name of the fire. Default column name is IncidentName.\nwindow_days = Number of days to search for related fires. Default is 7 days.\nradius_km = Max distance for nearby fires. Default is 100 km.\n\n\n\nUsage\nadd_fire_metrics(air_df, fires_df, fire_name_col=“IncidentName”, window_days=7, radius_km=100)\n\n\nDetails\nCreates the column in the dataset for the haversine distance using the haversine_km function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.\n\n\nValue\nReturns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires."
+  },
+  {
+    "objectID": "documentation.html#build_final_dataset",
+    "href": "documentation.html#build_final_dataset",
+    "title": "Package Documentation",
+    "section": "build_final_dataset",
+    "text": "build_final_dataset\n\nDescription\nEnd to end pipeline of cleaning, merging, and adding fire proximity parameters\n\n\nUsage\nbuild_final_dataset(raw_aqs, raw_udaq, raw_fires)\n\n\nArguments\n\nraw_aqs = Raw AQS dataset.\nraw_udaq = Raw UDAQ dataset.\nraw_fires = Raw fires dataset.\n\n\n\nUsage\nbuild_final_dataset(raw_aqs, raw_udaq, raw_fires)\n\n\nDetails\nTakes as inputs the three different datasets to clean and merge. First, it cleans the AQS dataset using the clean_aqs_daily function and then uses the pivot_aqs_wide function to pivot wider. Then, it uses the clean_and_merge_air function to clean raw_udaq and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using clean_fires. Then, using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the add_fire_metrics function.\n\n\nValue\nReturns a pandas dataframe that is cleaned, merged, and ready to be used for EDA."
+  },
+  {
+    "objectID": "documentation.html#plot_distribution",
+    "href": "documentation.html#plot_distribution",
+    "title": "Package Documentation",
+    "section": "plot_boxplot",
+    "text": "plot_boxplot\n\nDescription\nCreate a horizontal boxplot of a numerical variable.\n\n\nUsage\nplot_boxplot(df, value_col, xlabel=None, show_outliers=True)\n\n\nArguments\n\ndf (pd.DataFrame): Input dataset.\nvalue_col (str): The numerical column.\nxlabel (str, optional): Label for the x-axis.\nshow_outliers (bool): Whether to display outliers.\n\n\n\nDetails\n\n\nValue\nReturns a tuple containing two Matplotlib objects\n\nfig (matplotlib.figure.Figure): The entire figure containing the boxplot.\nax (matplotlib.axes.Axes): The axes containing the plotted points, axis labels, and title."
+  },
+  {
+    "objectID": "documentation.html#plot_relationship",
+    "href": "documentation.html#plot_relationship",
+    "title": "Package Documentation",
+    "section": "plot_relationship",
+    "text": "plot_relationship\n\nDescription\nVisualize the relationship between two numerical variables.\n\n\nUsage\nplot_relationship(df, x, y, alpha=0.3)\n\n\nArguments\n\ndf (pd.DataFrame): Input dataset.\nx (str): Label for the x-axis.\ny (str): Label for the y-axis.\nalpha (optional): Transparency (opacity) of the points\n\n\n\nDetails\n\n\nValue\nReturns a tuple containing two Matplotlib objects\n\nfig (matplotlib.figure.Figure): The entire figure containing the scatterplot.\nax (matplotlib.axes.Axes): The axes containing the plotted points, axis labels, and title."
+  },
+  {
+    "objectID": "documentation.html#plot_activity_over_time",
+    "href": "documentation.html#plot_activity_over_time",
+    "title": "Package Documentation",
+    "section": "plot_activity_over_time",
+    "text": "plot_activity_over_time\n\nDescription\nPlot period means of outcome and activity on aligned axes. Each nonmissing row has equal weight, and activity is not a unique event count.\n\n\nUsage\nplot_activity_over_time( df, date_col, value_col, activity_col, frequency=\"MS\", ylabel=None, activity_label=None)\n\n\nArguments\n\ndf (pd.DataFrame): Input dataset\ndate_col (str): The column containing dates.\nvalue_col (str): The numerical variable to be displayed in the first line plot.\nactivity_col (str): The activity variable to be displayed in the second line plot.\nfrequency (str, optional): Time interval used to calculate the mean of each variable. Defaults to “MS” (monthly). It can be specified “D” for daily, “W” for weekly, or “YS” for yearly summaries.\nylabel (str, optional): Label for the y-axis of the first plot.\nactivity_label (str, optional): Label for the y-axis of the second plot.\n\n\n\nDetails\n\n\nValue\nReturns a tuple containing two Matplotlib objects\n\nfig (matplotlib.figure.Figure): The entire figure containing the linear plot.\nax (matplotlib.axes.Axes): The axes containing the plotted points, axis labels, and title."
+  },
+  {
+    "objectID": "documentation.html#plot_binned_relationship",
+    "href": "documentation.html#plot_binned_relationship",
+    "title": "Package Documentation",
+    "section": "plot_binned_relationship",
+    "text": "plot_binned_relationship\n\nDescription\nPlot mean and median outcome within left-closed exposure bins.\n\n\nUsage\nplot_binned_relationship(df, x_col, value_col, bins, min_count=1, ylabel=None)\n\n\nArguments\ndf (pd.DataFrame): Input dataset\nx_col (str): The numerical column used to create the groups.\nvalue_col (str): The numerical column.\nbins(list): A list of increasing boundaries used to divide the observations into groups.\nmin_count(int): Minimum number of paired observations to display a bin.\nylabel (str, optional): Label for the y-axis.\n\n\nDetails\n\n\nValue\nReturns a tuple containing two Matplotlib objects\n\nfig (matplotlib.figure.Figure): The entire figure containing the linear plot.\nax (matplotlib.axes.Axes): The axes containing the plotted points, axis labels, and title."
+  },
+  {
+    "objectID": "documentation.html#plot_group_differences",
+    "href": "documentation.html#plot_group_differences",
+    "title": "Package Documentation",
+    "section": "plot_group_differences",
+    "text": "plot_group_differences\n\nDescription\nPlot exposed minus unexposed group means for Boolean exposure. Both categories need min_count nonmissing outcomes; comparisons are unadjusted.\n\n\nUsage\nplot_group_differences( df, group_col, exposure_col, value_col, min_count = 30, ylabel = None)\n\n\nArguments\ndf (pd.DataFrame): Input dataset\ngroup_col (str): the categorical column used to group the observations (e.g., county).\nexposure_col (str): the column indicating whether each observation is exposed or unexposed. The column must contain Boolean values or binary values.\nvalue_col (str): the numerical column used to calculate the difference in means between exposed and unexposed observations.\nmin_count (int, optional): Minimum number of observations required in each exposure category within each group. Its default is 30.\nylabel (str, optional): Label for the x-axis of the horizontal bar plot.\n\n\nDetails\n\n\nValue\nReturns a tuple containing two Matplotlib objects\n\nfig (matplotlib.figure.Figure): The entire figure containing the linear plot.\nax (matplotlib.axes.Axes): The axes containing the plotted points, axis labels, and title."
+  },
+  {
+    "objectID": "documentation.html#create_aligned_windows",
+    "href": "documentation.html#create_aligned_windows",
+    "title": "Package Documentation",
+    "section": "create_aligned_windows",
+    "text": "create_aligned_windows\n\nDescription\nCreate daily windows from pre-start through post-end, preserving gaps. Each event-station gets its own pre-event baseline. Event IDs may repeat across stations if their dates agree. Post-event exposure is not excluded.\n\n\nUsage\ncreate_aligned_windows( df, events, date_col, value_col, station_col, event_id_col=\"event_id\", start_col=\"event_start\", days_before=14, days_after=30, min_baseline_days=7, end_col=\"event_end\")\n\n\nArguments\ndf (pd.DataFrame): Input dataset containing daily observations.\nevents (pd.DataFrame): Dataset containing event IDs, monitoring stations, and event start and end dates.\ndate_col (str): The column containing observation dates.\nvalue_col (str): The numerical variable to analyze.\nstation_col (str): The column identifying monitoring stations.\nevent_id_col (str, optional): The column containing unique event identifiers.\nstart_col (str, optional): The column containing event start dates.\ndays_before (int, optional): Number of days to include before the event starts. Its default is 14.\ndays_after (int, optional): Number of days to include after the event ends. Its default is 30.\nmin_baseline_days (int, optional): Minimum number of days with nonmissing observations required before the event starts to calculate the baseline. Its default is 7.\nend_col (str, optional): Name of the column containing event end dates.\n\n\nDetails\n\n\nValue\nReturns a pandas DataFrame containing aligned daily observations for each eligible event-station pair, including the following columns:"
+  },
+  {
+    "objectID": "documentation.html#find_exposure_onsets",
+    "href": "documentation.html#find_exposure_onsets",
+    "title": "Package Documentation",
+    "section": "find_exposure_onsets",
+    "text": "find_exposure_onsets\n\nDescription\nReturn complete proximity episodes after consecutive known clean days. End is the last exposed day before a known unexposed day. Episodes interrupted by missing distance or the dataset boundary are excluded.\n\n\nUsage\nfind_exposure_onsets(df, date_col, station_col, distance_col, threshold=25, clean_days=14)\n\n\nArguments\n\ndf (pd.DataFrame): Input dataset containing daily observations, monitoring station information, and distance measurements.\ndate_col (str): Name of the column containing observation dates.\nstation_col (str): Name of the column identifying monitoring stations.\ndistance_col (str): Name of the column containing the distance between each monitoring station and its nearest wildfire.\nthreshold (float, optional): Maximum distance at which a monitoring station is considered exposed to a nearby wildfire. Defaults to 25 km.\nclean_days (int, optional): Minimum number of consecutive days without a wildfire within the specified distance threshold before a new exposure event can be identified. Defaults to 14.\n\n\n\nDetails\n\n\nValue\nReturn complete proximity episodes after consecutive known clean days."
+  },
+  {
+    "objectID": "documentation.html#plot_multiple_event_trends",
+    "href": "documentation.html#plot_multiple_event_trends",
+    "title": "Package Documentation",
+    "section": "plot_multiple_event_trends",
+    "text": "plot_multiple_event_trends\n\nDescription\n\n\nUsage\n\n\nArguments\n\n\nDetails\n\n\nValue"
+  },
+  {
+    "objectID": "documentation.html#summarize_distance_groups",
+    "href": "documentation.html#summarize_distance_groups",
+    "title": "Package Documentation",
+    "section": "summarize_distance_groups",
+    "text": "summarize_distance_groups\n\nDescription\nSummarize PM2.5 readings across 3 groups based on distance to the nearest active fire. Compares near and far groups within the same station, year, and month.\n\n\nUsage\ndistance_summary, matched_station_months = summarized_distance_groups(df)\n\n\nArguments\n\ndf = Station-day air-quality DataFrame.\ndate_col = Date column, defaults to date_local.\nstation_col = Monitoring-station column, defaults to station_id.\nvalue_col = PM2.5 column, defaults to pm25.\ndistance_col = Distance-to-fire column, defaults to nearest_fire_km.\nmonths = Months to include, defaults to May through October.\nmin_readings = Minimum readings required in each distance group of a station-month, defaults to 3.\n\n\n\nDetails\nDistance groups include 25km or less, over 25km-100km, and over 100km. Table includes all useable station-day readings in selected months. Matched comparisons only include station-months with at least the minimum number of readings in both nearest and farthest groups.\n\n\nValue\nReturns a tuple: -distance_summary: one row per distance group with reading count, mean, and median PM2.5, and number of stations -matched_station_months: one row per distance group with near and far medians and near_minus_far_pm25."
+  },
+  {
+    "objectID": "documentation.html#analyze_proximity_events",
+    "href": "documentation.html#analyze_proximity_events",
+    "title": "Package Documentation",
+    "section": "analyze_proximity_events",
+    "text": "analyze_proximity_events\n\nDescription\nSummarize PM2.5 readings around station-level episodes when a station is close to an active fire.\n\n\nUsage\nevents, windows, event_summary = analyze_proximity_events(df)\n\n\nArguments\n\ndf = Station-day air-quality DataFrame.\ndate_col = Date column, defaults to date_local.\nstation_col = Monitoring-station column, defaults to station_id.\nvalue_col = PM2.5 column, defaults to pm25.\ndistance_col = Distance-to-fire column, defaults to nearest_fire_km.\ndistance_threshold_km = Distance defining exposed station-day, defaults to 25 km.\nclean_days = Required known days outside distance threshold before new episode, defaults to 14.\ndays_before = Baseline-window length before episode, defaults to 14.\ndays_after = Number of days after episode ends to search for recovery, defaults to 30.\nmin_baseline_days = Minimum PM2.5 readings required in baseline window, defaults to 7.\nrecovery_consecutive_days = Consecutive measured days needed to count as recovered, defaults to 3.\nrecovery_tolerance = Amount allowed above baseline for recovery, defaults to 0.\n\n\n\nDetails\nStation-level proximity episodes, not unique fire counts. The baseline is calculated from available PM2.5 readings before episode. A reading is counted as recovered when the specified number of consecutive days after episode ends have measured at or below baseline plus tolerance. Episodes without enough data or without qualifying recovery run are represented as such in returned results.\n\n\nValue\nReturns a tuple: - events: Detected proximity episodes with station, start date, and end date. - windows: Daily PM2.5 values around each usable episode, including baseline and change from baseline - event_summary: One row per episode with at least one PM2.5 reading during it including baseline, peak, peak increase, days to peak, recovery information. Missing days_to_recover means recovery was not confirmed in available post-episode window."
+  },
+  {
+    "objectID": "verification/visualization_verification.html",
+    "href": "verification/visualization_verification.html",
+    "title": "Fires' Impact on Air Quality",
+    "section": "",
+    "text": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nfrom stat_386_final_project.visualization import (\n    plot_boxplot,\n    plot_relationship,\n    plot_activity_over_time,\n    plot_binned_relationship,\n    plot_group_differences,\n    find_exposure_onsets,\n    create_aligned_windows,\n    plot_multiple_event_trends\n)\n\ndf = pd.read_csv(\"../data/clean/final_data.csv\")\ndf[\"date_local\"] = pd.to_datetime(df[\"date_local\"])\n\n\n# Verified plot_boxplot by checking whether \n# the median, Q1, Q3, maximum, medial and the outliers match the plot.\ndf[\"pm25\"].describe()\n\ncount    55670.000000\nmean         6.526713\nstd          5.705787\nmin         -0.100000\n25%          3.200000\n50%          5.100000\n75%          7.750000\nmax        138.800000\nName: pm25, dtype: float64\n\n\n\nfig, ax = plot_boxplot(\n    df,\n    value_col=\"pm25\",\n    xlabel=\"PM2.5 (µg/m³)\"\n)\n\nplt.show()\n\n\n\n\n\n\n\n\n\n# Verified plot_relationship by checking whether \n# the plotted coordinates match the sample input values.\nsample = pd.DataFrame({\n    \"distance\": [10, 20, 30, 40],\n    \"pm25\": [20, 15, 10, 5]\n})\n\nsample\n\n\n\n\n\n\n\n\ndistance\npm25\n\n\n\n\n0\n10\n20\n\n\n1\n20\n15\n\n\n2\n30\n10\n\n\n3\n40\n5\n\n\n\n\n\n\n\n\nfig, ax = plot_relationship(\n    sample,\n    x=\"distance\",\n    y=\"pm25\"\n)\n\nplt.show()\n\n\n\n\n\n\n\n\n\n# Verify plot_activity_over_time by calculating the monthly averages of an year\n# We will calculate for August 2021\n# Filter data which has year= 2021, month = 8\naugust_2021 = df[\n    (df[\"date_local\"].dt.year == 2021) &\n    (df[\"date_local\"].dt.month == 8)\n]\n# calculate the actual mean from data\nexpected_pm25 = august_2021[\"pm25\"].mean()\n\n# calculate the mean of the numbers of fires_within_100km from data\nexpected_activity = august_2021[\n    \"fires_within_100km\"\n].mean()\n\nprint(\"Expected mean PM2.5:\", expected_pm25)\nprint(\"Expected mean nearby fire count:\", expected_activity)\n\nExpected mean PM2.5: 19.860952620691545\nExpected mean nearby fire count: 10.955600403632694\n\n\n\nfig, axes = plot_activity_over_time(\n    df,\n    date_col=\"date_local\",\n    value_col=\"pm25\",\n    activity_col=\"fires_within_100km\",\n    frequency=\"MS\"\n)\nplt.show()\n\n# extract the dates from the PM2.5 line plot\ndates = pd.to_datetime(\n    axes[0].lines[0].get_xdata()\n)\n\n# find the index that is August 2021\nidx = dates == pd.Timestamp(\"2021-08-01\")\n\n# the plotted mean PM2.5 concentration for August 2021\nactual_pm25 = axes[0].lines[0].get_ydata()[idx][0]\n\n# the plotted mean nearby wildfire count for August 2021\nactual_activity = axes[1].lines[0].get_ydata()[idx][0]\n\n# check whether the manually calculated PM2.5 mean matches the plotted value\n# rounding to the 3rd decimal\nprint(\"PM2.5 matches:\",\n      round(expected_pm25, 3) == round(actual_pm25, 3))\n\n# check whether the manually calculated wildfire activity mean matches the plotted value\n# rounding to the 3rd decimal\nprint(\"Wildfire activity matches:\",\n      round(expected_activity, 3) == round(actual_activity, 3))\n\n\n\n\n\n\n\n\n\n\n\n\nPM2.5 matches: True\nWildfire activity matches: True\n\n\n\n# Verify plot_binned_relationship by calculating the mean, \n# median, and sample size for 0–25 km\n# filter the observations where the nearest_fire_km is between 0 to 25\nnearby = df[\n    (df[\"nearest_fire_km\"] &gt;= 0) &\n    (df[\"nearest_fire_km\"] &lt; 25)\n]\n\n# the summary of nearby\nexpected_mean = nearby[\"pm25\"].mean()\nexpected_median = nearby[\"pm25\"].median()\nexpected_count = nearby[\"pm25\"].count()\n\nprint(\"Expected mean:\", expected_mean)\nprint(\"Expected median:\", expected_median)\nprint(\"Expected sample size:\", expected_count)\n\nExpected mean: 7.321652032575714\nExpected median: 6.05\nExpected sample size: 17356\n\n\n\nfig, ax = plot_binned_relationship(\n    df,\n    x_col=\"nearest_fire_km\",\n    value_col=\"pm25\",\n    bins=[0, 25, 50, 100, 200, 400, np.inf],\n    min_count=30\n)\n\nplt.show()\n\n# extract the mean and median from the plot for 0-25 km\nactual_mean = ax.lines[0].get_ydata()[0]\nactual_median = ax.lines[1].get_ydata()[0]\n# get the first x-axis label\nlabel = ax.get_xticklabels()[0]\n\n# check if calculated mean matches the plotted mean\nprint(\"Mean matches:\",\n      round(expected_mean, 3) == round(actual_mean, 3))\n\n# check if calculated median matches the plotted median\nprint(\"Median matches:\",\n      round(expected_median, 3) == round(actual_median, 3))\n\n# print the manually calculated sample size\nprint(\"Expected sample size:\", expected_count)\n\n# extract the first bin label and sample size\nprint(\"Actual bin label:\", label.get_text())\n\n\n\n\n\n\n\n\nMean matches: True\nMedian matches: True\nExpected sample size: 17356\nActual bin label: [0.0, 25.0)\n(n=17,356)\n\n\n\n# Verify plot_group_differences using the Carbon county\ncarbon = df[df[\"county\"] == \"Carbon\"]\n# Carbon county when there is wild fire nearby\nwith_fire = carbon.loc[\n    carbon[\"nearby_fire_flag\"] == True,\n    \"pm25\"\n].mean()\n# Carbon county when there isn't wild fire nearby\nwithout_fire = carbon.loc[\n    carbon[\"nearby_fire_flag\"] == False,\n    \"pm25\"\n].mean()\n# calculated difference\nexpected_difference = with_fire - without_fire\n\nprint(\"Mean with nearby wildfires:\", with_fire)\nprint(\"Mean without nearby wildfires:\", without_fire)\nprint(\"Expected difference:\", expected_difference)\n\nMean with nearby wildfires: 5.332940102076587\nMean without nearby wildfires: 3.006243032329989\nExpected difference: 2.326697069746598\n\n\n\nfig, ax = plot_group_differences(\n    df,\n    group_col=\"county\",\n    exposure_col=\"nearby_fire_flag\",\n    value_col=\"pm25\",\n    min_count=30\n)\n\nplt.show()\n\nlabels = [\n    label.get_text()\n    for label in ax.get_yticklabels()\n]\n\nidx = next(\n    i for i, label in enumerate(labels)\n    if label.startswith(\"Carbon (\")\n)\n\nactual_difference = ax.patches[idx].get_width()\n\nprint(\"Expected difference:\", expected_difference)\nprint(\"Actual difference:\", actual_difference)\n\nprint(\"Results match:\",round(expected_difference, 3) == round(actual_difference, 3))\n\n\n\n\n\n\n\n\nExpected difference: 2.326697069746598\nActual difference: 2.326697069746598\nResults match: True\n\n\n\n# Verify find_exposure_onsets by creating a test dataset and check the answer\ntest_df = pd.DataFrame({\n    \"date\": pd.date_range(\"2024-07-01\", periods=6),\n    \"station\": [\"A\"] * 6,\n    \"distance\": [40, 35, 25, 10, 40, 40],\n    \"pm25\": [4, 6, 12, 8, 7, 5]\n})\n\ntest_df\n\n\n\n\n\n\n\n\ndate\nstation\ndistance\npm25\n\n\n\n\n0\n2024-07-01\nA\n40\n4\n\n\n1\n2024-07-02\nA\n35\n6\n\n\n2\n2024-07-03\nA\n25\n12\n\n\n3\n2024-07-04\nA\n10\n8\n\n\n4\n2024-07-05\nA\n40\n7\n\n\n5\n2024-07-06\nA\n40\n5\n\n\n\n\n\n\n\n\ntest_events = find_exposure_onsets(\n    test_df,\n    date_col=\"date\",\n    station_col=\"station\",\n    distance_col=\"distance\",\n    threshold=25,\n    clean_days=2\n)\ntest_events\n\nprint(\"Correct number of events:\",\n      len(test_events) == 1)\n\nprint(\"Correct start date:\",\n      test_events[\"event_start\"].iloc[0]\n      == pd.Timestamp(\"2024-07-03\"))\n\nprint(\"Correct end date:\",\n      test_events[\"event_end\"].iloc[0]\n      == pd.Timestamp(\"2024-07-04\"))\n\nCorrect number of events: True\nCorrect start date: True\nCorrect end date: True\n\n\n\n# Verify create_aligned_windows using the test dataset created above\ntest_windows = create_aligned_windows(\n    test_df,\n    test_events,\n    date_col=\"date\",\n    value_col=\"pm25\",\n    station_col=\"station\",\n    days_before=2,\n    days_after=2,\n    min_baseline_days=2\n)\n\ntest_windows[\n    [\n        \"date\",\n        \"relative_day_start\",\n        \"relative_day_end\",\n        \"period\",\n        \"value\",\n        \"baseline\",\n        \"change\"\n    ]\n]\n\n\nexpected_start = [-2, -1, 0, 1, 2, 3]\nexpected_end = [-3, -2, -1, 0, 1, 2]\nexpected_change = [-1, 1, 7, 3, 2, 0]\n\nprint(\"Relative start days match:\",\n      np.allclose(\n          test_windows[\"relative_day_start\"],\n          expected_start\n      ))\n\nprint(\"Relative end days match:\",\n      np.allclose(\n          test_windows[\"relative_day_end\"],\n          expected_end\n      ))\n\nprint(\"Baseline matches:\",\n      np.allclose(test_windows[\"baseline\"], 5))\n\nprint(\"Changes match:\",\n      np.allclose(\n          test_windows[\"change\"],\n          expected_change\n      ))\n\nprint(\"Period labels match:\",\n      test_windows[\"period\"].tolist()\n      == [\"Before\", \"Before\", \"During\", \"During\",\n          \"After\", \"After\"])\n\n\n# Verify plot_multiple_event_trends\n# Event start alignment\nfig, ax = plot_multiple_event_trends(\n    test_windows,\n    align=\"start\",\n    baseline_adjusted=False,\n    show_individual=False,\n    days_before=2,\n    days_after=3\n)\n\nplt.show()\nexpected = [4, 6, 12, 8, 7, 5]\nactual = ax.lines[0].get_ydata()\n\nprint(\"Results match:\", np.allclose(expected, actual))\n\n\n# Event end alignment\nfig, ax = plot_multiple_event_trends(\n    test_windows,\n    align=\"end\",\n    baseline_adjusted=True,\n    show_individual=False,\n    days_before=3,\n    days_after=2\n)\n\nplt.show()\nexpected = [-1, 1, 7, 3, 2, 0]\nactual = ax.lines[0].get_ydata()\n\nprint(\"Results match:\", np.allclose(expected, actual))\n\n\n# Verify the average across actual multiple events\nevents = find_exposure_onsets(\n    df,\n    date_col=\"date_local\",\n    station_col=\"station_id\",\n    distance_col=\"nearest_fire_km\",\n    threshold=25,\n    clean_days=14\n)\n\nwindows = create_aligned_windows(\n    df,\n    events,\n    date_col=\"date_local\",\n    value_col=\"pm25\",\n    station_col=\"station_id\"\n)\nday_zero = windows[\n    windows[\"relative_day_start\"] == 0\n]\n\nexpected_mean = (\n    day_zero.groupby(\"event_id\")[\"value\"]\n    .mean()\n    .mean()\n)\n\nfig, ax = plot_multiple_event_trends(\n    windows,\n    align=\"start\",\n    baseline_adjusted=False,\n    show_individual=False,\n    min_events=30\n)\n\nline = ax.lines[0]\n\nactual_mean = line.get_ydata()[\n    line.get_xdata() == 0\n][0]\n\nprint(\"Expected mean at t=0:\", expected_mean)\nprint(\"Actual mean at t=0:\", actual_mean)\n\nprint(\"Results match:\",\n      np.isclose(expected_mean, actual_mean))"
+  },
+  {
+    "objectID": "index.html#summary-statistics",
+    "href": "index.html#summary-statistics",
     "title": "How Fires Impact Air Quality",
-    "section": "WFIGS Wildfire Data",
-    "text": "WFIGS Wildfire Data"
+    "section": "Summary Statistics",
+    "text": "Summary Statistics\n\n\n\n\n\n\n\n\n\npm25\nnearest_fire_km\nfires_within_100km\n\n\n\n\ncount\n55670.00\n78282.00\n78282.00\n\n\nmean\n6.53\n87.72\n5.48\n\n\nstd\n5.71\n103.84\n7.47\n\n\nmin\n-0.10\n0.25\n0.00\n\n\n25%\n3.20\n20.45\n0.00\n\n\n50%\n5.10\n44.88\n2.00\n\n\n75%\n7.75\n120.31\n8.00\n\n\nmax\n138.80\n1008.49\n57.00\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndate_local\nstation_id\nlocal_site_name\nlatitude\nlongitude\narithmetic_mean_ozone\narithmetic_mean_pm10\naqi_ozone\naqi_pm10\naqi_pm25\nevent_type\nepa_event_flag\nstation_name_clean\npm25\ncounty\nfips\nnearest_fire_km\nnearest_fire_name\nfires_within_100km\nnearby_fire_flag\n\n\n\n\n61633\n2025-05-06\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.031513\n3.0\n35.0\n3.0\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n48.936211\nGravel Pit Road\n4\nTrue\n\n\n75714\n2026-06-28\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.045319\nNaN\n46.0\nNaN\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n12.694949\nPark\n16\nTrue\n\n\n\n\n\n\n\nThe mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.\nIn addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close t 0µg/m³. For this reason, we decided to keep these observations in our analysis."
   },
   {
     "objectID": "index.html#missing-values",
     "href": "index.html#missing-values",
     "title": "How Fires Impact Air Quality",
     "section": "Missing Values",
-    "text": "Missing Values"
-  },
-  {
-    "objectID": "index.html#data-transformation",
-    "href": "index.html#data-transformation",
-    "title": "How Fires Impact Air Quality",
-    "section": "Data Transformation",
-    "text": "Data Transformation"
-  },
-  {
-    "objectID": "index.html#data-merging",
-    "href": "index.html#data-merging",
-    "title": "How Fires Impact Air Quality",
-    "section": "Data Merging",
-    "text": "Data Merging"
-  },
-  {
-    "objectID": "index.html#final-dataset-description",
-    "href": "index.html#final-dataset-description",
-    "title": "How Fires Impact Air Quality",
-    "section": "Final Dataset Description",
-    "text": "Final Dataset Description"
-  },
-  {
-    "objectID": "index.html#ethical-considerations",
-    "href": "index.html#ethical-considerations",
-    "title": "How Fires Impact Air Quality",
-    "section": "Ethical Considerations",
-    "text": "Ethical Considerations"
+    "text": "Missing Values\n\n\npm25                  28.885312\nnearest_fire_km        0.000000\nfires_within_100km     0.000000\ndtype: float64\n\n\n28.9% of the PM2.5 values are missing in the final dataset. Most of the observations with missing PM2.5 values contain wildfire activities, so we kept the observations with missing PM2.5 values to preserve other air-quality and pollutant variables and wildfire information. We excluded the observations with missing PM2.5 when doing PM2.5 calculations, but the corresponding dates were kept for event identification."
   },
   {
     "objectID": "index.html#distribution-of-pm2.5",
     "href": "index.html#distribution-of-pm2.5",
     "title": "How Fires Impact Air Quality",
     "section": "Distribution of PM2.5",
-    "text": "Distribution of PM2.5\n\nfig, ax = plot_distribution(df, \"pm25\")\nplt.show()"
+    "text": "Distribution of PM2.5\n\n\n\n\n\n\n\n\n\nThis plot shows the distribution of PM2.5. The distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outlier points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity."
   },
   {
-    "objectID": "index.html#pm2.5-across-utah-counties",
-    "href": "index.html#pm2.5-across-utah-counties",
+    "objectID": "index.html#wildfire-activity-and-pm2.5-over-time",
+    "href": "index.html#wildfire-activity-and-pm2.5-over-time",
     "title": "How Fires Impact Air Quality",
-    "section": "PM2.5 Across Utah Counties",
-    "text": "PM2.5 Across Utah Counties\n\nfig, ax = plot_group_comparison(\n    df, \"county\", \"pm25\"\n)\nplt.show()"
-  },
-  {
-    "objectID": "index.html#pm2.5-and-nearby-wildfire-activity",
-    "href": "index.html#pm2.5-and-nearby-wildfire-activity",
-    "title": "How Fires Impact Air Quality",
-    "section": "PM2.5 and Nearby Wildfire Activity",
-    "text": "PM2.5 and Nearby Wildfire Activity\n\nfig, ax = plot_group_comparison(\n    df, \"nearby_fire_flag\", \"pm25\"\n)\nplt.show()"
+    "section": "Wildfire Activity and PM2.5 Over Time",
+    "text": "Wildfire Activity and PM2.5 Over Time\n\n\n\n\n\n\n\n\n\nThis plot shows that nearby wildfire activity follows a yearly pattern, with the majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, when we have higher wildfire activity, especially in 2020 and 2021.\nHowever, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when there is low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels."
   },
   {
     "objectID": "index.html#distance-from-wildfires-and-pm2.5",
     "href": "index.html#distance-from-wildfires-and-pm2.5",
     "title": "How Fires Impact Air Quality",
     "section": "Distance from Wildfires and PM2.5",
-    "text": "Distance from Wildfires and PM2.5\n\nfig, ax = plot_relationship(\n    df, \"nearest_fire_km\", \"pm25\"\n)\nplt.show()"
+    "text": "Distance from Wildfires and PM2.5\n\n\n\n\n\n\n\n\n\nBoth the mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas near wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different numbers of observations when comparing these groups."
   },
   {
-    "objectID": "index.html#pm2.5-before-and-after-wildfires",
-    "href": "index.html#pm2.5-before-and-after-wildfires",
+    "objectID": "index.html#wildfire-associated-pm2.5-differences-across-counties",
+    "href": "index.html#wildfire-associated-pm2.5-differences-across-counties",
     "title": "How Fires Impact Air Quality",
-    "section": "PM2.5 Before and After Wildfires",
-    "text": "PM2.5 Before and After Wildfires\n\nfig, ax = plot_time_series(\n    df, \"date_local\", \"pm25\",\n    frequency=\"MS\"\n)\nplt.show()"
+    "section": "Wildfire-associated PM2.5 Differences Across Counties",
+    "text": "Wildfire-associated PM2.5 Differences Across Counties\n\n\n\n\n\n\n\n\n\nThe plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in the mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, and Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution."
   },
   {
-    "objectID": "index.html#key-findings",
-    "href": "index.html#key-findings",
+    "objectID": "index.html#daily-pm2.5-relative-to-wildfire-proximity-onset",
+    "href": "index.html#daily-pm2.5-relative-to-wildfire-proximity-onset",
     "title": "How Fires Impact Air Quality",
-    "section": "Key Findings",
-    "text": "Key Findings"
+    "section": "Daily PM2.5 Relative to Wildfire Proximity Onset",
+    "text": "Daily PM2.5 Relative to Wildfire Proximity Onset\n\n\n\n\n\n\n\n\n\nThe mean PM2.5 concentration tends to rise before the event, with several points where the concentration is already over the baseline. When the event starts(t = 0), the mean PM2.5 concentration is about 6.15 µg/m³. Then, it increases to 6.25 µg/m³ the next day. The concentration is below the baseline from 3 to 11 days after a wildfire is first observed within 25 km of a monitoring station. However, it starts rising again around day 12 and fluctuates, reaching the highest mean PM2.5 concentration of 6.8 µg/m³ on day 30.\nOverall, we are able to see that the mean PM2.5 concentration decreases rapidly a few days after the event starts but starts to increase again around day 12. With some fluctuations, the concentration shows an overall increasing pattern toward 30 days after the event."
   },
   {
-    "objectID": "index.html#limitations",
-    "href": "index.html#limitations",
+    "objectID": "index.html#pm2.5-changes-following-wildfire-proximity-episodes",
+    "href": "index.html#pm2.5-changes-following-wildfire-proximity-episodes",
     "title": "How Fires Impact Air Quality",
-    "section": "Limitations",
-    "text": "Limitations"
+    "section": "PM2.5 Changes Following Wildfire Proximity Episodes",
+    "text": "PM2.5 Changes Following Wildfire Proximity Episodes\n\n\n\n\n\n\n\n\n\nThe PM2.5 concentration decreases before the event end, where the concentration falls below the baseline. At the event end (t = 0), the mean PM2.5 concentration is about -0.12 µg/m³. However, the concentration starts rising again after the event, reaching the highest PM2.5 concentration increase of 1.5 µg/m³ around day 26.\nFrom this plot, we find a rising pattern of PM2.5 concentration after the event ends, and do not see the PM2.5 concentration consistently relax. This may be due to additional wildfire occurrences after the event, or wildfire smoke blowing that are outside of the 25km range. Other factors could also occur, such as weather conditions or industrial emissions."
   },
   {
-    "objectID": "index.html#future-work",
-    "href": "index.html#future-work",
+    "objectID": "index.html#group-member-contributions",
+    "href": "index.html#group-member-contributions",
     "title": "How Fires Impact Air Quality",
-    "section": "Future Work",
-    "text": "Future Work"
-    "text": "Below are the list of functions available in the package - fetch_utah_aqs_daily\n\nclean_aqs_daily\npivot_aqs_wide\nclean_and_merge_air\nclean_fires\nhaversine_km\nadd_fire_metrics\nbuild_final_dataset\n\n\n\n\n\nUsed to pull the data from EPA’s AQS database for a specific state across a specified timeframe.\n\n\n\nfetch_utah_aqs_daily(start_year, end_year, param_codes = \"88101,88502,81102,44201\", state_fips = \"49\")\n\n\n\n\nstart_year = Start year for data collection.\nend_year = End year for data collection.\nparam_codes = The air quality variables you want to pull. The param_codes that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.\nstate_fips = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the EPA website.\n\n\n\n\nBefore running this function, an API key and valid email must be saved in a .env file within the same folder as the script you are running. The API email must be saved as a variable named EPA_AQS_EMAIL and the API key must be saved as a variable named EPA_AQS_KEY. To get your own API key it takes about a minute. Go to the EPA AQS website and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.\n\n\n\nReturns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.\n\n\n\n\n\n\nThe AQS dataset (raw_aqs) that is pulled using fetch_utah_aqs_daily is a very raw dataset needing cleaning before doing anything else.\n\n\n\nclean_aqs_daily(raw_aqs)\n\n\n\n\nraw_aqs = Raw AQS pandas dataframe to be cleaned.\n\n\n\n\nCleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.\n\n\n\nReturns a cleaned pandas dataframe.\n\n\n\n\n\n\nEach row of the daily_aqs dataframe represents one day and one measurement. We want one row per day that includes all measurements.\n\n\n\npivot_aqs_wide(daily_aqs)\n\n\n\n\ndaily_aqs = cleaned AQS data frame\n\n\n\n\nPuts the daily_aqs dataframe into wide format so that each of the pollutant measurements are their own column.\n\n\n\nReturns a wide format pandas data frame for easier joining.\n\n\n\n\n\n\nTakes the air quality data set (air1_wide) that was just cleaned and join it with the raw dataset from UDAQ.\n\n\n\nclean_and_merge_air(air1_wide, raw_udaq)\n\n\n\n\nair1_wide = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.\nraw_udaq = Raw dataset from UDAQ. ADD MORE HERE!!!!!\n\n\n\n\nFirst cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.\n\n\n\nReturns a merged pandas dataframe that includes more data related to fires and station location.\n\n\n\n\n\n\nCleans the dataset which includes fires from Utah and surrounding states.\n\n\n\nclean_fires(raw_fires)\n\n\n\n\nraw_fires = Raw dataframe with fire information from Utah and surrounding states\n\n\n\n\nStandardizes datetime for the discovery date for the fire. Converts the latitude and longitude variables to numeric values.\n\n\n\nReturns a cleaned pandas data frame that is ready to be joined.\n\n\n\n\n\n\nCalculates the “great-circle” distance between latitude and longitude coordinates.\n\n\n\nhaversine_km(lat1, lon1, lat2, lon2)\n\n\n\n\nlat1 = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlon1 = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlat2 = Latitude coordinate for the discovery location of the fire from the fires dataset.\nlon2 = Longitude coordinate for the discovery location of the fire from the fires dataset.\n\n\n\n\nComputes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. \\(R = 6371\\) is the radius of the earth. We find \\(a\\) by \\(a = \\sin(phi/2)^2 + \\cos(phi1)\\times \\cos(phi2)\\times \\sin(lambda/2)^2\\). The final distance is calculated as \\(2\\times\\r\\times\\arcsin(\\sqrt(a))\\).\n\n\n\nReturns a numeric value which is the haversine distance between points.\n\n\n\n\n\n\nAttaches the fire information to the air quality data.\n\n\n\nadd_fire_metrics(air_df, fires_df, fire_name_col=\"IncidentName\", window_days=7, radius_km=100)\n\n\n\n\nair_df = Air quality dataframe.\nfires_df = Fires dataframe\nfire_name_col = Name of column listing the name of the fire. Default column name is IncidentName.\nwindow_days = Number of days to search for related fires. Default is 7 days.\nradius_km = Max distance for nearby fires. Default is 100 km.\n\n\n\n\nCreates the column in the dataset for the haversine distance using the haversine_km function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.\n\n\n\nReturns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.\n\n\n\n\n\n\nEnd to end pipeline of cleaning, merging, and adding fire proximity parameters\n\n\n\nbuild_final_dataset(raw_aqs, raw_udaq, raw_fires)\n\n\n\n\nraw_aqs = Raw AQS dataset.\nraw_udaq = Raw UDAQ dataset.\nraw_fires = Raw fires dataset.\n\n\n\n\nTakes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the clean_aqs_daily function and then using the pivot_aqs_wide function to pivot wider. Then, it uses the clean_and_merge_air function to clean raw_udaq and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using clean_fires. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the add_fire_metrics function.\n\n\n\nReturns a pandas dataframe that is cleaned, merged, and ready to be used for EDA."
+    "section": "Group member contributions",
+    "text": "Group member contributions\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.\nAllie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.\nApril: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization."
   },
   {
-    "objectID": "documentation.html#fetch_utah_aqs_daily",
-    "href": "documentation.html#fetch_utah_aqs_daily",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Used to pull the data from EPA’s AQS database for a specific state across a specified timeframe.\n\n\n\nfetch_utah_aqs_daily(start_year, end_year, param_codes = \"88101,88502,81102,44201\", state_fips = \"49\")\n\n\n\n\nstart_year = Start year for data collection.\nend_year = End year for data collection.\nparam_codes = The air quality variables you want to pull. The param_codes that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.\nstate_fips = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the EPA website.\n\n\n\n\nBefore running this function, an API key and valid email must be saved in a .env file within the same folder as the script you are running. The API email must be saved as a variable named EPA_AQS_EMAIL and the API key must be saved as a variable named EPA_AQS_KEY. To get your own API key it takes about a minute. Go to the EPA AQS website and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.\n\n\n\nReturns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables."
+    "objectID": "index.html#ai-use",
+    "href": "index.html#ai-use",
+    "title": "How Fires Impact Air Quality",
+    "section": "AI Use",
+    "text": "AI Use\n\nHelp create the functions that pull and clean the data.\nHelp find the data sources and polish the project idea.\nTurn analysis into functions.\nDevelop the visualization functions: To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is in visualization_verification.ipynb.\nGenerate a skeleton format for the tutorial.qmd\nHelp document functions"
   },
   {
-    "objectID": "documentation.html#clean_aqs_daily",
-    "href": "documentation.html#clean_aqs_daily",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "The AQS dataset (raw_aqs) that is pulled using fetch_utah_aqs_daily is a very raw dataset needing cleaning before doing anything else.\n\n\n\nclean_aqs_daily(raw_aqs)\n\n\n\n\nraw_aqs = Raw AQS pandas dataframe to be cleaned.\n\n\n\n\nCleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id’s, and averaging values to ensure one row per day.\n\n\n\nReturns a cleaned pandas dataframe."
-  },
-  {
-    "objectID": "documentation.html#pivot_aqs_wide",
-    "href": "documentation.html#pivot_aqs_wide",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Each row of the daily_aqs dataframe represents one day and one measurement. We want one row per day that includes all measurements.\n\n\n\npivot_aqs_wide(daily_aqs)\n\n\n\n\ndaily_aqs = cleaned AQS data frame\n\n\n\n\nPuts the daily_aqs dataframe into wide format so that each of the pollutant measurements are their own column.\n\n\n\nReturns a wide format pandas data frame for easier joining."
-  },
-  {
-    "objectID": "documentation.html#clean_and_merge_air",
-    "href": "documentation.html#clean_and_merge_air",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Takes the air quality data set (air1_wide) that was just cleaned and join it with the raw dataset from UDAQ.\n\n\n\nclean_and_merge_air(air1_wide, raw_udaq)\n\n\n\n\nair1_wide = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.\nraw_udaq = Raw dataset from UDAQ. ADD MORE HERE!!!!!\n\n\n\n\nFirst cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID’s, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.\n\n\n\nReturns a merged pandas dataframe that includes more data related to fires and station location."
-  },
-  {
-    "objectID": "documentation.html#clean_fires",
-    "href": "documentation.html#clean_fires",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Cleans the dataset which includes fires from Utah and surrounding states.\n\n\n\nclean_fires(raw_fires)\n\n\n\n\nraw_fires = Raw dataframe with fire information from Utah and surrounding states\n\n\n\n\nStandardizes datetime for the discovery date for the fire. Converts the latitude and longitude variables to numeric values.\n\n\n\nReturns a cleaned pandas data frame that is ready to be joined."
-  },
-  {
-    "objectID": "documentation.html#haversine_km",
-    "href": "documentation.html#haversine_km",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Calculates the “great-circle” distance between latitude and longitude coordinates.\n\n\n\nhaversine_km(lat1, lon1, lat2, lon2)\n\n\n\n\nlat1 = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlon1 = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.\nlat2 = Latitude coordinate for the discovery location of the fire from the fires dataset.\nlon2 = Longitude coordinate for the discovery location of the fire from the fires dataset.\n\n\n\n\nComputes the Haversine distance (accounts for earth’s curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. \\(R = 6371\\) is the radius of the earth. We find \\(a\\) by \\(a = \\sin(phi/2)^2 + \\cos(phi1)\\times \\cos(phi2)\\times \\sin(lambda/2)^2\\). The final distance is calculated as \\(2\\times\\r\\times\\arcsin(\\sqrt(a))\\).\n\n\n\nReturns a numeric value which is the haversine distance between points."
-  },
-  {
-    "objectID": "documentation.html#add_fire_metrics",
-    "href": "documentation.html#add_fire_metrics",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "Attaches the fire information to the air quality data.\n\n\n\nadd_fire_metrics(air_df, fires_df, fire_name_col=\"IncidentName\", window_days=7, radius_km=100)\n\n\n\n\nair_df = Air quality dataframe.\nfires_df = Fires dataframe\nfire_name_col = Name of column listing the name of the fire. Default column name is IncidentName.\nwindow_days = Number of days to search for related fires. Default is 7 days.\nradius_km = Max distance for nearby fires. Default is 100 km.\n\n\n\n\nCreates the column in the dataset for the haversine distance using the haversine_km function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.\n\n\n\nReturns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires."
-  },
-  {
-    "objectID": "documentation.html#build_final_dataset",
-    "href": "documentation.html#build_final_dataset",
-    "title": "Package Documentation",
-    "section": "",
-    "text": "End to end pipeline of cleaning, merging, and adding fire proximity parameters\n\n\n\nbuild_final_dataset(raw_aqs, raw_udaq, raw_fires)\n\n\n\n\nraw_aqs = Raw AQS dataset.\nraw_udaq = Raw UDAQ dataset.\nraw_fires = Raw fires dataset.\n\n\n\n\nTakes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the clean_aqs_daily function and then using the pivot_aqs_wide function to pivot wider. Then, it uses the clean_and_merge_air function to clean raw_udaq and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using clean_fires. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the add_fire_metrics function.\n\n\n\nReturns a pandas dataframe that is cleaned, merged, and ready to be used for EDA."
+    "objectID": "index.html#scope-of-project",
+    "href": "index.html#scope-of-project",
+    "title": "How Fires Impact Air Quality",
+    "section": "Scope of project",
+    "text": "Scope of project\nOur analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026."
   }
 ]

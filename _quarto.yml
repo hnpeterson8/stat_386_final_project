@@ -14,6 +14,8 @@ website:
         text: Streamlit App
       - href: data_struct.qmd
         text: Data Structure Table
+      - href: tutorial.qmd
+        text: Tutorial
 
 format:
   html:

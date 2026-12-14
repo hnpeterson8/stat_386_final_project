@@ -1,9 +1,28 @@
---- 
+---
 title: "Package Documentation"
 ---
+
 # Function Documentation
-Below are the list of functions available in the package
+
+Below are the list of functions available in the package -
+
 - [fetch_utah_aqs_daily](#fetch_utah_aqs_daily)
+
+- [fetch_udaq_pm25](#fetch_udaq_pm25)
+
+- [fetch_udaq_station_info](#fetch_udaq_station_info)
+
+- [clean_udaq_pm25](#clean_udaq_pm25)
+
+- [clean_udaq_station_info](#clean_udaq_station_info)
+
+- [build_udaq_dataset](#build_udaq_dataset)
+
+- [fetch_wfigs_incidents](#fetch_wfigs_incidents)
+
+- [pull_wfigs_incidents](#pull_wfigs_incidents)
+
+- [clean_wfigs_incidents](#clean_wfigs_incidents)
 
 - [clean_aqs_daily](#clean_aqs_daily)
 
@@ -19,158 +38,698 @@ Below are the list of functions available in the package
 
 - [build_final_dataset](#build_final_dataset)
 
+- [plot_distribution](#plot_distribution)
 
-## fetch_utah_aqs_daily
+- [plot_relationship](#plot_relationship)
+
+- [plot_activity_over_time](#plot_activity_over_time)
+
+- [plot_binned_relationship](#plot_binned_relationship)
+
+- [plot_group_differences](#plot_group_differences)
+
+- [create_aligned_windows](#create_aligned_windows)
+
+- [find_exposure_onsets](#find_exposure_onsets)
+
+- [plot_multiple_event_trends](#plot_multiple_event_trends)
+
+- [summarize_distance_groups](#summarize_distance_groups)
+
+- [analyze_proximity_events](#analyze_proximity_events)
+
+# **Data Pulling**
+
+## fetch_udaq_pm25 {#fetch_udaq_pm25}
+
 ### Description
-Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
 
-### Arguments
- - `start_year` = Start year for data collection.
-
-- `end_year` = End year for data collection.
-
-- `param_codes` = The air quality variables you want to pull. The `param_codes` that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
-
-- `state_fips` = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website]("https://aqs.epa.gov/aqsweb/documents/data_api.html"). 
+Downloads yearly PM2.5 datasets from the Utah Division of Air Quality (UDAQ) website and saves them as CSV files in the specified directory.
 
 ### Usage
-`fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")`
+
+`fetch_udaq_pm25(raw_dir, start_year=2020, end_year=2025)`
+
+### Arguments
+
+- `raw_dir` = A string or Path object specifying the directory where the downloaded CSV files will be saved.
+
+- `start_year` = An integer specifying the first year of data to download. Defaults to 2020.
+
+- `end_year` = An integer specifying the last year of data to download (inclusive). Defaults to 2025.
 
 ### Details
-Before running this function, an API key and valid email must be saved in a `.env` file within the same folder as the script you are running. The API email must be saved as a variable named `EPA_AQS_EMAIL` and the API key must be saved as a variable named `EPA_AQS_KEY`. To get your own API key it takes about a minute. Go to the [EPA AQS website](https://aqs.epa.gov/aqsweb/documents/data_api.html) and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above. 
+
+The function downloads yearly PM2.5 data from the specified range from the UDAQ data archive in csv format. If the specified directory does not exist, the function creates it automatically. The function raises an error if the start year is greater than the end year or if the download request fails.
 
 ### Value
-Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables. 
 
-## clean_aqs_daily
+Returns paths to the downloaded CSV files.
+
+## fetch_udaq_station_info {#fetch_udaq_station_info}
+
 ### Description
-The AQS dataset (`raw_aqs`) that is pulled using `fetch_utah_aqs_daily` is a very raw dataset needing cleaning before doing anything else. 
 
-### Arguments
-- `raw_aqs` = Raw AQS pandas dataframe to be cleaned.
+The function retrieves station information from the UDAQ website.
 
 ### Usage
-`clean_aqs_daily(raw_aqs)`
+
+`fetch_udaq_station_info(output_path=None)`
+
+### Arguments
+
+`output_path(optional)`: Path to save the station information CSV.
 
 ### Details
+
+This function retrieves HTML tables from the UDAQ website and extracts the first table. The station information is used later in the data cleaning process to match station abbreviations with their corresponding station names and counties. If an output path is provided, the function saves the retrieved data as a CSV file.
+
+### Value
+
+Returns a pandas dataframe containing the station information retrieved from the UDAQ website.
+
+## build_udaq_dataset {#build_udaq_dataset}
+
+### Description
+
+The function builds a cleaned UDAQ PM2.5 dataset.
+
+### Usage
+
+`build_udaq_dataset(raw_dir, station_filepath, output_path=None)`
+
+### Arguments
+
+- `raw_dir (str or Path)`: Directory containing PM2.5 CSV files.
+
+- `station_filepath (str or Path)`: Station information CSV path.
+
+- `output_path (str or Path, optional)`: Path to save cleaned data.
+
+### Details
+
+This function builds a cleaned UDAQ PM2.5 dataset using two helper functions, `clean_udaq_pm25()` and `clean_udaq_station_info()`. These functions clean the raw PM2.5 data and station information separately. Then, the cleaned datasets are merged to match each PM2.5 observation with its corresponding monitoring station and county information.
+
+### Value
+
+Returns cleaned PM2.5 data with station information.
+
+# **Data Cleaning**
+
+## fetch_utah_aqs_daily {#fetch_utah_aqs_daily}
+
+### Description
+
+Used to pull the data from EPA's AQS database for a specific state across a specified timeframe.
+
+### Usage
+
+fetch_utah_aqs_daily(start_year, end_year, param_codes = "88101,88502,81102,44201", state_fips = "49")
+
+### Arguments
+
+- start_year = Start year for data collection.
+
+- end_year = End year for data collection.
+
+- param_codes = The air quality variables you want to pull. The param_codes that are set give the PM2.5 from standard monitors, PM2.5 from the acceptable AQI and speciation mass, PM10, and Ozone, respectively. Changing these would require manual changing of code in functions designed for data cleaning.
+
+- state_fips = State code for pulling a specific state. 49 is the state code for Utah but if looking for other states, they can be found at the [EPA website](%22https://aqs.epa.gov/aqsweb/documents/data_api.html%22).
+
+### Details
+
+Before running this function, an API key and valid email must be saved in a .env file within the same folder as the script you are running. The API email must be saved as a variable named EPA_AQS_EMAIL and the API key must be saved as a variable named EPA_AQS_KEY. To get your own API key it takes about a minute. Go to the [EPA AQS website](https://aqs.epa.gov/aqsweb/documents/data_api.html) and click on the sign up button. From there copy the url in the table replacing the email section with your own email. From there you will get an email to verify your email and your own API key. Save these off as described above.
+
+### Value
+
+Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.
+
+## fetch_wfigs_dataset {#fetch_wfigs_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## pull_wfigs_dataset {#pull_wfigs_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+## clean_wfigs_dataset {#clean_wfigs_dataset}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+------------------------------------------------------------------------
+
+## clean_aqs_daily {#clean_aqs_daily}
+
+### Description
+
+The AQS dataset (raw_aqs) that is pulled using fetch_utah_aqs_daily is a very raw dataset needing cleaning before doing anything else.
+
+### Usage
+
+clean_aqs_daily(raw_aqs)
+
+### Arguments
+
+- raw_aqs = Raw AQS pandas dataframe to be cleaned.
+
+### Usage
+
+clean_aqs_daily(raw_aqs)
+
+### Details
+
 Cleans the AQS dataframe by removing unnecessary columns, standardizing valid measurement durations, datetime system, fips, and station id's, and averaging values to ensure one row per day.
 
 ### Value
+
 Returns a cleaned pandas dataframe.
 
-## pivot_aqs_wide
-### Description
-Each row of the `daily_aqs` dataframe represents one day and one measurement. We want one row per day that includes all measurements.
+## pivot_aqs_wide {#pivot_aqs_wide}
 
-### Arguments
-- `daily_aqs` = cleaned AQS data frame
+### Description
+
+Each row of the daily_aqs dataframe represents one day and one measurement. We want one row per day that includes all measurements.
 
 ### Usage
-`pivot_aqs_wide(daily_aqs)`
+
+pivot_aqs_wide(daily_aqs)
+
+### Arguments
+
+- daily_aqs = cleaned AQS data frame
+
+### Usage
+
+pivot_aqs_wide(daily_aqs)
 
 ### Details
-Puts the `daily_aqs` dataframe into wide format so that each of the pollutant measurements are their own column. 
+
+Puts the daily_aqs dataframe into wide format so that each of the pollutant measurements are their own column.
 
 ### Value
+
 Returns a wide format pandas data frame for easier joining.
 
-## clean_and_merge_air
+## clean_and_merge_air {#clean_and_merge_air}
+
 ### Description
-Takes the air quality data set (`air1_wide`) that was just cleaned and join it with the raw dataset from UDAQ. 
 
-### Arguments
-- `air1_wide` = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.
-
- - `raw_udaq` = Raw dataset from UDAQ. ADD MORE HERE!!!!!
+Takes the air quality data set (air1_wide) that was just cleaned and join it with the raw dataset from UDAQ.
 
 ### Usage
-`clean_and_merge_air(air1_wide, raw_udaq)`
+
+clean_and_merge_air(air1_wide, raw_udaq)
+
+### Arguments
+
+- air1_wide = Dataset collected from EPA AQS database after it has been cleaned and pivoted wider.
+
+- raw_udaq = Raw dataset from UDAQ. ADD MORE HERE!!!!!
+
+### Usage
+
+clean_and_merge_air(air1_wide, raw_udaq)
 
 ### Details
+
 First cleans the raw UDAQ dataset and standardizes datetimes and station names, fills in missing station ID's, merges the two datasets together. After it does this, it aggregates to combine the duplicate PM2.5 columns and combines using the mean. Other duplicate columns are non-numeric and thus are combined filling using the first dataset and filling in with the other where values are missing.
 
 ### Value
+
 Returns a merged pandas dataframe that includes more data related to fires and station location.
 
-## clean_fires
-### Description
-Cleans the dataset which includes fires from Utah and surrounding states. 
+## clean_fires {#clean_fires}
 
-### Arguments
-- `raw_fires` = Raw dataframe with fire information from Utah and surrounding states
+### Description
+
+Cleans the dataset which includes fires from Utah and surrounding states.
 
 ### Usage
-`clean_fires(raw_fires)`
+
+clean_fires(raw_fires)
+
+### Arguments
+
+- raw_fires = Raw dataframe with fire information from Utah and surrounding states
+
+### Usage
+
+clean_fires(raw_fires)
 
 ### Details
-Standardizes datetime for the discovery date for the fire. Converts the `latitude` and `longitude` variables to numeric values. 
+
+Standardizes datetime for the discovery date for the fire. Converts the latitude and longitude variables to numeric values.
 
 ### Value
+
 Returns a cleaned pandas data frame that is ready to be joined.
 
-## haversine_km
+## haversine_km {#haversine_km}
+
 ### Description
+
 Calculates the "great-circle" distance between latitude and longitude coordinates.
 
+### Usage
+
+haversine_km(lat1, lon1, lat2, lon2)
+
 ### Arguments
-- `lat1` = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.
 
-- `lon1` = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.
+- lat1 = Latitude coordinate for the AQI measurement facility from the joined AQS dataset.
 
-- `lat2` = Latitude coordinate for the discovery location of the fire from the fires dataset.
+- lon1 = Longitude coordinate for the AQI measurement facility from the joined AQS dataset.
 
-- `lon2` = Longitude coordinate for the discovery location of the fire from the fires dataset.
+- lat2 = Latitude coordinate for the discovery location of the fire from the fires dataset.
+
+- lon2 = Longitude coordinate for the discovery location of the fire from the fires dataset.
 
 ### Usage
-`haversine_km(lat1, lon1, lat2, lon2)`
+
+haversine_km(lat1, lon1, lat2, lon2)
 
 ### Details
-Computes the Haversine distance (accounts for earth's curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. $R = 6371$ is the radius of the earth. We find $a$ by $a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2$. The final distance is calculated as $2\times r\times\arcsin(\sqrt(a))$.
+
+Computes the Haversine distance (accounts for earth's curvature) between locations. First each latitude are converted into radial coordinates, phi1 and phi2, respectively. The difference is then found by phi2-phi1. Lambda is the radial difference between lon2 and lon1. $R = 6371$ is the radius of the earth. We find $a$ by $a = \sin(phi/2)^2 + \cos(phi1)\times \cos(phi2)\times \sin(lambda/2)^2$. The final distance is calculated as $2\times\r\times\arcsin(\sqrt(a))$.
 
 ### Value
-Returns a numeric value which is the haversine distance between points. 
 
-## add_fire_metrics
+Returns a numeric value which is the haversine distance between points.
+
+## add_fire_metrics {#add_fire_metrics}
+
 ### Description
-Attaches the fire information to the air quality data. 
 
-### Arguments
-- `air_df` = Air quality dataframe.
-
-- `fires_df` = Fires dataframe
-
-- `fire_name_col` = Name of column listing the name of the fire. Default column name is `IncidentName`.
-
-- `window_days` = Number of days to search for related fires. Default is 7 days.
-
-- `radius_km` = Max distance for nearby fires. Default is 100 km.
+Attaches the fire information to the air quality data.
 
 ### Usage
-`add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)`
+
+add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)
+
+### Arguments
+
+- air_df = Air quality dataframe.
+
+- fires_df = Fires dataframe
+
+- fire_name_col = Name of column listing the name of the fire. Default column name is IncidentName.
+
+- window_days = Number of days to search for related fires. Default is 7 days.
+
+- radius_km = Max distance for nearby fires. Default is 100 km.
+
+### Usage
+
+add_fire_metrics(air_df, fires_df, fire_name_col="IncidentName", window_days=7, radius_km=100)
 
 ### Details
-Creates the column in the dataset for the haversine distance using the `haversine_km` function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.
+
+Creates the column in the dataset for the haversine distance using the haversine_km function. Uses that distance and time window to determine if a fire was close enough to have smoke impacting the area. Creates a column that marks if there is a fire within 100 km of the station.
 
 ### Value
+
 Returns the air quality dataset with columns markers if there are nearby fires, how close they are, the fire name, and cout for how many nearby fires.
 
-## build_final_dataset  
+## build_final_dataset {#build_final_dataset}
+
 ### Description
+
 End to end pipeline of cleaning, merging, and adding fire proximity parameters
 
+### Usage
+
+build_final_dataset(raw_aqs, raw_udaq, raw_fires)
+
 ### Arguments
-- `raw_aqs` = Raw AQS dataset.
 
-- `raw_udaq` = Raw UDAQ dataset.
+- raw_aqs = Raw AQS dataset.
 
-- `raw_fires` = Raw fires dataset.
+- raw_udaq = Raw UDAQ dataset.
+
+- raw_fires = Raw fires dataset.
 
 ### Usage
-`build_final_dataset(raw_aqs, raw_udaq, raw_fires)`
+
+build_final_dataset(raw_aqs, raw_udaq, raw_fires)
 
 ### Details
-Takes as inputs the three different datasets to clean and merge. First it cleans the AQS dataset using the `clean_aqs_daily` function and then using the `pivot_aqs_wide` function to pivot wider. Then, it uses the `clean_and_merge_air` function to clean `raw_udaq` and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using `clean_fires`. Then using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the `add_fire_metrics` function.
+
+Takes as inputs the three different datasets to clean and merge. First, it cleans the AQS dataset using the clean_aqs_daily function and then uses the pivot_aqs_wide function to pivot wider. Then, it uses the clean_and_merge_air function to clean raw_udaq and join it with the cleaned and widened copy of raw_aqs. Next, it cleans the fire dataset using clean_fires. Then, using the smallest overlapping time window for each dataset, it trims the datasets down to only include dates in that window to ensure as complete of data as possible. To get these to line up best, pull the data with the same time window, so differences are as small as possible. Fire data is then added in using the add_fire_metrics function.
 
 ### Value
+
 Returns a pandas dataframe that is cleaned, merged, and ready to be used for EDA.
 
+------------------------------------------------------------------------
+
+# Visualization
+
+## plot_boxplot {#plot_distribution}
+
+### Description
+
+Create a horizontal boxplot of a numerical variable.
+
+### Usage
+
+`plot_boxplot(df, value_col, xlabel=None, show_outliers=True)`
+
+### Arguments
+
+- `df (pd.DataFrame)`: Input dataset.
+
+- `value_col (str)`: The numerical column.
+
+- `xlabel (str, optional)`: Label for the x-axis.
+
+- `show_outliers (bool)`: Whether to display outliers.
+
+### Details
+
+### Value
+
+Returns a tuple containing two Matplotlib objects
+
+- `fig` (`matplotlib.figure.Figure`): The entire figure containing the boxplot.
+
+- `ax` (`matplotlib.axes.Axes`): The axes containing the plotted points, axis labels, and title.
+
+## plot_relationship {#plot_relationship}
+
+### Description
+
+Visualize the relationship between two numerical variables.
+
+### Usage
+
+`plot_relationship(df, x, y, alpha=0.3)`
+
+### Arguments
+
+- `df (pd.DataFrame)`: Input dataset.
+
+- `x (str)`: Label for the x-axis.
+
+- `y (str)`: Label for the y-axis.
+
+- `alpha (optional)`: Transparency (opacity) of the points
+
+### Details
+
+### Value
+
+Returns a tuple containing two Matplotlib objects
+
+- `fig (matplotlib.figure.Figure)`: The entire figure containing the scatterplot.
+
+- `ax (matplotlib.axes.Axes)`: The axes containing the plotted points, axis labels, and title.
+
+## plot_activity_over_time {#plot_activity_over_time}
+
+### Description
+
+Plot period means of outcome and activity on aligned axes. Each nonmissing row has equal weight, and activity is not a unique event count.
+
+### Usage
+
+`plot_activity_over_time( df, date_col, value_col, activity_col, frequency="MS", ylabel=None, activity_label=None)`
+
+### Arguments
+
+- `df (pd.DataFrame)`: Input dataset
+
+- `date_col (str)`: The column containing dates.
+
+- `value_col (str)`: The numerical variable to be displayed in the first line plot.
+
+- `activity_col (str)`: The activity variable to be displayed in the second line plot.
+
+- `frequency (str, optional)`: Time interval used to calculate the mean of each variable. Defaults to "MS" (monthly). It can be specified "D" for daily, "W" for weekly, or "YS" for yearly summaries.
+
+- `ylabel (str, optional)`: Label for the y-axis of the first plot.
+
+- `activity_label (str, optional)`: Label for the y-axis of the second plot.
+
+### Details
+
+### Value
+
+Returns a tuple containing two Matplotlib objects
+
+- `fig (matplotlib.figure.Figure)`: The entire figure containing the linear plot.
+
+- `ax (matplotlib.axes.Axes)`: The axes containing the plotted points, axis labels, and title.
+
+## plot_binned_relationship {#plot_binned_relationship}
+
+### Description
+
+Plot mean and median outcome within left-closed exposure bins.
+
+### Usage
+
+`plot_binned_relationship(df, x_col, value_col, bins, min_count=1, ylabel=None)`
+
+### Arguments
+
+`df (pd.DataFrame)`: Input dataset
+
+`x_col (str)`: The numerical column used to create the groups.
+
+`value_col (str)`: The numerical column.
+
+`bins(list)`: A list of increasing boundaries used to divide the observations into groups.
+
+`min_count(int)`: Minimum number of paired observations to display a bin.
+
+`ylabel (str, optional)`: Label for the y-axis.
+
+### Details
+
+### Value
+
+Returns a tuple containing two Matplotlib objects
+
+- `fig (matplotlib.figure.Figure)`: The entire figure containing the linear plot.
+
+- `ax (matplotlib.axes.Axes)`: The axes containing the plotted points, axis labels, and title.
+
+## plot_group_differences {#plot_group_differences}
+
+### Description
+
+Plot exposed minus unexposed group means for Boolean exposure. Both categories need min_count nonmissing outcomes; comparisons are unadjusted.
+
+### Usage
+
+`plot_group_differences( df, group_col, exposure_col, value_col, min_count = 30, ylabel = None)`
+
+### Arguments
+
+`df (pd.DataFrame)`: Input dataset
+
+`group_col (str)`: the categorical column used to group the observations (e.g., county).
+
+`exposure_col (str)`: the column indicating whether each observation is exposed or unexposed. The column must contain Boolean values or binary values.
+
+`value_col (str)`: the numerical column used to calculate the difference in means between exposed and unexposed observations.
+
+`min_count (int, optional)`: Minimum number of observations required in each exposure category within each group. Its default is 30.
+
+`ylabel (str, optional)`: Label for the x-axis of the horizontal bar plot.
+
+### Details
+
+### Value
+
+Returns a tuple containing two Matplotlib objects
+
+- `fig (matplotlib.figure.Figure)`: The entire figure containing the linear plot.
+
+- `ax (matplotlib.axes.Axes)`: The axes containing the plotted points, axis labels, and title.
+
+## create_aligned_windows {#create_aligned_windows}
+
+### Description
+
+Create daily windows from pre-start through post-end, preserving gaps. Each event-station gets its own pre-event baseline. Event IDs may repeat across stations if their dates agree. Post-event exposure is not excluded.
+
+### Usage
+
+`create_aligned_windows( df, events, date_col, value_col, station_col, event_id_col="event_id", start_col="event_start", days_before=14, days_after=30, min_baseline_days=7, end_col="event_end")`
+
+### Arguments
+
+`df (pd.DataFrame)`: Input dataset containing daily observations.
+
+`events (pd.DataFrame)`: Dataset containing event IDs, monitoring stations, and event start and end dates.
+
+`date_col (str)`: The column containing observation dates.
+
+`value_col (str)`: The numerical variable to analyze.
+
+`station_col (str)`: The column identifying monitoring stations.
+
+`event_id_col (str, optional)`: The column containing unique event identifiers.
+
+`start_col (str, optional)`: The column containing event start dates.
+
+`days_before (int, optional)`: Number of days to include before the event starts. Its default is `14`.
+
+`days_after (int, optional):` Number of days to include after the event ends. Its default is `30`.
+
+`min_baseline_days (int, optional)`: Minimum number of days with nonmissing observations required before the event starts to calculate the baseline. Its default is 7.
+
+`end_col (str, optional)`: Name of the column containing event end dates.
+
+### Details
+
+### Value
+
+Returns a pandas DataFrame containing aligned daily observations for each eligible event-station pair, including the following columns:
+
+## find_exposure_onsets {#find_exposure_onsets}
+
+### Description
+
+Return complete proximity episodes after consecutive known clean days. End is the last exposed day before a known unexposed day. Episodes interrupted by missing distance or the dataset boundary are excluded.
+
+### Usage
+
+`find_exposure_onsets(df, date_col, station_col, distance_col, threshold=25, clean_days=14)`
+
+### Arguments
+
+- `df (pd.DataFrame)`: Input dataset containing daily observations, monitoring station information, and distance measurements.
+
+- `date_col (str)`: Name of the column containing observation dates.
+
+- `station_col (str)`: Name of the column identifying monitoring stations.
+
+- `distance_col (str)`: Name of the column containing the distance between each monitoring station and its nearest wildfire.
+
+- `threshold (float, optional)`: Maximum distance at which a monitoring station is considered exposed to a nearby wildfire. Defaults to `25` km.
+
+- `clean_days (int, optional)`: Minimum number of consecutive days without a wildfire within the specified distance threshold before a new exposure event can be identified. Defaults to `14`.
+
+### Details
+
+### Value
+
+Return complete proximity episodes after consecutive known clean days.
+
+## plot_multiple_event_trends {#plot_multiple_event_trends}
+
+### Description
+
+### Usage
+
+### Arguments
+
+### Details
+
+### Value
+
+# Analysis
+
+## summarize_distance_groups {#summarize_distance_groups}
+
+### Description
+
+Summarize PM2.5 readings across 3 groups based on distance to the nearest active fire. Compares near and far groups within the same station, year, and month.
+
+### Usage
+
+`distance_summary, matched_station_months = summarized_distance_groups(df)`
+
+### Arguments
+
+- `df` = Station-day air-quality DataFrame.
+
+- `date_col` = Date column, defaults to `date_local`.
+
+- `station_col` = Monitoring-station column, defaults to `station_id`.
+
+- `value_col` = PM2.5 column, defaults to `pm25`.
+
+- `distance_col` = Distance-to-fire column, defaults to `nearest_fire_km`.
+
+- `months` = Months to include, defaults to May through October.
+
+- `min_readings` = Minimum readings required in each distance group of a station-month, defaults to 3.
+
+### Details
+
+Distance groups include 25km or less, over 25km-100km, and over 100km. Table includes all useable station-day readings in selected months. Matched comparisons only include station-months with at least the minimum number of readings in both nearest and farthest groups.
+
+### Value
+
+Returns a tuple: -`distance_summary`: one row per distance group with reading count, mean, and median PM2.5, and number of stations -`matched_station_months`: one row per distance group with near and far medians and near_minus_far_pm25.
+
+## analyze_proximity_events {#analyze_proximity_events}
+
+### Description
+
+Summarize PM2.5 readings around station-level episodes when a station is close to an active fire.
+
+### Usage
+
+`events, windows, event_summary = analyze_proximity_events(df)`
+
+### Arguments
+
+- `df` = Station-day air-quality DataFrame.
+
+- `date_col` = Date column, defaults to `date_local`.
+
+- `station_col` = Monitoring-station column, defaults to `station_id`.
+
+- `value_col` = PM2.5 column, defaults to `pm25`.
+
+- `distance_col` = Distance-to-fire column, defaults to `nearest_fire_km`.
+
+- `distance_threshold_km` = Distance defining exposed station-day, defaults to 25 km.
+
+- `clean_days` = Required known days outside distance threshold before new episode, defaults to 14.
+
+- `days_before` = Baseline-window length before episode, defaults to 14.
+
+- `days_after` = Number of days after episode ends to search for recovery, defaults to 30.
+
+- `min_baseline_days` = Minimum PM2.5 readings required in baseline window, defaults to 7.
+
+- `recovery_consecutive_days` = Consecutive measured days needed to count as recovered, defaults to 3.
+
+- `recovery_tolerance` = Amount allowed above baseline for recovery, defaults to 0.
+
+### Details
+
+Station-level proximity episodes, not unique fire counts. The baseline is calculated from available PM2.5 readings before episode. A reading is counted as recovered when the specified number of consecutive days after episode ends have measured at or below baseline plus tolerance. Episodes without enough data or without qualifying recovery run are represented as such in returned results.
+
+### Value
+
+Returns a tuple: - `events`: Detected proximity episodes with station, start date, and end date. - `windows`: Daily PM2.5 values around each usable episode, including baseline and change from baseline - `event_summary`: One row per episode with at least one PM2.5 reading during it including baseline, peak, peak increase, days to peak, recovery information. Missing days_to_recover means recovery was not confirmed in available post-episode window.
