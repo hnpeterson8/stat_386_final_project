@@ -170,15 +170,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">1. Installation</a></li>
-  <li><a href="#include-cleaning-and-pulling-tutorial" id="toc-include-cleaning-and-pulling-tutorial" class="nav-link" data-scroll-target="#include-cleaning-and-pulling-tutorial">?? include cleaning and pulling tutorial??</a></li>
   <li><a href="#import-required-packages" id="toc-import-required-packages" class="nav-link" data-scroll-target="#import-required-packages">2. Import Required Packages</a></li>
   <li><a href="#load-the-dataset" id="toc-load-the-dataset" class="nav-link" data-scroll-target="#load-the-dataset">3. Load the Dataset</a></li>
   <li><a href="#select-a-county" id="toc-select-a-county" class="nav-link" data-scroll-target="#select-a-county">4. Select a County</a></li>
-  <li><a href="#explore-the-distribution-of-pm2.5" id="toc-explore-the-distribution-of-pm2.5" class="nav-link" data-scroll-target="#explore-the-distribution-of-pm2.5">5. Explore the Distribution of PM2.5</a></li>
-  <li><a href="#explore-pm2.5-and-wildfire-activity-over-time" id="toc-explore-pm2.5-and-wildfire-activity-over-time" class="nav-link" data-scroll-target="#explore-pm2.5-and-wildfire-activity-over-time">6. Explore PM2.5 and Wildfire Activity Over Time</a></li>
+  <li><a href="#explore-the-distribution-of-pm10-aqi" id="toc-explore-the-distribution-of-pm10-aqi" class="nav-link" data-scroll-target="#explore-the-distribution-of-pm10-aqi">5. Explore the Distribution of PM10 AQI</a></li>
+  <li><a href="#explore-pm10-aqi-and-wildfire-activity-over-time" id="toc-explore-pm10-aqi-and-wildfire-activity-over-time" class="nav-link" data-scroll-target="#explore-pm10-aqi-and-wildfire-activity-over-time">6. Explore PM10 AQI and Wildfire Activity Over Time</a></li>
   <li><a href="#explore-wildfire-proximity" id="toc-explore-wildfire-proximity" class="nav-link" data-scroll-target="#explore-wildfire-proximity">7. Explore Wildfire Proximity</a></li>
-  <li><a href="#compare-pm2.5-across-counties" id="toc-compare-pm2.5-across-counties" class="nav-link" data-scroll-target="#compare-pm2.5-across-counties">8. Compare PM2.5 Across Counties</a></li>
-  <li><a href="#add-analysis-tutorial" id="toc-add-analysis-tutorial" class="nav-link" data-scroll-target="#add-analysis-tutorial">ADD ANALYSIS TUTORIAL!!</a></li>
+  <li><a href="#compare-ozone-aqi-across-counties" id="toc-compare-ozone-aqi-across-counties" class="nav-link" data-scroll-target="#compare-ozone-aqi-across-counties">8. Compare Ozone AQI Across Counties</a></li>
+  <li><a href="#tutorial-for-the-analysis" id="toc-tutorial-for-the-analysis" class="nav-link" data-scroll-target="#tutorial-for-the-analysis">TUTORIAL FOR THE ANALYSIS!!</a></li>
   <li><a href="#further-exploration" id="toc-further-exploration" class="nav-link" data-scroll-target="#further-exploration">Further Exploration</a></li>
   </ul>
 </nav>
@@ -207,7 +206,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>This is a tutorial that walks through how to use our package to explore the relationship between wildfires and PM2.5 concentrations in Utah.</p>
+<p>This tutorial walks through how to use our package to explore the relationship between wildfires and air quality in Utah.</p>
+<p>While our technical report mainly focuses on PM2.5, we will also explore other pollutants, such as PM10 and ozone, to demonstrate how the package can be used for different variables.</p>
 <p>We will use Salt Lake County as an example, but users can follow the same steps to explore other counties in Utah.</p>
 </section>
 <section id="installation" class="level1">
@@ -218,12 +218,9 @@ cd stat_386_final_project
 uv sync</code></pre>
 <p>For instructions on collecting and preparing the dataset, refer to our <a href="https://github.com/hnpeterson8/stat_386_final_project">GitHub repository</a>.</p>
 </section>
-<section id="include-cleaning-and-pulling-tutorial" class="level1">
-<h1>?? include cleaning and pulling tutorial??</h1>
-</section>
 <section id="import-required-packages" class="level1">
 <h1>2. Import Required Packages</h1>
-<div id="3be70b1b" class="cell" data-execution_count="1">
+<div id="c50a4a9f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -243,12 +240,12 @@ uv sync</code></pre>
 <section id="load-the-dataset" class="level1">
 <h1>3. Load the Dataset</h1>
 <p>We will use the cleaned dataset that contains daily air quality measurements and wildfire information.</p>
-<div id="dc22cee5" class="cell" data-execution_count="2">
+<div id="e39fb620" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/clean/final_data.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date_local"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date_local"</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="16">
 <div>
 
 
@@ -404,35 +401,35 @@ uv sync</code></pre>
 </section>
 <section id="select-a-county" class="level1">
 <h1>4. Select a County</h1>
-<p>For this tutorial, we will focus on Salt Lake County.</p>
-<div id="b1f8bc5e" class="cell" data-execution_count="3">
+<p>For this tutorial, we will select Salt Lake County for visualizations.</p>
+<div id="f28b9b70" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>county <span class="op">=</span> <span class="st">"Salt Lake"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>county_df <span class="op">=</span> df[df[<span class="st">"county"</span>] <span class="op">==</span> county].copy()</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>county_df[<span class="st">"pm25"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>count    22240.000000
-mean         7.533272
-std          6.281734
-min         -0.100000
-25%          3.900000
-50%          5.900000
-75%          8.800000
-max        138.800000
-Name: pm25, dtype: float64</code></pre>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>county_df[<span class="st">"aqi_pm10"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>count    8546.000000
+mean       20.606834
+std        14.035077
+min         0.000000
+25%        10.000000
+50%        18.000000
+75%        27.000000
+max       230.000000
+Name: aqi_pm10, dtype: float64</code></pre>
 </div>
 </div>
 <p>Users can change the <code>county</code> variable to explore air quality in other counties.</p>
 </section>
-<section id="explore-the-distribution-of-pm2.5" class="level1">
-<h1>5. Explore the Distribution of PM2.5</h1>
-<p>We can use the <code>plot_boxplot()</code> function to explore the distribution of PM2.5 concentrations.</p>
-<div id="9e12210f" class="cell" data-execution_count="4">
+<section id="explore-the-distribution-of-pm10-aqi" class="level1">
+<h1>5. Explore the Distribution of PM10 AQI</h1>
+<p>We can use the <code>plot_boxplot()</code> function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let’s use PM10 AQI for this example.</p>
+<div id="332898d8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_boxplot(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"pm25"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"PM2.5 Concentration (µg/m³)"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_pm10"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"PM10 AQI"</span>,</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    show_outliers<span class="op">=</span><span class="va">True</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -447,17 +444,17 @@ Name: pm25, dtype: float64</code></pre>
 </div>
 <p>The <code>show_outliers</code> argument allows users to choose whether to display outliers.</p>
 </section>
-<section id="explore-pm2.5-and-wildfire-activity-over-time" class="level1">
-<h1>6. Explore PM2.5 and Wildfire Activity Over Time</h1>
-<p>We can use the <code>plot_activity_over_time()</code> function to compare monthly PM2.5 concentrations and nearby wildfire activity.</p>
-<div id="c519c152" class="cell" data-execution_count="5">
+<section id="explore-pm10-aqi-and-wildfire-activity-over-time" class="level1">
+<h1>6. Explore PM10 AQI and Wildfire Activity Over Time</h1>
+<p>We can use the <code>plot_activity_over_time()</code> function to compare daily mean PM10 AQI and nearby wildfire activity.</p>
+<div id="6fdc85ff" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plot_activity_over_time(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"pm25"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_pm10"</span>,</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    activity_col<span class="op">=</span><span class="st">"fires_within_100km"</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    frequency<span class="op">=</span><span class="st">"MS"</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Mean PM2.5 (µg/m³)"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    frequency<span class="op">=</span><span class="st">"D"</span>, <span class="co">#Daily</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Mean PM10 AQI"</span>,</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    activity_label<span class="op">=</span><span class="st">"Mean Nearby Fire Count"</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
@@ -465,24 +462,24 @@ Name: pm25, dtype: float64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tutorial_files/figure-html/cell-6-output-1.png" width="1047" height="567" class="figure-img"></p>
+<p><img src="tutorial_files/figure-html/cell-6-output-1.png" width="1048" height="567" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The <code>frequency</code> argument allows users to change the time interval used to summarize the data.</p>
+<p>These two plots shows how PM10 AQI and nearby wildfire activity change over time and whether they show similar patterns. The <code>frequency</code> argument allows users to change the time interval used to summarize the data.</p>
 </section>
 <section id="explore-wildfire-proximity" class="level1">
 <h1>7. Explore Wildfire Proximity</h1>
-<p>The <code>plot_binned_relationship()</code> function allows us to compare PM2.5 concentrations across different wildfire distance groups.</p>
-<div id="7a56c574" class="cell" data-execution_count="6">
+<p>The <code>plot_binned_relationship()</code> function allows us to compare Ozone AQI across different wildfire distance groups.</p>
+<div id="a5980a0b" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_binned_relationship(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    x_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"pm25"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_ozone"</span>,</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    bins<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>, np.inf],</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    min_count<span class="op">=</span><span class="dv">30</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"PM2.5 Concentration (µg/m³)"</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    min_count<span class="op">=</span><span class="dv">45</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Ozone AQI"</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -497,39 +494,40 @@ Name: pm25, dtype: float64</code></pre>
 <p>Users can modify the <code>bins</code> argument to define different distance groups.</p>
 <p>The <code>min_count</code> argument specifies the minimum number of observations required to display a group.</p>
 </section>
-<section id="compare-pm2.5-across-counties" class="level1">
-<h1>8. Compare PM2.5 Across Counties</h1>
-<p>We can also use the full dataset to compare differences in PM2.5 concentrations between days with and without nearby wildfires across counties.</p>
-<div id="459adb37" class="cell" data-execution_count="7">
+<section id="compare-ozone-aqi-across-counties" class="level1">
+<h1>8. Compare Ozone AQI Across Counties</h1>
+<p>We can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.</p>
+<div id="88fb7040" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_group_differences(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    group_col<span class="op">=</span><span class="st">"county"</span>,</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    exposure_col<span class="op">=</span><span class="st">"nearby_fire_flag"</span>,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"pm25"</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    min_count<span class="op">=</span><span class="dv">30</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_ozone"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    min_count<span class="op">=</span><span class="dv">30</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Difference in Mean Ozone AQI"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tutorial_files/figure-html/cell-8-output-1.png" width="864" height="643" class="figure-img"></p>
+<p><img src="tutorial_files/figure-html/cell-8-output-1.png" width="864" height="604" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="add-analysis-tutorial" class="level1">
-<h1>ADD ANALYSIS TUTORIAL!!</h1>
+<section id="tutorial-for-the-analysis" class="level1">
+<h1>TUTORIAL FOR THE ANALYSIS!!</h1>
 </section>
 <section id="further-exploration" class="level1">
 <h1>Further Exploration</h1>
 <p>Users can further explore the dataset by:</p>
 <ul>
 <li>Selecting a different county.</li>
-<li>Changing the time period.</li>
+<li>Specifying the time period.</li>
 <li>Modifying the wildfire distance groups.</li>
-<li>Comparing other air pollutants available in the dataset.</li>
+<li>Comparing other air pollutant columns in the dataset.</li>
 </ul>
 <p>For more information about the available functions and their arguments, see our <a href="./documentation.html">Package Documentation</a>.</p>
 <p>Users can also explore the data through our Streamlit app.</p>

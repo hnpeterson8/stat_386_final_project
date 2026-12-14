@@ -53,7 +53,7 @@ def fetch_udaq_station_info(output_path=None):
             Path to save the station information CSV.
 
     Returns:
-        pd.DataFrame: UDAQ station information.
+        pd.DataFrame: pd.DataFrame
     """
 
     # UDAQ station information website

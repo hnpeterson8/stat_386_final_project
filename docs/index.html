@@ -172,17 +172,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#final-report" id="toc-final-report" class="nav-link active" data-scroll-target="#final-report">Final Report</a></li>
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a>
-  <ul class="collapse">
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
   <li><a href="#scope-of-project" id="toc-scope-of-project" class="nav-link" data-scroll-target="#scope-of-project">Scope of project</a></li>
-  </ul></li>
   </ul></li>
   <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection">Data Collection</a></li>
   <li><a href="#data-cleaning-and-preparation" id="toc-data-cleaning-and-preparation" class="nav-link" data-scroll-target="#data-cleaning-and-preparation">Data Cleaning and Preparation</a></li>
   <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a>
   <ul class="collapse">
+  <li><a href="#summary-statistics" id="toc-summary-statistics" class="nav-link" data-scroll-target="#summary-statistics">Summary Statistics</a></li>
+  <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values">Missing Values</a></li>
   <li><a href="#distribution-of-pm2.5" id="toc-distribution-of-pm2.5" class="nav-link" data-scroll-target="#distribution-of-pm2.5">Distribution of PM2.5</a></li>
   <li><a href="#wildfire-activity-and-pm2.5-over-time" id="toc-wildfire-activity-and-pm2.5-over-time" class="nav-link" data-scroll-target="#wildfire-activity-and-pm2.5-over-time">Wildfire Activity and PM2.5 Over Time</a></li>
+  </ul></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization">Visualization</a>
+  <ul class="collapse">
   <li><a href="#distance-from-wildfires-and-pm2.5" id="toc-distance-from-wildfires-and-pm2.5" class="nav-link" data-scroll-target="#distance-from-wildfires-and-pm2.5">Distance from Wildfires and PM2.5</a></li>
   <li><a href="#wildfire-associated-pm2.5-differences-across-counties" id="toc-wildfire-associated-pm2.5-differences-across-counties" class="nav-link" data-scroll-target="#wildfire-associated-pm2.5-differences-across-counties">Wildfire-associated PM2.5 Differences Across Counties</a></li>
   <li><a href="#daily-pm2.5-relative-to-wildfire-proximity-onset" id="toc-daily-pm2.5-relative-to-wildfire-proximity-onset" class="nav-link" data-scroll-target="#daily-pm2.5-relative-to-wildfire-proximity-onset">Daily PM2.5 Relative to Wildfire Proximity Onset</a></li>
@@ -196,7 +199,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
   <ul class="collapse">
   <li><a href="#group-member-contributions" id="toc-group-member-contributions" class="nav-link" data-scroll-target="#group-member-contributions">Group member contributions</a></li>
-  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use">AI use:</a></li>
+  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use">AI Use</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -238,11 +241,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to <em>normal</em>?</p>
 <section id="research-questions" class="level2">
 <h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
-<p><strong>How does forest fires affect air pollution rate over time in Utah? </strong></p>
-<section id="scope-of-project" class="level3">
-<h3 class="anchored" data-anchor-id="scope-of-project">Scope of project</h3>
-<p>Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.</p>
+<p><strong>How does forest fires affect air pollution rate over time in Utah?</strong></p>
 </section>
+<section id="scope-of-project" class="level2">
+<h2 class="anchored" data-anchor-id="scope-of-project">Scope of project</h2>
+<p>Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.</p>
 </section>
 </section>
 <section id="data-collection" class="level1">
@@ -257,113 +260,291 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-cleaning-and-preparation" class="level1">
 <h1>Data Cleaning and Preparation</h1>
 <p>Dataset structure: INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS For a more in-depth data structure table see <a href="./data_struct.html">here</a>.</p>
+<p>Data Cleaning:</p>
 <p>Preparation decisions: Decided to normalize datasets to keep same time period across the various datasets.</p>
 <p>Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.</p>
 </section>
 <section id="exploratory-data-analysis" class="level1">
 <h1>Exploratory Data Analysis</h1>
-<section id="distribution-of-pm2.5" class="level3">
-<h3 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h3>
-<div id="94c806d1" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display">
+<section id="summary-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="summary-statistics">Summary Statistics</h2>
+<div id="b502c449" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-3-output-1.png" width="950" height="298" class="figure-img"></p>
-</figure>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">pm25</th>
+<th data-quarto-table-cell-role="th">nearest_fire_km</th>
+<th data-quarto-table-cell-role="th">fires_within_100km</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>55670.00</td>
+<td>78282.00</td>
+<td>78282.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>6.53</td>
+<td>87.72</td>
+<td>5.48</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>5.71</td>
+<td>103.84</td>
+<td>7.47</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>-0.10</td>
+<td>0.25</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>3.20</td>
+<td>20.45</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>5.10</td>
+<td>44.88</td>
+<td>2.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>7.75</td>
+<td>120.31</td>
+<td>8.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>138.80</td>
+<td>1008.49</td>
+<td>57.00</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </div>
 </div>
-<p>This plot shows the distribution of PM2.5. THe distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outliers points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.</p>
+<div id="fc1f256e" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date_local</th>
+<th data-quarto-table-cell-role="th">station_id</th>
+<th data-quarto-table-cell-role="th">local_site_name</th>
+<th data-quarto-table-cell-role="th">latitude</th>
+<th data-quarto-table-cell-role="th">longitude</th>
+<th data-quarto-table-cell-role="th">arithmetic_mean_ozone</th>
+<th data-quarto-table-cell-role="th">arithmetic_mean_pm10</th>
+<th data-quarto-table-cell-role="th">aqi_ozone</th>
+<th data-quarto-table-cell-role="th">aqi_pm10</th>
+<th data-quarto-table-cell-role="th">aqi_pm25</th>
+<th data-quarto-table-cell-role="th">event_type</th>
+<th data-quarto-table-cell-role="th">epa_event_flag</th>
+<th data-quarto-table-cell-role="th">station_name_clean</th>
+<th data-quarto-table-cell-role="th">pm25</th>
+<th data-quarto-table-cell-role="th">county</th>
+<th data-quarto-table-cell-role="th">fips</th>
+<th data-quarto-table-cell-role="th">nearest_fire_km</th>
+<th data-quarto-table-cell-role="th">nearest_fire_name</th>
+<th data-quarto-table-cell-role="th">fires_within_100km</th>
+<th data-quarto-table-cell-role="th">nearby_fire_flag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">61633</th>
+<td>2025-05-06</td>
+<td>49035-3016</td>
+<td>Inland Port</td>
+<td>40.807897</td>
+<td>-112.087717</td>
+<td>0.031513</td>
+<td>3.0</td>
+<td>35.0</td>
+<td>3.0</td>
+<td>0.0</td>
+<td>No Events</td>
+<td>False</td>
+<td>NaN</td>
+<td>-0.1</td>
+<td>Salt Lake</td>
+<td>49035.0</td>
+<td>48.936211</td>
+<td>Gravel Pit Road</td>
+<td>4</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">75714</th>
+<td>2026-06-28</td>
+<td>49035-3016</td>
+<td>Inland Port</td>
+<td>40.807897</td>
+<td>-112.087717</td>
+<td>0.045319</td>
+<td>NaN</td>
+<td>46.0</td>
+<td>NaN</td>
+<td>0.0</td>
+<td>No Events</td>
+<td>False</td>
+<td>NaN</td>
+<td>-0.1</td>
+<td>Salt Lake</td>
+<td>49035.0</td>
+<td>12.694949</td>
+<td>Park</td>
+<td>16</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.</p>
+<p>In addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close t 0µg/m³. For this reason, we decided to keep these observations in our analysis.</p>
 </section>
-<section id="wildfire-activity-and-pm2.5-over-time" class="level3">
-<h3 class="anchored" data-anchor-id="wildfire-activity-and-pm2.5-over-time">Wildfire Activity and PM2.5 Over Time</h3>
-<div id="aea0973c" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-4-output-1.png" width="1048" height="567" class="figure-img"></p>
-</figure>
+<section id="missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="missing-values">Missing Values</h2>
+<div id="24b4e89e" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>pm25                  28.885312
+nearest_fire_km        0.000000
+fires_within_100km     0.000000
+dtype: float64</code></pre>
 </div>
 </div>
-</div>
-<p>This plot shows that nearby wildfire activity follows a yearly pattern, having majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, where we have higher wildfire activity, especially in 2020 and 2021.</p>
-<p>However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when it has low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence the PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.</p>
+<p>28.9% of the PM2.5 values are missing in the final dataset. Most of the observations with missing PM2.5 values contain wildfire activities, so we kept the observations with missing PM2.5 values to preserve other air-quality and pollutant variables and wildfire information. We excluded the observations with missing PM2.5 when doing PM2.5 calculations, but the corresponding dates were kept for event identification.</p>
 </section>
-<section id="distance-from-wildfires-and-pm2.5" class="level3">
-<h3 class="anchored" data-anchor-id="distance-from-wildfires-and-pm2.5">Distance from Wildfires and PM2.5</h3>
-<div id="ee62cbe0" class="cell" data-execution_count="4">
+<section id="distribution-of-pm2.5" class="level2">
+<h2 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h2>
+<div id="3ec244ad" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" width="950" height="489" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-6-output-1.png" width="950" height="298" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Both mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas nearby wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction, and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different number of observations when comparing these groups.</p>
+<p>This plot shows the distribution of PM2.5. The distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outlier points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.</p>
 </section>
-<section id="wildfire-associated-pm2.5-differences-across-counties" class="level3">
-<h3 class="anchored" data-anchor-id="wildfire-associated-pm2.5-differences-across-counties">Wildfire-associated PM2.5 Differences Across Counties</h3>
-<div id="83be0e66" class="cell" data-execution_count="5">
+<section id="wildfire-activity-and-pm2.5-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="wildfire-activity-and-pm2.5-over-time">Wildfire Activity and PM2.5 Over Time</h2>
+<div id="b48d5c68" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-6-output-1.png" width="864" height="663" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-7-output-1.png" width="1048" height="567" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution.</p>
+<p>This plot shows that nearby wildfire activity follows a yearly pattern, with the majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, when we have higher wildfire activity, especially in 2020 and 2021.</p>
+<p>However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when there is low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.</p>
 </section>
-<section id="daily-pm2.5-relative-to-wildfire-proximity-onset" class="level3">
-<h3 class="anchored" data-anchor-id="daily-pm2.5-relative-to-wildfire-proximity-onset">Daily PM2.5 Relative to Wildfire Proximity Onset</h3>
-<div id="7783fd1c" class="cell" data-execution_count="10">
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-11-output-1.png" width="951" height="586" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
 </section>
-<section id="pm2.5-changes-following-wildfire-proximity-episodes" class="level3">
-<h3 class="anchored" data-anchor-id="pm2.5-changes-following-wildfire-proximity-episodes">PM2.5 Changes Following Wildfire Proximity Episodes</h3>
-<div id="32085235" class="cell" data-execution_count="11">
+<section id="visualization" class="level1">
+<h1>Visualization</h1>
+<section id="distance-from-wildfires-and-pm2.5" class="level2">
+<h2 class="anchored" data-anchor-id="distance-from-wildfires-and-pm2.5">Distance from Wildfires and PM2.5</h2>
+<div id="fd318a7e" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-12-output-1.png" width="952" height="586" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-8-output-1.png" width="950" height="489" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Both the mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas near wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different numbers of observations when comparing these groups.</p>
+</section>
+<section id="wildfire-associated-pm2.5-differences-across-counties" class="level2">
+<h2 class="anchored" data-anchor-id="wildfire-associated-pm2.5-differences-across-counties">Wildfire-associated PM2.5 Differences Across Counties</h2>
+<div id="4e0e6f66" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-9-output-1.png" width="864" height="663" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in the mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, and Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution.</p>
+</section>
+<section id="daily-pm2.5-relative-to-wildfire-proximity-onset" class="level2">
+<h2 class="anchored" data-anchor-id="daily-pm2.5-relative-to-wildfire-proximity-onset">Daily PM2.5 Relative to Wildfire Proximity Onset</h2>
+<div id="1f7bdbdc" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-14-output-1.png" width="951" height="586" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The mean PM2.5 concentration tends to rise before the event, with several points where the concentration is already over the baseline. When the event starts(t = 0), the mean PM2.5 concentration is about 6.15 µg/m³. Then, it increases to 6.25 µg/m³ the next day. The concentration is below the baseline from 3 to 11 days after a wildfire is first observed within 25 km of a monitoring station. However, it starts rising again around day 12 and fluctuates, reaching the highest mean PM2.5 concentration of 6.8 µg/m³ on day 30.</p>
+<p>Overall, we are able to see that the mean PM2.5 concentration decreases rapidly a few days after the event starts but starts to increase again around day 12. With some fluctuations, the concentration shows an overall increasing pattern toward 30 days after the event.</p>
+</section>
+<section id="pm2.5-changes-following-wildfire-proximity-episodes" class="level2">
+<h2 class="anchored" data-anchor-id="pm2.5-changes-following-wildfire-proximity-episodes">PM2.5 Changes Following Wildfire Proximity Episodes</h2>
+<div id="8d9b116c" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-15-output-1.png" width="952" height="586" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The PM2.5 concentration decreases before the event end, where the concentration falls below the baseline. At the event end (t = 0), the mean PM2.5 concentration is about -0.12 µg/m³. However, the concentration starts rising again after the event, reaching the highest PM2.5 concentration increase of 1.5 µg/m³ around day 26.</p>
+<p>From this plot, we find a rising pattern of PM2.5 concentration after the event ends, and do not see the PM2.5 concentration consistently relax. This may be due to additional wildfire occurrences after the event, or wildfire smoke blowing that are outside of the 25km range. Other factors could also occur, such as weather conditions or industrial emissions.</p>
 </section>
 </section>
 <section id="analysis" class="level1">
 <h1>Analysis</h1>
-<div id="3bf6cef9" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.analysis <span class="im">import</span> (</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    analyze_proximity_events,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    summarize_distance_groups,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>distance_summary, matched_station_months <span class="op">=</span> summarize_distance_groups(df)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>events, windows, event_summary <span class="op">=</span> analyze_proximity_events(</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    df,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    distance_threshold_km<span class="op">=</span><span class="dv">25</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    clean_days<span class="op">=</span><span class="dv">14</span>,</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    days_before<span class="op">=</span><span class="dv">14</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    days_after<span class="op">=</span><span class="dv">30</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    min_baseline_days<span class="op">=</span><span class="dv">7</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    recovery_consecutive_days<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f602df9c" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.analysis <span class="im">import</span> (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    analyze_proximity_events,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    summarize_distance_groups,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>distance_summary, matched_station_months <span class="op">=</span> summarize_distance_groups(cleaned_data)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>events, windows, event_summary <span class="op">=</span> analyze_proximity_events(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    cleaned_data,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    distance_threshold_km<span class="op">=</span><span class="dv">25</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    clean_days<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    days_before<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    days_after<span class="op">=</span><span class="dv">30</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    min_baseline_days<span class="op">=</span><span class="dv">7</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    recovery_consecutive_days<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="distance-results" class="level2">
 <h2 class="anchored" data-anchor-id="distance-results">Distance Results</h2>
-<div id="2c1c62f4" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div id="ebb9c753" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display" data-execution_count="16">
 <div>
 
 
@@ -409,8 +590,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="c0118a21" class="cell" data-execution_count="14">
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div id="5ca15c06" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display" data-execution_count="17">
 <div>
 
 
@@ -453,8 +634,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="event-response-results" class="level2">
 <h2 class="anchored" data-anchor-id="event-response-results">Event Response Results</h2>
-<div id="9df94c44" class="cell" data-execution_count="15">
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div id="3f8e7aab" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display" data-execution_count="18">
 <div>
 
 
@@ -530,23 +711,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Discussion</h1>
 <p>evidence, limitations, and reasonable next steps.</p>
 <p>EDA and Insights, direct answer to question:</p>
-<p>Limitations and next steps: Limitations: the inversion wild fires are not fully independent could be better to involve the temperature to distinguish whether it is from other air pollution factors or from wild fire.</p>
-<section id="group-member-contributions" class="level3">
-<h3 class="anchored" data-anchor-id="group-member-contributions">Group member contributions</h3>
+<p>Limitations and next steps: Limitations: the inversion wildfires are not fully independent could be better to involve temperature to distinguish whether it is from other air pollution factors or from wildfires.</p>
+<section id="group-member-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="group-member-contributions">Group member contributions</h2>
 <ul>
 <li><p>Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.</p></li>
 <li><p>Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.</p></li>
-<li><p>April: Scraped and cleaned the UDAQ data, created and verify visualization functions, and ran visualization.</p></li>
+<li><p>April: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization.</p></li>
 </ul>
 </section>
-<section id="ai-use" class="level3">
-<h3 class="anchored" data-anchor-id="ai-use">AI use:</h3>
+<section id="ai-use" class="level2">
+<h2 class="anchored" data-anchor-id="ai-use">AI Use</h2>
 <ul>
 <li>Help create the functions that pull and clean the data.</li>
-<li>Helping find the data sources and polish the project idea.</li>
+<li>Help find the data sources and polish the project idea.</li>
 <li>Turn analysis into functions.</li>
-<li>Develop the visualization functions: To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is documented in visualization_verification.ipynb.</li>
-<li>generate skeleton format for the tutorial.qmd</li>
+<li>Develop the visualization functions: To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is in visualization_verification.ipynb.</li>
+<li>Generate a skeleton format for the tutorial.qmd</li>
+<li>Help document functions</li>
 </ul>
 
 

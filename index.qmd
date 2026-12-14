@@ -8,16 +8,20 @@ author: "Hailey Peterson, Allie McDonald, April Baik"
 How to get the data How to use the package Findings
 
 # Introduction
+
 Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
 
 ## Research Questions
-**How does forest fires affect air pollution rate over time in Utah? **
 
-### Scope of project
-Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
+**How does forest fires affect air pollution rate over time in Utah?**
+
+## Scope of project
+
+Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.
 
 # Data Collection
-Data Sources and Data Acquisition Methods: 
+
+Data Sources and Data Acquisition Methods:
 
 - EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
 
@@ -25,18 +29,18 @@ Data Sources and Data Acquisition Methods:
 
 - Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
 
-
 # Data Cleaning and Preparation
-Dataset structure:
-INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS
-For a more in-depth data structure table see [here](data_struct.qmd).
 
-Preparation decisions:
-Decided to normalize datasets to keep same time period across the various datasets. 
+Dataset structure: INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS For a more in-depth data structure table see [here](data_struct.qmd).
 
-Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
+Data Cleaning:
+
+Preparation decisions: Decided to normalize datasets to keep same time period across the various datasets.
+
+Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.
 
 # Exploratory Data Analysis
+
 ```{python}
 #| echo: false
 #| eval: true
@@ -54,16 +58,44 @@ from stat_386_final_project.visualization import (
     plot_boxplot
 )
 
-df = pd.read_csv("data/clean/final_data.csv")
-df["date_local"] = pd.to_datetime(df["date_local"])
+cleaned_data = pd.read_csv("data/clean/final_data.csv")
+cleaned_data["date_local"] = pd.to_datetime(cleaned_data["date_local"])
 ```
 
-### Distribution of PM2.5
+## Summary Statistics
+
+```{python}
+#| echo: false
+
+cleaned_data[["pm25", "nearest_fire_km", "fires_within_100km"]].describe().round(2)
+```
+
+```{python}
+#| echo: false
+cleaned_data[cleaned_data["pm25"] < 0]
+```
+
+The mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.
+
+In addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close t 0µg/m³. For this reason, we decided to keep these observations in our analysis.
+
+## Missing Values
+
+```{python}
+#| echo: false
+
+cleaned_data[["pm25", "nearest_fire_km", "fires_within_100km"]].isna().mean() * 100
+```
+
+28.9% of the PM2.5 values are missing in the final dataset. Most of the observations with missing PM2.5 values contain wildfire activities, so we kept the observations with missing PM2.5 values to preserve other air-quality and pollutant variables and wildfire information. We excluded the observations with missing PM2.5 when doing PM2.5 calculations, but the corresponding dates were kept for event identification.
+
+## Distribution of PM2.5
+
 ```{python}
 #| eval: true
 #| echo: false
 fig, ax = plot_boxplot(
-    df,
+    cleaned_data,
     value_col="pm25",
     xlabel="PM2.5 Concentration (µg/m³)",
     show_outliers=True
@@ -75,14 +107,15 @@ plt.show()
 plt.close(fig)
 ```
 
-This plot shows the distribution of PM2.5. THe distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outliers points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.
+This plot shows the distribution of PM2.5. The distribution is strongly right-skewed, and most observations are under 10 µg/m³. However, there are several outlier points from the boxplot that are greater than 20, and even one with 140 µg/m³. This shows that although PM2.5 concentrations are generally low within our dataset, there are some periods with substantially higher levels of air pollution. This motivates us to further investigate whether these elevated PM2.5 concentrations are associated with wildfire activity.
 
-### Wildfire Activity and PM2.5 Over Time
+## Wildfire Activity and PM2.5 Over Time
+
 ```{python}
 #| echo: false 
 #| eval: true
 fig, axes = plot_activity_over_time(
-    df,
+    cleaned_data,
     date_col="date_local",
     value_col="pm25",
     activity_col="fires_within_100km",
@@ -98,16 +131,19 @@ fig.tight_layout()
 plt.show()
 ```
 
-This plot shows that nearby wildfire activity follows a yearly pattern, having majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, where we have higher wildfire activity, especially in 2020 and 2021. 
+This plot shows that nearby wildfire activity follows a yearly pattern, with the majority of the wildfires in the summer, around July to September. PM2.5 concentrations also tend to increase during summer, when we have higher wildfire activity, especially in 2020 and 2021.
 
-However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when it has low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence the PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
+However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when there is low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
 
-### Distance from Wildfires and PM2.5
+# Visualization
+
+## Distance from Wildfires and PM2.5
+
 ```{python}
 #| echo: false
 #| eval: true
 fig, ax = plot_binned_relationship(
-    df,
+    cleaned_data,
     x_col="nearest_fire_km",
     value_col="pm25",
     bins=[0, 25, 50, 100, 200, 400, np.inf],
@@ -121,14 +157,15 @@ ax.set_title("PM2.5 by Distance from Wildfires")
 plt.show()
 ```
 
-Both mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas nearby wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction, and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different number of observations when comparing these groups.
+Both the mean and median of PM2.5 decrease as the distance to the nearest wildfire reaches up to 200 km. This shows that the areas near wildfires tend to have higher PM2.5 concentrations compared to areas that are far away from wildfires. However, both the mean and median concentrations start to increase again beyond 200 km, which may be due to other factors, such as wind direction and other sources of air pollution. In addition, the number of observations decreases as the distance increases. We should be aware of these different numbers of observations when comparing these groups.
 
-### Wildfire-associated PM2.5 Differences Across Counties
+## Wildfire-associated PM2.5 Differences Across Counties
+
 ```{python}
 #| echo: false
 #| eval: true
 fig, ax = plot_group_differences(
-    df,
+    cleaned_data,
     group_col="county",
     exposure_col="nearby_fire_flag",
     value_col="pm25",
@@ -141,13 +178,14 @@ ax.set_title("PM2.5 Differences by Nearby Wildfire Activity")
 plt.show()
 ```
 
-The plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution. 
+The plot shows that most of the counties have higher PM2.5 concentrations when nearby wildfires are present. Among the 17 counties, 12 counties show positive differences, with Carbon County having the highest difference in the mean of approximately 2.3 µg/m³. However, some counties such as Duchesne, Uintah, Cache, and Weber show negative differences, which indicates that their average PM2.5 concentrations were higher when they did not have wildfires around. This may be due to other factors such as weather conditions and other sources of air pollution.
+
 ```{python}
 #| echo: false
 #| output: false
 # Identifying Wildfire Proximity Episodes
 events = find_exposure_onsets(
-    df,
+    cleaned_data,
     date_col="date_local",
     station_col="station_id",
     distance_col="nearest_fire_km",
@@ -164,13 +202,12 @@ events.head()
 len(events)
 ```
 
-
 ```{python}
 #| echo: false
 #| output: false
 # Preparing Event Windows
 windows = create_aligned_windows(
-    df,
+    cleaned_data,
     events,
     date_col="date_local",
     value_col="pm25",
@@ -183,14 +220,14 @@ windows = create_aligned_windows(
 windows.head()
 ```
 
-
 ```{python}
 #| echo: false
 #| output: false
 windows["event_id"].nunique()
 ```
 
-### Daily PM2.5 Relative to Wildfire Proximity Onset
+## Daily PM2.5 Relative to Wildfire Proximity Onset
+
 ```{python}
 #| echo: false
 #| eval: true
@@ -210,8 +247,12 @@ ax.set_title("Daily PM2.5 Relative to Event Start")
 plt.show()
 ```
 
+The mean PM2.5 concentration tends to rise before the event, with several points where the concentration is already over the baseline. When the event starts(t = 0), the mean PM2.5 concentration is about 6.15 µg/m³. Then, it increases to 6.25 µg/m³ the next day. The concentration is below the baseline from 3 to 11 days after a wildfire is first observed within 25 km of a monitoring station. However, it starts rising again around day 12 and fluctuates, reaching the highest mean PM2.5 concentration of 6.8 µg/m³ on day 30.
 
-### PM2.5 Changes Following Wildfire Proximity Episodes
+Overall, we are able to see that the mean PM2.5 concentration decreases rapidly a few days after the event starts but starts to increase again around day 12. With some fluctuations, the concentration shows an overall increasing pattern toward 30 days after the event.
+
+## PM2.5 Changes Following Wildfire Proximity Episodes
+
 ```{python}
 #| echo: false 
 #| eval: true
@@ -232,18 +273,22 @@ plt.show()
 
 ```
 
+The PM2.5 concentration decreases before the event end, where the concentration falls below the baseline. At the event end (t = 0), the mean PM2.5 concentration is about -0.12 µg/m³. However, the concentration starts rising again after the event, reaching the highest PM2.5 concentration increase of 1.5 µg/m³ around day 26.
+
+From this plot, we find a rising pattern of PM2.5 concentration after the event ends, and do not see the PM2.5 concentration consistently relax. This may be due to additional wildfire occurrences after the event, or wildfire smoke blowing that are outside of the 25km range. Other factors could also occur, such as weather conditions or industrial emissions.
 
 # Analysis
+
 ```{python}
 from stat_386_final_project.analysis import (
     analyze_proximity_events,
     summarize_distance_groups,
 )
 
-distance_summary, matched_station_months = summarize_distance_groups(df)
+distance_summary, matched_station_months = summarize_distance_groups(cleaned_data)
 
 events, windows, event_summary = analyze_proximity_events(
-    df,
+    cleaned_data,
     distance_threshold_km=25,
     clean_days=14,
     days_before=14,
@@ -254,7 +299,8 @@ events, windows, event_summary = analyze_proximity_events(
 ```
 
 ## Distance Results
-``` {python}
+
+```{python}
 #| echo: false
 
 distance_summary.round(2)
@@ -288,7 +334,8 @@ matched_summary.round(3)
 Explain analytical choices
 
 ## Event Response Results
-``` {python}
+
+```{python}
 #| echo: false
 
 recovered = event_summary["days_to_recover"].notna()
@@ -332,28 +379,26 @@ event_results_table.round(2)
 Explain analytical choices
 
 # Discussion
+
 evidence, limitations, and reasonable next steps.
 
 EDA and Insights, direct answer to question:
 
-Limitations and next steps:
-Limitations: the inversion
-wild fires are not fully independent
-could be better to involve the temperature to distinguish whether it is from other air pollution factors or from wild fire.
+Limitations and next steps: Limitations: the inversion wildfires are not fully independent could be better to involve temperature to distinguish whether it is from other air pollution factors or from wildfires.
 
-
-### Group member contributions
+## Group member contributions
 
 - Hailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.
 
 - Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.
 
-- April: Scraped and cleaned the UDAQ data, created and verify visualization functions, and ran visualization.
+- April: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization.
 
-### AI use: 
-- Help create the functions that pull and clean the data. 
-- Helping find the data sources and polish the project idea. 
+## AI Use
+
+- Help create the functions that pull and clean the data.
+- Help find the data sources and polish the project idea.
 - Turn analysis into functions.
-- Develop the visualization functions: 
-    To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is documented in visualization_verification.ipynb.
-- generate skeleton format for the tutorial.qmd
+- Develop the visualization functions: To verify the AI-generated code, we manually calculated the expected values and compared them with the function outputs. This process is in visualization_verification.ipynb.
+- Generate a skeleton format for the tutorial.qmd
+- Help document functions

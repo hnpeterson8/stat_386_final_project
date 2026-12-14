@@ -9,7 +9,9 @@ jupyter: python3
 
 # Introduction
 
-This is a tutorial that walks through how to use our package to explore the relationship between wildfires and PM2.5 concentrations in Utah.
+This tutorial walks through how to use our package to explore the relationship between wildfires and air quality in Utah.
+
+While our technical report mainly focuses on PM2.5, we will also explore other pollutants, such as PM10 and ozone, to demonstrate how the package can be used for different variables.
 
 We will use Salt Lake County as an example, but users can follow the same steps to explore other counties in Utah.
 
@@ -25,7 +27,6 @@ uv sync
 
 For instructions on collecting and preparing the dataset, refer to our [GitHub repository](https://github.com/hnpeterson8/stat_386_final_project).
 
-# ?? include cleaning and pulling tutorial??
 
 # 2. Import Required Packages
 
@@ -61,27 +62,27 @@ For more information about the variables in the dataset, see [Data Structure](da
 
 # 4. Select a County
 
-For this tutorial, we will focus on Salt Lake County.
+For this tutorial, we will select Salt Lake County for visualizations.
 
 ```{python}
 county = "Salt Lake"
 
 county_df = df[df["county"] == county].copy()
 
-county_df["pm25"].describe()
+county_df["aqi_pm10"].describe()
 ```
 
 Users can change the `county` variable to explore air quality in other counties.
 
-# 5. Explore the Distribution of PM2.5
+# 5. Explore the Distribution of PM10 AQI
 
-We can use the `plot_boxplot()` function to explore the distribution of PM2.5 concentrations.
+We can use the `plot_boxplot()` function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let's use PM10 AQI for this example.
 
 ```{python}
 fig, ax = plot_boxplot(
     county_df,
-    value_col="pm25",
-    xlabel="PM2.5 Concentration (µg/m³)",
+    value_col="aqi_pm10",
+    xlabel="PM10 AQI",
     show_outliers=True
 )
 
@@ -91,38 +92,38 @@ plt.show()
 The `show_outliers` argument allows users to choose whether to display outliers.
 
 
-# 6. Explore PM2.5 and Wildfire Activity Over Time
+# 6. Explore PM10 AQI and Wildfire Activity Over Time
 
-We can use the `plot_activity_over_time()` function to compare monthly PM2.5 concentrations and nearby wildfire activity.
+We can use the `plot_activity_over_time()` function to compare daily mean PM10 AQI and nearby wildfire activity.
 
 ```{python}
 fig, axes = plot_activity_over_time(
     county_df,
     date_col="date_local",
-    value_col="pm25",
+    value_col="aqi_pm10",
     activity_col="fires_within_100km",
-    frequency="MS",
-    ylabel="Mean PM2.5 (µg/m³)",
+    frequency="D", #Daily
+    ylabel="Mean PM10 AQI",
     activity_label="Mean Nearby Fire Count"
 )
 
 plt.show()
 ```
 
-The `frequency` argument allows users to change the time interval used to summarize the data.
+These two plots shows how PM10 AQI and nearby wildfire activity change over time and whether they show similar patterns. The `frequency` argument allows users to change the time interval used to summarize the data.
 
 # 7. Explore Wildfire Proximity
 
-The `plot_binned_relationship()` function allows us to compare PM2.5 concentrations across different wildfire distance groups.
+The `plot_binned_relationship()` function allows us to compare Ozone AQI across different wildfire distance groups.
 
 ```{python}
 fig, ax = plot_binned_relationship(
     county_df,
     x_col="nearest_fire_km",
-    value_col="pm25",
+    value_col="aqi_ozone",
     bins=[0, 25, 50, 100, 200, 400, np.inf],
-    min_count=30,
-    ylabel="PM2.5 Concentration (µg/m³)"
+    min_count=45,
+    ylabel="Ozone AQI"
 )
 
 plt.show()
@@ -133,24 +134,25 @@ Users can modify the `bins` argument to define different distance groups.
 The `min_count` argument specifies the minimum number of observations required to display a group.
 
 
-# 8. Compare PM2.5 Across Counties
+# 8. Compare Ozone AQI Across Counties
 
-We can also use the full dataset to compare differences in PM2.5 concentrations between days with and without nearby wildfires across counties.
+We can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.
 
 ```{python}
 fig, ax = plot_group_differences(
     df,
     group_col="county",
     exposure_col="nearby_fire_flag",
-    value_col="pm25",
-    min_count=30
+    value_col="aqi_ozone",
+    min_count=30,
+    ylabel="Difference in Mean Ozone AQI"
 )
 
 plt.show()
 ```
 
 
-# ADD ANALYSIS TUTORIAL!!
+# TUTORIAL FOR THE ANALYSIS!!
 
 
 
@@ -161,9 +163,9 @@ plt.show()
 Users can further explore the dataset by:
 
 - Selecting a different county.
-- Changing the time period.
+- Specifying the time period.
 - Modifying the wildfire distance groups.
-- Comparing other air pollutants available in the dataset.
+- Comparing other air pollutant columns in the dataset.
 
 For more information about the available functions and their arguments, see our [Package Documentation](documentation.qmd).
 
