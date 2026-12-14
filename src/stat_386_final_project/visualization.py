@@ -113,9 +113,7 @@ def plot_binned_relationship(df, x_col, value_col, bins, min_count=1, ylabel=Non
     return fig, ax
 
 
-def plot_group_differences(
-    df, group_col, exposure_col, value_col, min_count=30, ylabel=None
-):
+def plot_group_differences(df, group_col, exposure_col, value_col, min_count=30, ylabel=None):
     """
     Plot exposed minus unexposed group means for Boolean exposure.
     Both categories need min_count nonmissing outcomes; comparisons unadjusted.
@@ -154,9 +152,7 @@ def plot_group_differences(
     return fig, ax
 
 
-def find_exposure_onsets(
-    df, date_col, station_col, distance_col, threshold=25, clean_days=14
-):
+def find_exposure_onsets(df, date_col, station_col, distance_col, threshold=25, clean_days=14):
     """
     Return complete proximity episodes after consecutive known clean days.
     End is the last exposed day before a known unexposed day. Episodes
