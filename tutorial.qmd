@@ -114,7 +114,7 @@ These two plots shows how PM10 AQI and nearby wildfire activity change over time
 
 # 7. Explore Wildfire Proximity
 
-The `plot_binned_relationship()` function allows us to compare Ozone AQI across different wildfire distance groups.
+The `plot_binned_relationship()` allows us to compare Ozone AQI across different wildfire distance groups.
 
 ```{python}
 fig, ax = plot_binned_relationship(
@@ -129,9 +129,9 @@ fig, ax = plot_binned_relationship(
 plt.show()
 ```
 
-Users can modify the `bins` argument to define different distance groups.
+Users can modify the `bins` to define different distance groups.
 
-The `min_count` argument specifies the minimum number of observations required to display a group.
+The `min_count` specifies the minimum number of observations required to display a group.
 
 
 # 8. Compare Ozone AQI Across Counties
@@ -150,6 +150,121 @@ fig, ax = plot_group_differences(
 
 plt.show()
 ```
+
+# 9. Explore Air Quality Before and After Wildfire Events
+
+We can also use our package to explore how air quality changes 
+before, during, and after wildfire proximity events.
+
+## 9.1. Identify Wildfire Proximity Events
+
+First, we use the `find_exposure_onsets()` to set 
+the start and end dates of wildfire proximity events.
+
+For this example, we will define an event as a period when a 
+wildfire is observed within 50 km at least 14 consecutive days without a wildfire within this distance.
+
+```{python}
+from stat_386_final_project.visualization import (
+    find_exposure_onsets,
+    create_aligned_windows,
+    plot_multiple_event_trends
+)
+
+events = find_exposure_onsets(
+    county_df,
+    date_col="date_local",
+    station_col="station_id",
+    distance_col="nearest_fire_km",
+    threshold=50,
+    clean_days=14
+)
+
+events.head()
+```
+
+The resulting DataFrame contains the event ID, monitoring 
+station, and start and end dates of each event.
+
+Users can modify the `threshold` and `clean_days` 
+to adjust wildfire proximity events differently.
+
+## 9.2. Create Observation Windows
+
+Next, we use the `create_aligned_windows()` to 
+prepare daily observations before, during, and after the event.
+
+We will explore ozone AQI from 14 days before the event starts to 30 days after the event ends.
+
+```{python}
+windows = create_aligned_windows(
+    county_df,
+    events,
+    date_col="date_local",
+    value_col="aqi_ozone",
+    station_col="station_id",
+    days_before=14,
+    days_after=30,
+    min_baseline_days=7
+)
+
+windows.head()
+```
+
+The function calculates the average value before the event and how much each daily value differs from this average For each event at a station.
+
+The `min_baseline_days` sets the minimum number of days with valid data needed to calculate the pre-event baseline.
+
+## 9.3. Visualize Trends Relative to the Event Start
+
+Now, we can use the `plot_multiple_event_trends()` and visualize the change of ozone.
+
+```{python}
+fig, ax = plot_multiple_event_trends(
+    windows,
+    align="start",
+    baseline_adjusted=False,
+    show_individual=False,
+    min_events=10,
+    ylabel="Mean Ozone AQI",
+    days_before=14,
+    days_after=30
+)
+
+plt.show()
+```
+
+The first plot shows the mean ozone AQI across events, and the second plot shows how many events contribute to the mean on each relative day. Day 0 is the start of the event. 
+
+## 9.4. Visualize Trends Relative to the Event End
+
+We can also explore how ozone AQI changes after wildfire 
+proximity events end by changing the `align` to 
+`"end"`.
+
+```{python}
+fig, ax = plot_multiple_event_trends(
+    windows,
+    align="end",
+    baseline_adjusted=True,
+    show_individual=False,
+    min_events=10,
+    ylabel="Change in Ozone AQI from Baseline",
+    days_before=14,
+    days_after=30
+)
+
+plt.show()
+```
+
+By setting `baseline_adjusted=True`, it shows how much the ozone AQI changes from the pre-event baseline instead of plotting the original values.
+
+Positive values means that the mean ozone AQI is above 
+the baseline, while negative values indicate that it is 
+lower than the baseline.
+
+Users can adjust the arguments to explore different 
+observation periods, pollutants, and event definitions.
 
 
 # TUTORIAL FOR THE ANALYSIS!!
