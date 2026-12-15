@@ -831,6 +831,7 @@ window.Quarto = {
 </section>
 <section id="details-14" class="level3">
 <h3 class="anchored" data-anchor-id="details-14">Details</h3>
+<p>Generates a boxplot that shows the distribution of a numerical variable and identifies potential outliers.</p>
 </section>
 <section id="value-14" class="level3">
 <h3 class="anchored" data-anchor-id="value-14">Value</h3>
@@ -862,6 +863,7 @@ window.Quarto = {
 </section>
 <section id="details-15" class="level3">
 <h3 class="anchored" data-anchor-id="details-15">Details</h3>
+<p>Creates a scatterplot that visualizes the relationship between two numerical variables.</p>
 </section>
 <section id="value-15" class="level3">
 <h3 class="anchored" data-anchor-id="value-15">Value</h3>
@@ -896,6 +898,7 @@ window.Quarto = {
 </section>
 <section id="details-16" class="level3">
 <h3 class="anchored" data-anchor-id="details-16">Details</h3>
+<p>Generate two line plots to compare how the mean values of two variables change over time.</p>
 </section>
 <section id="value-16" class="level3">
 <h3 class="anchored" data-anchor-id="value-16">Value</h3>
@@ -927,6 +930,7 @@ window.Quarto = {
 </section>
 <section id="details-17" class="level3">
 <h3 class="anchored" data-anchor-id="details-17">Details</h3>
+<p>Generates a line plot comparing the mean and median of a numerical variable across specified groups.</p>
 </section>
 <section id="value-17" class="level3">
 <h3 class="anchored" data-anchor-id="value-17">Value</h3>
@@ -958,6 +962,7 @@ window.Quarto = {
 </section>
 <section id="details-18" class="level3">
 <h3 class="anchored" data-anchor-id="details-18">Details</h3>
+<p>Generates a horizontal bar plot showing the difference in mean values between exposed and unexposed observations within each group.</p>
 </section>
 <section id="value-18" class="level3">
 <h3 class="anchored" data-anchor-id="value-18">Value</h3>
@@ -994,6 +999,7 @@ window.Quarto = {
 </section>
 <section id="details-19" class="level3">
 <h3 class="anchored" data-anchor-id="details-19">Details</h3>
+<p>Creates daily observation windows before, during, and after each event and calculates the baseline and how much each daily value differs from it.</p>
 </section>
 <section id="value-19" class="level3">
 <h3 class="anchored" data-anchor-id="value-19">Value</h3>
@@ -1013,16 +1019,17 @@ window.Quarto = {
 <section id="arguments-20" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-20">Arguments</h3>
 <ul>
-<li><p><code>df (pd.DataFrame)</code>: Input dataset containing daily observations, monitoring station information, and distance measurements.</p></li>
-<li><p><code>date_col (str)</code>: Name of the column containing observation dates.</p></li>
-<li><p><code>station_col (str)</code>: Name of the column identifying monitoring stations.</p></li>
-<li><p><code>distance_col (str)</code>: Name of the column containing the distance between each monitoring station and its nearest wildfire.</p></li>
-<li><p><code>threshold (float, optional)</code>: Maximum distance at which a monitoring station is considered exposed to a nearby wildfire. Defaults to <code>25</code> km.</p></li>
-<li><p><code>clean_days (int, optional)</code>: Minimum number of consecutive days without a wildfire within the specified distance threshold before a new exposure event can be identified. Defaults to <code>14</code>.</p></li>
+<li><p><code>df (pd.DataFrame)</code>: Input dataset</p></li>
+<li><p><code>date_col (str)</code>: The column containing observation dates.</p></li>
+<li><p><code>station_col (str)</code>: The column identifying monitoring stations.</p></li>
+<li><p><code>distance_col (str)</code>: The column containing the distance between each monitoring station and its nearest wildfire.</p></li>
+<li><p><code>threshold (float, optional)</code>: Maximum distance at which a monitoring station is exposed to a nearby wildfire.</p></li>
+<li><p><code>clean_days (int, optional)</code>: Minimum number of consecutive days without a wildfire before a new exposure event can be identified.</p></li>
 </ul>
 </section>
 <section id="details-20" class="level3">
 <h3 class="anchored" data-anchor-id="details-20">Details</h3>
+<p>Identifies when wildfire proximity events start and end for each station using a distance threshold and a required number of consecutive unexposed days before the event.</p>
 </section>
 <section id="value-20" class="level3">
 <h3 class="anchored" data-anchor-id="value-20">Value</h3>
@@ -1033,18 +1040,36 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="plot_multiple_event_trends">plot_multiple_event_trends</h2>
 <section id="description-21" class="level3">
 <h3 class="anchored" data-anchor-id="description-21">Description</h3>
+<p>Plot equally weighted event means and daily event counts, aligned by start or end.</p>
 </section>
 <section id="usage-28" class="level3">
 <h3 class="anchored" data-anchor-id="usage-28">Usage</h3>
+<p><code>plot_multiple_event_trends( windows, baseline_adjusted=True, show_individual=True, min_events=1, ylabel=None, align="start", days_before=14, days_after=30 )</code></p>
 </section>
 <section id="arguments-21" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-21">Arguments</h3>
+<ul>
+<li><p><code>windows (pd.DataFrame)</code>: DataFrame containing aligned event windows generated by <code>create_aligned_windows()</code>.</p></li>
+<li><p><code>baseline_adjusted (bool, optional)</code>: Whether to plot changes from the pre-event baseline instead of the original values.</p></li>
+<li><p><code>show_individual (bool, optional)</code>: Whether to display individual event trends .</p></li>
+<li><p><code>min_events (int, optional)</code>: Minimum number of events with valid observations required to display the mean.</p></li>
+<li><p><code>ylabel (str, optional)</code>: Label for the y-axis of the first plot.</p></li>
+<li><p><code>align (str, optional):</code> Determines whether the observations are aligned relative to the event start or event end.</p></li>
+<li><p><code>days_before (int, optional)</code>: Number of days to display before the selected alignment point.</p></li>
+<li><p><code>days_after (int, optional)</code>: Number of days to display after the selected alignment point.</p></li>
+</ul>
 </section>
 <section id="details-21" class="level3">
 <h3 class="anchored" data-anchor-id="details-21">Details</h3>
+<p>It creates two line plots showing the average trend across multiple events and the number of events contributing to the average for each day.</p>
 </section>
 <section id="value-21" class="level3">
 <h3 class="anchored" data-anchor-id="value-21">Value</h3>
+<p>Returns a tuple containing two Matplotlib objects</p>
+<ul>
+<li><p><code>fig (matplotlib.figure.Figure)</code>: The entire figure containing two line plots showing event trends and daily event counts.</p></li>
+<li><p><code>ax (matplotlib.axes.Axes)</code>: The axes of the plot containing the mean trend across events, reference lines, axis labels, and legend.</p></li>
+</ul>
 </section>
 </section>
 </section>
