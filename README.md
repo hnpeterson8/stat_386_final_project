@@ -13,7 +13,7 @@ import time
 import pandas as pd
 import requests
 from dotenv import find_dotenv, load_dotenv
-from stat_386_final_project.collecting(
+from stat_386_final_project.collecting import(
     fetch_utah_aqs_daily
 )
 
@@ -35,10 +35,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from stat_386_final_project.analysis import (
-    summarize_distance_groups,
-    analyze_proximity_events,
-    main
+from stat_386_final_project.clean import(
+    clean_aqs_daily,
+    pivot_aqs_wide,
+    clean_and_merge_air,
+    clean_fires,
+    haversine_km,
+    add_fire_metrics,
+    build_final_dataset
 )
 
 def main():
