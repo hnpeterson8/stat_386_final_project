@@ -1,6 +1,6 @@
 [project]
 name = "stat-386-final-project"
-version = "0.1.1"
+version = "0.1.2"
 description = "Reusable tools for event-based data cleaning, analysis, and visualization."
 readme = "README.md"
 authors = [
