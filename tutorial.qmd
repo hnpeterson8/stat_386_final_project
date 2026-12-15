@@ -17,18 +17,49 @@ We will use Salt Lake County as an example, but users can follow the same steps 
 
 # 1. Installation
 
-Clone the GitHub repository and install the required dependencies in the terminal.
+Create a new project directory and initialize a Python project using `uv`.
 
-```         
-git clone https://github.com/hnpeterson8/stat_386_final_project.git
-cd stat_386_final_project
-uv sync
+```bash
+mkdir wildfire-tutorial
+cd wildfire-tutorial
+uv init
 ```
 
-For instructions on collecting and preparing the dataset, refer to our [GitHub repository](https://github.com/hnpeterson8/stat_386_final_project).
+Install our package directly from GitHub Releases.
 
+```bash
+uv add "https://github.com/hnpeterson8/stat_386_final_project/releases/download/v0.1.2/stat_386_final_project-0.1.2-py3-none-any.whl"
+```
+
+This installs our package along with its required dependencies without 
+having to clone the entire GitHub repository.
+
+To follow this tutorial using a Jupyter Notebook, install `ipykernel`.
+
+```bash
+uv add --dev ipykernel
+```
+
+Create a new Jupyter Notebook and select the Python environment 
+(`.venv/bin/python`) from the newly created project.
+
+To check the installed package version, run:
+
+```{python}
+from importlib.metadata import version
+
+print(version("stat_386_final_project"))
+```
+
+The installed package version should be `0.1.2`.
+
+For instructions on reproducing the entire project, including collecting 
+and preparing the dataset, refer to our 
+[GitHub repository](https://github.com/hnpeterson8/stat_386_final_project).
 
 # 2. Import Required Packages
+
+Import the packages and functions that we will use throughout this tutorial.
 
 ```{python}
 import pandas as pd
@@ -37,29 +68,43 @@ import matplotlib.pyplot as plt
 
 from stat_386_final_project.visualization import (
     plot_boxplot,
+    plot_relationship,
     plot_activity_over_time,
     plot_binned_relationship,
-    plot_group_differences
+    plot_group_differences,
+    find_exposure_onsets,
+    create_aligned_windows,
+    plot_multiple_event_trends
 )
+
 from stat_386_final_project.analysis import (
     analyze_proximity_events,
-    summarize_distance_groups,
+    summarize_distance_groups
 )
 ```
 
 # 3. Load the Dataset
 
-We will use the cleaned dataset that contains daily air quality measurements and wildfire information.
+We will use our cleaned dataset that contains daily air quality 
+measurements and wildfire information.
+
+Since we installed the package without cloning the repository, 
+we can load the cleaned dataset directly from GitHub.
 
 ```{python}
-df = pd.read_csv("data/clean/final_data.csv")
+url = "https://raw.githubusercontent.com/hnpeterson8/stat_386_final_project/v0.1.2/data/clean/final_data.csv"
+
+df = pd.read_csv(url)
 df["date_local"] = pd.to_datetime(df["date_local"])
 
 df.head()
 ```
 
-For more information about the variables in the dataset, see [Data Structure](data_struct.qmd). For more information about scraping and cleaning the dataset, see [README](README.md).
+For more information about the variables in the dataset, see 
+[Data Structure](data_struct.qmd). 
 
+For more information about collecting and cleaning the dataset, 
+see our [README](https://github.com/hnpeterson8/stat_386_final_project#readme).
 # 4. Select a County
 
 For this tutorial, we will select Salt Lake County for visualizations.

@@ -23,9 +23,58 @@ utah_air_df.to_csv("data/raw/utah_aqs.csv", index = False)
 ```
 This will grab just the data from 2024 for PM2.5 (two measurements of this), PM10, and Ozone. 
 
-To pull the UDAQ dataset, use the 'fetch_udaq_pm25' function as follows: `fetch_udaq_pm25(raw_dir=raw_dir,start_year=2020,end_year=2025)`, where raw_dir is the path in which the data will be saved. Then, use the `'fetch_udaq_station_info'` to pull the information of the station abbreviation information: `fetch_udaq_station_info(output_path=raw_dir / "udaq_station_info.csv")`, where the output path will be the path where the data will be saved.
+To pull the UDAQ dataset, use the `fetch_udaq_pm25()` function.
+The `raw_dir` argument specifies the directory where the raw 
+PM2.5 datasets will be saved. Users can specify the range of years 
+they want to collect by modifying the `start_year` and `end_year` 
+arguments.
 
-Next, you can clean the data using the `'build_udaq_dataset'` to clean the station information from the UDAQ PM 2.5 dataset: `build_udaq_dataset(raw_dir=raw_dir, station_filepath=raw_dir / "udaq_station_info.csv",output_path=clean_dir / "udaq_pm25_clean.csv")`. The raw_dir is the directory containing raw PM2.5 CSV files. The station_filepath is the directory containing the station information data. Lastly, the output path is where the cleaned data will be saved.
+Next, use the `fetch_udaq_station_info()` function to pull 
+monitoring station information, including station abbreviations, 
+station names, and county information. The `output_path` argument 
+specifies where the station information will be saved.
+
+```python
+from pathlib import Path
+from stat_386_final_project.collecting import (
+    fetch_udaq_pm25,
+    fetch_udaq_station_info,
+    build_udaq_dataset
+)
+
+raw_dir = Path("data/raw")
+clean_dir = Path("data/clean")
+
+raw_dir.mkdir(parents=True, exist_ok=True)
+clean_dir.mkdir(parents=True, exist_ok=True)
+
+fetch_udaq_pm25(raw_dir=raw_dir, start_year=2020, end_year=2025)
+
+fetch_udaq_station_info(
+    output_path=raw_dir / "udaq_station_info.csv"
+)
+```
+
+Once both datasets have been collected, use the 
+`build_udaq_dataset()` function to clean the UDAQ PM2.5 dataset 
+and merge it with the station information.
+
+The `raw_dir` is the directory containing the raw PM2.5 CSV 
+files, and `station_filepath` is the file path of the station 
+information CSV. Lastly, `output_path` specifies where the 
+cleaned dataset will be saved.
+
+```python
+build_udaq_dataset(
+    raw_dir=raw_dir,
+    station_filepath=raw_dir / "udaq_station_info.csv",
+    output_path=clean_dir / "udaq_pm25_clean.csv"
+)
+```
+
+The cleaned dataset contains PM2.5 measurements with their 
+corresponding monitoring station and county information and 
+will be saved as `data/clean/udaq_pm25_clean.csv`.
 
 GETTING THE FIRE DATASET!!!!!!
 
