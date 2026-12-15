@@ -63,3 +63,6 @@ if __name__ == "__main__":
 This code will run all the necessary functions for data cleaning and store them in a sub-folder of the data folder for cleaned data.
 
 For the rest of the analysis, see our [tutorial page!](tutorial.qmd)
+
+# Package Explanation
+This GitHub Repo has stores the `stat_386_final_project` package which contains the above functions that scrape, clean, and merge 3 datasets, as well as functions, explained in the tutorial, for EDA and analysis. For details on each function see our [documentation page](documentation.qmd)
