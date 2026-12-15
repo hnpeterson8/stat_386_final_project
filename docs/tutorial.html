@@ -229,7 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add <span class="at">--dev</span> ipykernel</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create a new Jupyter Notebook and select the Python environment (<code>.venv/bin/python</code>) from the newly created project.</p>
 <p>To check the installed package version, run:</p>
-<div id="86e286bb" class="cell" data-execution_count="1">
+<div id="93f83301" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> version</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(version(<span class="st">"stat_386_final_project"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -243,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="import-required-packages" class="level1">
 <h1>2. Import Required Packages</h1>
 <p>Import the packages and functions that we will use throughout this tutorial.</p>
-<div id="15a720c4" class="cell" data-execution_count="2">
+<div id="3db01463" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -269,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>3. Load the Dataset</h1>
 <p>We will use our cleaned dataset that contains daily air quality measurements and wildfire information.</p>
 <p>Since we installed the package without cloning the repository, we can load the cleaned dataset directly from GitHub.</p>
-<div id="8db3eccb" class="cell" data-execution_count="3">
+<div id="54265a1a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/hnpeterson8/stat_386_final_project/v0.1.2/data/clean/final_data.csv"</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(url)</span>
@@ -431,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>For more information about the variables in the dataset, see <a href="./data_struct.html">Data Structure</a>.</p>
 <p>For more information about collecting and cleaning the dataset, see our <a href="https://github.com/hnpeterson8/stat_386_final_project#readme">README</a>. # 4. Select a County</p>
 <p>For this tutorial, we will select Salt Lake County for visualizations.</p>
-<div id="f4ca9392" class="cell" data-execution_count="4">
+<div id="3d7c9c5b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>county <span class="op">=</span> <span class="st">"Salt Lake"</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>county_df <span class="op">=</span> df[df[<span class="st">"county"</span>] <span class="op">==</span> county].copy()</span>
@@ -454,7 +454,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-the-distribution-of-pm10-aqi" class="level1">
 <h1>5. Explore the Distribution of PM10 AQI</h1>
 <p>We can use the <code>plot_boxplot()</code> function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let’s use PM10 AQI for this example.</p>
-<div id="b7b62128" class="cell" data-execution_count="5">
+<div id="d379a5b5" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_boxplot(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_pm10"</span>,</span>
@@ -476,7 +476,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-pm10-aqi-and-wildfire-activity-over-time" class="level1">
 <h1>6. Explore PM10 AQI and Wildfire Activity Over Time</h1>
 <p>We can use the <code>plot_activity_over_time()</code> function to compare daily mean PM10 AQI and nearby wildfire activity.</p>
-<div id="4660e9c0" class="cell" data-execution_count="6">
+<div id="2bea2caf" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plot_activity_over_time(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
@@ -501,7 +501,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-wildfire-proximity" class="level1">
 <h1>7. Explore Wildfire Proximity</h1>
 <p>The <code>plot_binned_relationship()</code> allows us to compare Ozone AQI across different wildfire distance groups.</p>
-<div id="d87db5f3" class="cell" data-execution_count="7">
+<div id="0039a44d" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_binned_relationship(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    x_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
@@ -526,7 +526,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="compare-ozone-aqi-across-counties" class="level1">
 <h1>8. Compare Ozone AQI Across Counties</h1>
 <p>We can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.</p>
-<div id="4c290992" class="cell" data-execution_count="8">
+<div id="37c8bfb7" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_group_differences(</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    group_col<span class="op">=</span><span class="st">"county"</span>,</span>
@@ -553,7 +553,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <h2 class="anchored" data-anchor-id="identify-wildfire-proximity-events">9.1. Identify Wildfire Proximity Events</h2>
 <p>First, we use the <code>find_exposure_onsets()</code> to set the start and end dates of wildfire proximity events.</p>
 <p>For this example, we will define an event as a period when a wildfire is observed within 50 km at least 14 consecutive days without a wildfire within this distance.</p>
-<div id="72fc611f" class="cell" data-execution_count="9">
+<div id="efe1010c" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.visualization <span class="im">import</span> (</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    find_exposure_onsets,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    create_aligned_windows,</span>
@@ -633,7 +633,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <h2 class="anchored" data-anchor-id="create-observation-windows">9.2. Create Observation Windows</h2>
 <p>Next, we use the <code>create_aligned_windows()</code> to prepare daily observations before, during, and after the event.</p>
 <p>We will explore ozone AQI from 14 days before the event starts to 30 days after the event ends.</p>
-<div id="c0419aa8" class="cell" data-execution_count="10">
+<div id="2ab1d9ec" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> create_aligned_windows(</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    events,</span>
@@ -768,7 +768,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="visualize-trends-relative-to-the-event-start" class="level2">
 <h2 class="anchored" data-anchor-id="visualize-trends-relative-to-the-event-start">9.3. Visualize Trends Relative to the Event Start</h2>
 <p>Now, we can use the <code>plot_multiple_event_trends()</code> and visualize the change of ozone.</p>
-<div id="a82e1da6" class="cell" data-execution_count="11">
+<div id="31391754" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_multiple_event_trends(</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    windows,</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    align<span class="op">=</span><span class="st">"start"</span>,</span>
@@ -794,7 +794,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="visualize-trends-relative-to-the-event-end" class="level2">
 <h2 class="anchored" data-anchor-id="visualize-trends-relative-to-the-event-end">9.4. Visualize Trends Relative to the Event End</h2>
 <p>We can also explore how ozone AQI changes after wildfire proximity events end by changing the <code>align</code> to <code>"end"</code>.</p>
-<div id="10a6a4eb" class="cell" data-execution_count="12">
+<div id="a52c7010" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_multiple_event_trends(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    windows,</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    align<span class="op">=</span><span class="st">"end"</span>,</span>

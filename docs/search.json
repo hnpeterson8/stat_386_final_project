@@ -319,7 +319,7 @@
     "href": "index.html#group-member-contributions",
     "title": "How Fires Impact Air Quality",
     "section": "Group member contributions",
-    "text": "Group member contributions\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions. Created the dataset table.\nAllie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.\nApril: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization."
+    "text": "Group member contributions\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions. Created the dataset table.\nAllie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.\nApril: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization. Wrote documents and the tutorial for visualization."
   },
   {
     "objectID": "index.html#ai-use",

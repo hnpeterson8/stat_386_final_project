@@ -380,7 +380,7 @@ How close to a fire do you have to be to have higher PM2.5 readings? Generally t
 
 - Allie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.
 
-- April: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization.
+- April: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization. Wrote documents and the tutorial for visualization.
 
 ## AI Use
 
