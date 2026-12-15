@@ -4,62 +4,27 @@ author: "Hailey Peterson, Allie McDonald, April Baik"
 ---
 # 1. Introduction
 
-Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
+Forest fires have been a major concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
 
-## Research Questions
-
-<<<<<<< HEAD
-How does forest fires affect air pollution rate over time in Utah? 
 # 2. Data Collection
-
-- EPA Air Quality Data
-
-- UDAQ Air Quality Data
-
-- WFIGS Wildfire Data
-=======
-**How does forest fires affect air pollution rate over time in Utah?**
-
-## Scope of project
-
-Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026.
-
-# Data Collection
-
-Data Sources and Data Acquisition Methods:
+Each data source was scraped from their respective sites. To keep things standardized, we scraped from 2020-2026. For air quality data sets we scraped readings only from the state of Utah to keep analysis more focused. For our fire data we pulled from Utah and surrounding states: Arizona, Nevada, California, Idaho, and Colorado. Below are the individual data sources, with links, and the method used to acquire the data.
 
 - EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
 
-- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality). This data was pulled using the csv provided in the website, using the requests library to automate the pulling process.
+- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality). Used the `requests` library to pull the csv files. 
 
-- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
->>>>>>> a33c902cf3f68ab736c36eabb7afe45d27cb9fa5
+- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services) ADD!!!
+
+In order to scrape the data ethically and respectfully, we used time delays to not overload their servers. For the API key needed for the AQI data set, we also ensured that the API key was kept securely and not posted to GitHub. Also, per the request of the data sources, we did not post the raw data to GitHub. 
 
 # 3. Data Cleaning and Preparation
-Data Sources and Data Acquisition Methods: 
 
-- EPA's Air Quality System [API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (referred to throughout as aqs dataset). This dataset was scraped using an API key.
+## 3.1 Data Cleaning
+In cleaning, we standardized names of the station's, ID's, and FIPS so that they can join properly. We also standardized date-time variables so that the datasets could be joined on dates without worrying about time differences. 
 
-- [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality) 
-
-- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services)
-
-Dataset structure: INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS For a more in-depth data structure table see [here](data_struct.qmd).
-
-Data Cleaning:
-
-Preparation decisions: Decided to normalize datasets to keep same time period across the various datasets.
-
-Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.
-
-Dataset structure:
-The final dataset has 78,282 rows and 20 columns with a variety of data types including, booleans, strings, and floats. 
+## 3.2 Data Structure
+The final dataset has 78,282 rows and 20 columns with a variety of data types including, booleans, strings, and floats. The final data set has data for each day from January 1st, 2020 until September 30th, 2026 from various different measurement stations throughout Utah. The data includes readings of Ozone levels, PM2.5, and PM10 pollutants. The dataset also includes flags for if there is a nearby fire, as well as, how close that fire is to the station.
 For a more in-depth data structure table see [here](data_struct.qmd).
-
-Preparation decisions:
-For data preparation, we decided to scrape data from the same time period, using data since 2020 since this would be the most relevant. We chose to keep our pollutant data within the state of Utah to make sure the data scraping would not take too long. We also had to standardize date-time values and station naming systems for accurate merging.
-
-Ethical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private. 
 
 # 4. Exploratory Data Analysis
 
@@ -99,7 +64,7 @@ cleaned_data[cleaned_data["pm25"] < 0]
 
 The mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.
 
-In addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close t 0µg/m³. For this reason, we decided to keep these observations in our analysis.
+In addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close to 0µg/m³. For this reason, we decided to keep these observations in our analysis.
 
 ## Missing Values
 
@@ -295,15 +260,6 @@ plt.show()
 
 ```
 
-<<<<<<< HEAD
-# 4. Discussion
-evidence, limitations, and reasonable next steps.
-Clear motivating question: How do forest fires impact Utah's air pollution rate over time? 
-
-Why it matters: Forest fires have always been a concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns a hundred miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to *normal*?
-
-Scope of project: Our analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026. 
-=======
 The PM2.5 concentration decreases before the event end, where the concentration falls below the baseline. At the event end (t = 0), the mean PM2.5 concentration is about -0.12 µg/m³. However, the concentration starts rising again after the event, reaching the highest PM2.5 concentration increase of 1.5 µg/m³ around day 26.
 
 From this plot, we find a rising pattern of PM2.5 concentration after the event ends, and do not see the PM2.5 concentration consistently relax. This may be due to additional wildfire occurrences after the event, or wildfire smoke blowing that are outside of the 25km range. Other factors could also occur, such as weather conditions or industrial emissions.
@@ -311,6 +267,8 @@ From this plot, we find a rising pattern of PM2.5 concentration after the event 
 # Analysis
 
 ```{python}
+#| echo: false
+#| eval: true
 from stat_386_final_project.analysis import (
     analyze_proximity_events,
     summarize_distance_groups,
@@ -410,13 +368,11 @@ event_results_table.round(2)
 Explain analytical choices
 
 # Discussion
+From the figures, we can see that wildfires, whether close nearby or further away can elevate the particulate matter greatly. As expected, levels are generally elevated in the summer months as there are increased wildfires. However, we see elevated levels even when there are not nearby wildfires. This could be due to various reasons, but the most likely is because of the inversion that occurs along the Wasatch front. Looking into the effects of the inversion and accounting for it is a place for further research. 
 
-evidence, limitations, and reasonable next steps.
->>>>>>> a33c902cf3f68ab736c36eabb7afe45d27cb9fa5
+How long until air quality levels are back to normal? It is hard to tell as we actually see an increase again around day 23. This could be due to there continuing to be more and more fires as the summer goes on. It is likely that it takes about three weeks for things to go back to *normal*, assuming another fire does not break out or smoke blow in. 
 
-EDA and Insights, direct answer to question:
-
-Limitations and next steps: Limitations: the inversion wildfires are not fully independent could be better to involve temperature to distinguish whether it is from other air pollution factors or from wildfires.
+How close to a fire do you have to be to have higher PM2.5 readings? Generally the closer you are, the higher the PM2.5 levels are. However, we see pm2.5 readings drop around the 100-200 km region and then increase again moving further away. This could be more due to missing data, smaller sample sizes, etc. Generally, the closer you are to the fire, the higher the PM2.5 readings will be.
 
 ## Group member contributions
 

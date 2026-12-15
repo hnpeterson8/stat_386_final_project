@@ -220,7 +220,7 @@ uv sync</code></pre>
 </section>
 <section id="import-required-packages" class="level1">
 <h1>2. Import Required Packages</h1>
-<div id="c50a4a9f" class="cell" data-execution_count="1">
+<div id="f04c29b8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -240,12 +240,12 @@ uv sync</code></pre>
 <section id="load-the-dataset" class="level1">
 <h1>3. Load the Dataset</h1>
 <p>We will use the cleaned dataset that contains daily air quality measurements and wildfire information.</p>
-<div id="e39fb620" class="cell" data-execution_count="2">
+<div id="2c4eb5b9" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/clean/final_data.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date_local"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date_local"</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="16">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
 
@@ -402,13 +402,13 @@ uv sync</code></pre>
 <section id="select-a-county" class="level1">
 <h1>4. Select a County</h1>
 <p>For this tutorial, we will select Salt Lake County for visualizations.</p>
-<div id="f28b9b70" class="cell" data-execution_count="3">
+<div id="f134fe1a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>county <span class="op">=</span> <span class="st">"Salt Lake"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>county_df <span class="op">=</span> df[df[<span class="st">"county"</span>] <span class="op">==</span> county].copy()</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>county_df[<span class="st">"aqi_pm10"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="17">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>count    8546.000000
 mean       20.606834
 std        14.035077
@@ -425,7 +425,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-the-distribution-of-pm10-aqi" class="level1">
 <h1>5. Explore the Distribution of PM10 AQI</h1>
 <p>We can use the <code>plot_boxplot()</code> function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let’s use PM10 AQI for this example.</p>
-<div id="332898d8" class="cell" data-execution_count="4">
+<div id="b8cab229" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_boxplot(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_pm10"</span>,</span>
@@ -447,7 +447,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-pm10-aqi-and-wildfire-activity-over-time" class="level1">
 <h1>6. Explore PM10 AQI and Wildfire Activity Over Time</h1>
 <p>We can use the <code>plot_activity_over_time()</code> function to compare daily mean PM10 AQI and nearby wildfire activity.</p>
-<div id="6fdc85ff" class="cell" data-execution_count="5">
+<div id="56cb9cfa" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plot_activity_over_time(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
@@ -472,7 +472,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-wildfire-proximity" class="level1">
 <h1>7. Explore Wildfire Proximity</h1>
 <p>The <code>plot_binned_relationship()</code> function allows us to compare Ozone AQI across different wildfire distance groups.</p>
-<div id="a5980a0b" class="cell" data-execution_count="6">
+<div id="8221cab7" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_binned_relationship(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    x_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
@@ -497,7 +497,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="compare-ozone-aqi-across-counties" class="level1">
 <h1>8. Compare Ozone AQI Across Counties</h1>
 <p>We can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.</p>
-<div id="88fb7040" class="cell" data-execution_count="7">
+<div id="49c329cf" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_group_differences(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    group_col<span class="op">=</span><span class="st">"county"</span>,</span>

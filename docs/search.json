@@ -4,21 +4,21 @@
     "href": "data_struct.html",
     "title": "Custom Fire Dataset Dictionary",
     "section": "",
-    "text": "Attribute\nType\nDescription\nValues\n\n\n\n\ndate_local\ndatetime64[us] (str when reading from csv)\n\n\n\n\nstation_id\nstr\n\n\n\n\nlocal_site_name\nstr\n\n\n\n\nlatitude\nfloat64\n\n\n\n\nlongitude\nfloat64\n\n\n\n\narithmetic_mean_ozone float64\n\n\n\n\n\narithmetic_mean_pm10\nfloat64\n\n\n\n\naqi_ozone\nfloat64\n\n\n\n\naqi_pm10\nfloat64\n\n\n\n\naqi_pm25\nfloat64\n\n\n\n\nevent_type\nstr\n\n\n\n\nepa_event_flag\nbool\n\n\n\n\nstation_name_clean\nstr\n\n\n\n\npm25\nfloat64\n\n\n\n\ncounty\nstr\n\n\n\n\nfips\nfloat64\n\n\n\n\nnearest_fire_km\nfloat64\n\n\n\n\nnearest_fire_name\nstr\n\n\n\n\nfires_within_100km\nint64\n\n\n\n\nnearby_fire_flag\nbool"
+    "text": "Attribute\nType\nDescription\nValues\n\n\n\n\ndate_local\ndatetime64[us] (str when reading from csv)\nDate reading is coming from. In US date structure.\n2020-01-01\n\n\nstation_id\nstr\nID number for the measurement station.\n49049-5010\n\n\nlocal_site_name\nstr\nName of the measurement station.\nSpanish Fork\n\n\nlatitude\nfloat64\nLatitude coordinate for the measurement station.\n40.14\n\n\nlongitude\nfloat64\nLongitude coordinate for the measurement station.\n-111.66\n\n\narithmetic_mean_ozone float64\nMean ozone level readings.\n0.0338\n\n\n\narithmetic_mean_pm10\nfloat64\nMean PM10 level readings.\n11.00\n\n\naqi_ozone\nfloat64\nOzone level reading from the AQI dataset.\n33.00\n\n\naqi_pm10\nfloat64\nPM10 level reading from the AQI dataset.\n10.00\n\n\naqi_pm25\nfloat64\nPM2.5 level reading from the AQI dataset\n44.00\n\n\nevent_type\nstr\nMarker for if there is an “event” or reason for elevated levels\n“Events Included”\n\n\nepa_event_flag\nbool\nFlag for if there is an “event” or reason for elevated levels\nTrue, False\n\n\nstation_name_clean\nstr\nCleaned station name to be standardized across all datasets\nMagna\n\n\npm25\nfloat64\nPM2.5 level reading\n2.19\n\n\ncounty\nstr\nCounty the measurement station is in.\nCarbon\n\n\nfips\nfloat64\nFIPS code for the measurement station.\n49047.0\n\n\nnearest_fire_km\nfloat64\nHaversine distance in km from nearest fire\n190.77\n\n\nnearest_fire_name\nstr\nName of nearest fire\nSUGAR\n\n\nfires_within_100km\nint64\nNumber of fires within 100km\n35\n\n\nnearby_fire_flag\nbool\nFlag for if there is a fire within 100km\nTrue, False"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "How Fires Impact Air Quality",
     "section": "",
-    "text": "How to get the data How to use the package Findings"
+    "text": "Forest fires have been a major concern for the desert areas of Utah for many years. However, the last few years Utah has seen extra dry and concerning winters that have lead to more and more forest fires each year. Summer 2026 was one of the worst in recent years in terms of fires. Air quality throughout the state suffered as hundreds of thousands of acres burned through June, July, and August. Ash rained on towns miles away. But how long does air pollution and air quality stay poor after a fire? How far away from the source will feel the affects? When does air quality/air pollution return to normal?"
   },
   {
     "objectID": "index.html#research-questions",
     "href": "index.html#research-questions",
     "title": "How Fires Impact Air Quality",
-    "section": "Research Questions",
-    "text": "Research Questions\nHow does forest fires affect air pollution rate over time in Utah?"
+    "section": "",
+    "text": "How does forest fires affect air pollution rate over time in Utah? # 2. Data Collection\n\nEPA Air Quality Data\nUDAQ Air Quality Data\nWFIGS Wildfire Data"
   },
   {
     "objectID": "index.html#distance-results",
@@ -242,7 +242,7 @@
     "href": "index.html#summary-statistics",
     "title": "How Fires Impact Air Quality",
     "section": "Summary Statistics",
-    "text": "Summary Statistics\n\n\n\n\n\n\n\n\n\npm25\nnearest_fire_km\nfires_within_100km\n\n\n\n\ncount\n55670.00\n78282.00\n78282.00\n\n\nmean\n6.53\n87.72\n5.48\n\n\nstd\n5.71\n103.84\n7.47\n\n\nmin\n-0.10\n0.25\n0.00\n\n\n25%\n3.20\n20.45\n0.00\n\n\n50%\n5.10\n44.88\n2.00\n\n\n75%\n7.75\n120.31\n8.00\n\n\nmax\n138.80\n1008.49\n57.00\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndate_local\nstation_id\nlocal_site_name\nlatitude\nlongitude\narithmetic_mean_ozone\narithmetic_mean_pm10\naqi_ozone\naqi_pm10\naqi_pm25\nevent_type\nepa_event_flag\nstation_name_clean\npm25\ncounty\nfips\nnearest_fire_km\nnearest_fire_name\nfires_within_100km\nnearby_fire_flag\n\n\n\n\n61633\n2025-05-06\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.031513\n3.0\n35.0\n3.0\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n48.936211\nGravel Pit Road\n4\nTrue\n\n\n75714\n2026-06-28\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.045319\nNaN\n46.0\nNaN\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n12.694949\nPark\n16\nTrue\n\n\n\n\n\n\n\nThe mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.\nIn addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close t 0µg/m³. For this reason, we decided to keep these observations in our analysis."
+    "text": "Summary Statistics\n\n\n\n\n\n\n\n\n\npm25\nnearest_fire_km\nfires_within_100km\n\n\n\n\ncount\n55670.00\n78282.00\n78282.00\n\n\nmean\n6.53\n87.72\n5.48\n\n\nstd\n5.71\n103.84\n7.47\n\n\nmin\n-0.10\n0.25\n0.00\n\n\n25%\n3.20\n20.45\n0.00\n\n\n50%\n5.10\n44.88\n2.00\n\n\n75%\n7.75\n120.31\n8.00\n\n\nmax\n138.80\n1008.49\n57.00\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndate_local\nstation_id\nlocal_site_name\nlatitude\nlongitude\narithmetic_mean_ozone\narithmetic_mean_pm10\naqi_ozone\naqi_pm10\naqi_pm25\nevent_type\nepa_event_flag\nstation_name_clean\npm25\ncounty\nfips\nnearest_fire_km\nnearest_fire_name\nfires_within_100km\nnearby_fire_flag\n\n\n\n\n61633\n2025-05-06\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.031513\n3.0\n35.0\n3.0\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n48.936211\nGravel Pit Road\n4\nTrue\n\n\n75714\n2026-06-28\n49035-3016\nInland Port\n40.807897\n-112.087717\n0.045319\nNaN\n46.0\nNaN\n0.0\nNo Events\nFalse\nNaN\n-0.1\nSalt Lake\n49035.0\n12.694949\nPark\n16\nTrue\n\n\n\n\n\n\n\nThe mean PM2.5 rate is 6.53 µg/m³, which is higher than the median, which is 5.10 µg/m³. The observations are from 0.25 km to 1,008.49 km away from wildfires, and the median distance is 44.88 km away. The number of wildfires within 100 km is between 0 and 57, and the median is 2. Using these various levels of wildfire proximity and activity, we can explore how PM2.5 concentrations differ under different wildfire conditions.\nIn addition, there are two negative PM2.5 values of -0.1 µg/m³, and both of them are from the Inland Port station. Small negative values can occur due to measurement uncertainty, but they mean that the measurement is very close to 0µg/m³. For this reason, we decided to keep these observations in our analysis."
   },
   {
     "objectID": "index.html#missing-values",
@@ -298,7 +298,7 @@
     "href": "index.html#group-member-contributions",
     "title": "How Fires Impact Air Quality",
     "section": "Group member contributions",
-    "text": "Group member contributions\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions.\nAllie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.\nApril: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization."
+    "text": "Group member contributions\n\nHailey: Scraped the EPA data, finished cleaning the other two datasets, and merged the three datasets together. Wrote the documentation for data scraping, cleaning, and joining functions. Created the dataset table.\nAllie: Scraped and cleaned the WFIGS (fire) data, created functions and ran analysis.\nApril: Scraped and cleaned the UDAQ data, created and verified visualization functions, and ran visualization."
   },
   {
     "objectID": "index.html#ai-use",
@@ -313,5 +313,26 @@
     "title": "How Fires Impact Air Quality",
     "section": "Scope of project",
     "text": "Scope of project\nOur analysis is on data related to air quality and air pollutant variables: PM2.5, PM10, and Ozone values. All readings are taken from various measurement locations throughout Utah from January 1st, 2020 to September 30, 2026."
+  },
+  {
+    "objectID": "index.html#data-sources-and-data-acquisition-methods",
+    "href": "index.html#data-sources-and-data-acquisition-methods",
+    "title": "How Fires Impact Air Quality",
+    "section": "Data Sources and Data Acquisition Methods:",
+    "text": "Data Sources and Data Acquisition Methods:\n\nEPA’s Air Quality System API (referred to throughout as aqs dataset). This dataset was scraped using an API key.\nUDAQ (Utah Division of Air Quality)\nFire data from WFIGS (Wildland Fire Interagency Geospatial Services)\n\nDataset structure: INCLUDE A BRIEF DISCUSSION OF HOW THE FINAL DATASET LOOKS For a more in-depth data structure table see here.\nData Cleaning:\nPreparation decisions: Decided to normalize datasets to keep same time period across the various datasets.\nEthical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private.\nDataset structure: The final dataset has 78,282 rows and 20 columns with a variety of data types including, booleans, strings, and floats. For a more in-depth data structure table see here.\nPreparation decisions: For data preparation, we decided to scrape data from the same time period, using data since 2020 since this would be the most relevant. We chose to keep our pollutant data within the state of Utah to make sure the data scraping would not take too long. We also had to standardize date-time values and station naming systems for accurate merging.\nEthical considerations: Keeping API keys private. Using time delays to not try and scrape everything at once. Not posting data that has been asked to keep private."
+  },
+  {
+    "objectID": "index.html#data-cleaning",
+    "href": "index.html#data-cleaning",
+    "title": "How Fires Impact Air Quality",
+    "section": "3.1 Data Cleaning",
+    "text": "3.1 Data Cleaning\nIn cleaning, we standardized names of the station’s, ID’s, and FIPS so that they can join properly. We also standardized date-time variables so that the datasets could be joined on dates without worrying about time differences."
+  },
+  {
+    "objectID": "index.html#data-structure",
+    "href": "index.html#data-structure",
+    "title": "How Fires Impact Air Quality",
+    "section": "3.2 Data Structure",
+    "text": "3.2 Data Structure\nThe final dataset has 78,282 rows and 20 columns with a variety of data types including, booleans, strings, and floats. The final data set has data for each day from January 1st, 2020 until September 30th, 2026 from various different measurement stations throughout Utah. The data includes readings of Ozone levels, PM2.5, and PM10 pollutants. The dataset also includes flags for if there is a nearby fire, as well as, how close that fire is to the station. For a more in-depth data structure table see here."
   }
 ]
