@@ -177,6 +177,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#explore-pm10-aqi-and-wildfire-activity-over-time" id="toc-explore-pm10-aqi-and-wildfire-activity-over-time" class="nav-link" data-scroll-target="#explore-pm10-aqi-and-wildfire-activity-over-time">6. Explore PM10 AQI and Wildfire Activity Over Time</a></li>
   <li><a href="#explore-wildfire-proximity" id="toc-explore-wildfire-proximity" class="nav-link" data-scroll-target="#explore-wildfire-proximity">7. Explore Wildfire Proximity</a></li>
   <li><a href="#compare-ozone-aqi-across-counties" id="toc-compare-ozone-aqi-across-counties" class="nav-link" data-scroll-target="#compare-ozone-aqi-across-counties">8. Compare Ozone AQI Across Counties</a></li>
+  <li><a href="#explore-air-quality-before-and-after-wildfire-events" id="toc-explore-air-quality-before-and-after-wildfire-events" class="nav-link" data-scroll-target="#explore-air-quality-before-and-after-wildfire-events">9. Explore Air Quality Before and After Wildfire Events</a>
+  <ul class="collapse">
+  <li><a href="#identify-wildfire-proximity-events" id="toc-identify-wildfire-proximity-events" class="nav-link" data-scroll-target="#identify-wildfire-proximity-events">9.1. Identify Wildfire Proximity Events</a></li>
+  <li><a href="#create-observation-windows" id="toc-create-observation-windows" class="nav-link" data-scroll-target="#create-observation-windows">9.2. Create Observation Windows</a></li>
+  <li><a href="#visualize-trends-relative-to-the-event-start" id="toc-visualize-trends-relative-to-the-event-start" class="nav-link" data-scroll-target="#visualize-trends-relative-to-the-event-start">9.3. Visualize Trends Relative to the Event Start</a></li>
+  <li><a href="#visualize-trends-relative-to-the-event-end" id="toc-visualize-trends-relative-to-the-event-end" class="nav-link" data-scroll-target="#visualize-trends-relative-to-the-event-end">9.4. Visualize Trends Relative to the Event End</a></li>
+  </ul></li>
   <li><a href="#tutorial-for-the-analysis" id="toc-tutorial-for-the-analysis" class="nav-link" data-scroll-target="#tutorial-for-the-analysis">TUTORIAL FOR THE ANALYSIS!!</a></li>
   <li><a href="#further-exploration" id="toc-further-exploration" class="nav-link" data-scroll-target="#further-exploration">Further Exploration</a></li>
   </ul>
@@ -220,7 +227,7 @@ uv sync</code></pre>
 </section>
 <section id="import-required-packages" class="level1">
 <h1>2. Import Required Packages</h1>
-<div id="642ad437" class="cell" data-execution_count="1">
+<div id="9a9fada3" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -240,7 +247,7 @@ uv sync</code></pre>
 <section id="load-the-dataset" class="level1">
 <h1>3. Load the Dataset</h1>
 <p>We will use the cleaned dataset that contains daily air quality measurements and wildfire information.</p>
-<div id="ae8127c7" class="cell" data-execution_count="2">
+<div id="bb5bafda" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/clean/final_data.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"date_local"</span>] <span class="op">=</span> pd.to_datetime(df[<span class="st">"date_local"</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -402,7 +409,7 @@ uv sync</code></pre>
 <section id="select-a-county" class="level1">
 <h1>4. Select a County</h1>
 <p>For this tutorial, we will select Salt Lake County for visualizations.</p>
-<div id="fd8e701c" class="cell" data-execution_count="3">
+<div id="741df320" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>county <span class="op">=</span> <span class="st">"Salt Lake"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>county_df <span class="op">=</span> df[df[<span class="st">"county"</span>] <span class="op">==</span> county].copy()</span>
@@ -425,7 +432,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-the-distribution-of-pm10-aqi" class="level1">
 <h1>5. Explore the Distribution of PM10 AQI</h1>
 <p>We can use the <code>plot_boxplot()</code> function to explore the distribution of different pollutants, such as PM2.5 or PM10. Let’s use PM10 AQI for this example.</p>
-<div id="dc952df2" class="cell" data-execution_count="4">
+<div id="223be581" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_boxplot(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_pm10"</span>,</span>
@@ -447,7 +454,7 @@ Name: aqi_pm10, dtype: float64</code></pre>
 <section id="explore-pm10-aqi-and-wildfire-activity-over-time" class="level1">
 <h1>6. Explore PM10 AQI and Wildfire Activity Over Time</h1>
 <p>We can use the <code>plot_activity_over_time()</code> function to compare daily mean PM10 AQI and nearby wildfire activity.</p>
-<div id="97cdaa79" class="cell" data-execution_count="5">
+<div id="21dbe83d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plot_activity_over_time(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
@@ -471,8 +478,8 @@ Name: aqi_pm10, dtype: float64</code></pre>
 </section>
 <section id="explore-wildfire-proximity" class="level1">
 <h1>7. Explore Wildfire Proximity</h1>
-<p>The <code>plot_binned_relationship()</code> function allows us to compare Ozone AQI across different wildfire distance groups.</p>
-<div id="655ed571" class="cell" data-execution_count="6">
+<p>The <code>plot_binned_relationship()</code> allows us to compare Ozone AQI across different wildfire distance groups.</p>
+<div id="def651a6" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_binned_relationship(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    x_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
@@ -491,13 +498,13 @@ Name: aqi_pm10, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<p>Users can modify the <code>bins</code> argument to define different distance groups.</p>
-<p>The <code>min_count</code> argument specifies the minimum number of observations required to display a group.</p>
+<p>Users can modify the <code>bins</code> to define different distance groups.</p>
+<p>The <code>min_count</code> specifies the minimum number of observations required to display a group.</p>
 </section>
 <section id="compare-ozone-aqi-across-counties" class="level1">
 <h1>8. Compare Ozone AQI Across Counties</h1>
 <p>We can also use the full dataset to compare differences in Ozone between days with and without nearby wildfires across counties.</p>
-<div id="abc12e82" class="cell" data-execution_count="7">
+<div id="af71f4db" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_group_differences(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    df,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    group_col<span class="op">=</span><span class="st">"county"</span>,</span>
@@ -516,6 +523,280 @@ Name: aqi_pm10, dtype: float64</code></pre>
 </div>
 </div>
 </div>
+</section>
+<section id="explore-air-quality-before-and-after-wildfire-events" class="level1">
+<h1>9. Explore Air Quality Before and After Wildfire Events</h1>
+<p>We can also use our package to explore how air quality changes before, during, and after wildfire proximity events.</p>
+<section id="identify-wildfire-proximity-events" class="level2">
+<h2 class="anchored" data-anchor-id="identify-wildfire-proximity-events">9.1. Identify Wildfire Proximity Events</h2>
+<p>First, we use the <code>find_exposure_onsets()</code> to set the start and end dates of wildfire proximity events.</p>
+<p>For this example, we will define an event as a period when a wildfire is observed within 50 km at least 14 consecutive days without a wildfire within this distance.</p>
+<div id="b5446fba" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stat_386_final_project.visualization <span class="im">import</span> (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    find_exposure_onsets,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    create_aligned_windows,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    plot_multiple_event_trends</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>events <span class="op">=</span> find_exposure_onsets(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    station_col<span class="op">=</span><span class="st">"station_id"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    distance_col<span class="op">=</span><span class="st">"nearest_fire_km"</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    threshold<span class="op">=</span><span class="dv">50</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    clean_days<span class="op">=</span><span class="dv">14</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>events.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_id</th>
+<th data-quarto-table-cell-role="th">station_id</th>
+<th data-quarto-table-cell-role="th">event_start</th>
+<th data-quarto-table-cell-role="th">event_end</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2</td>
+<td>49035-0015</td>
+<td>2024-05-24</td>
+<td>2024-05-31</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3</td>
+<td>49035-1007</td>
+<td>2026-03-15</td>
+<td>2026-03-22</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>4</td>
+<td>49035-2004</td>
+<td>2026-04-14</td>
+<td>2026-04-21</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>5</td>
+<td>49035-2005</td>
+<td>2020-02-15</td>
+<td>2020-02-22</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The resulting DataFrame contains the event ID, monitoring station, and start and end dates of each event.</p>
+<p>Users can modify the <code>threshold</code> and <code>clean_days</code> to adjust wildfire proximity events differently.</p>
+</section>
+<section id="create-observation-windows" class="level2">
+<h2 class="anchored" data-anchor-id="create-observation-windows">9.2. Create Observation Windows</h2>
+<p>Next, we use the <code>create_aligned_windows()</code> to prepare daily observations before, during, and after the event.</p>
+<p>We will explore ozone AQI from 14 days before the event starts to 30 days after the event ends.</p>
+<div id="e876cff6" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> create_aligned_windows(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    county_df,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    events,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    date_col<span class="op">=</span><span class="st">"date_local"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    value_col<span class="op">=</span><span class="st">"aqi_ozone"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    station_col<span class="op">=</span><span class="st">"station_id"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    days_before<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    days_after<span class="op">=</span><span class="dv">30</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    min_baseline_days<span class="op">=</span><span class="dv">7</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>windows.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">event_id</th>
+<th data-quarto-table-cell-role="th">station</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">event_start</th>
+<th data-quarto-table-cell-role="th">event_end</th>
+<th data-quarto-table-cell-role="th">relative_day</th>
+<th data-quarto-table-cell-role="th">relative_day_start</th>
+<th data-quarto-table-cell-role="th">relative_day_end</th>
+<th data-quarto-table-cell-role="th">event_duration</th>
+<th data-quarto-table-cell-role="th">N</th>
+<th data-quarto-table-cell-role="th">period</th>
+<th data-quarto-table-cell-role="th">value</th>
+<th data-quarto-table-cell-role="th">baseline</th>
+<th data-quarto-table-cell-role="th">change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-11</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+<td>-14</td>
+<td>-14</td>
+<td>-21</td>
+<td>8</td>
+<td>7</td>
+<td>Before</td>
+<td>50.0</td>
+<td>67.571429</td>
+<td>-17.571429</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-12</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+<td>-13</td>
+<td>-13</td>
+<td>-20</td>
+<td>8</td>
+<td>7</td>
+<td>Before</td>
+<td>84.0</td>
+<td>67.571429</td>
+<td>16.428571</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-13</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+<td>-12</td>
+<td>-12</td>
+<td>-19</td>
+<td>8</td>
+<td>7</td>
+<td>Before</td>
+<td>87.0</td>
+<td>67.571429</td>
+<td>19.428571</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-14</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+<td>-11</td>
+<td>-11</td>
+<td>-18</td>
+<td>8</td>
+<td>7</td>
+<td>Before</td>
+<td>90.0</td>
+<td>67.571429</td>
+<td>22.428571</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1</td>
+<td>49035-0015</td>
+<td>2024-04-15</td>
+<td>2024-04-25</td>
+<td>2024-05-02</td>
+<td>-10</td>
+<td>-10</td>
+<td>-17</td>
+<td>8</td>
+<td>7</td>
+<td>Before</td>
+<td>74.0</td>
+<td>67.571429</td>
+<td>6.428571</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The function calculates the average value before the event and how much each daily value differs from this average For each event at a station.</p>
+<p>The <code>min_baseline_days</code> sets the minimum number of days with valid data needed to calculate the pre-event baseline.</p>
+</section>
+<section id="visualize-trends-relative-to-the-event-start" class="level2">
+<h2 class="anchored" data-anchor-id="visualize-trends-relative-to-the-event-start">9.3. Visualize Trends Relative to the Event Start</h2>
+<p>Now, we can use the <code>plot_multiple_event_trends()</code> and visualize the change of ozone.</p>
+<div id="c0732466" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_multiple_event_trends(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    windows,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    align<span class="op">=</span><span class="st">"start"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    baseline_adjusted<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    show_individual<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    min_events<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Mean Ozone AQI"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    days_before<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    days_after<span class="op">=</span><span class="dv">30</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/cell-11-output-1.png" width="951" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The first plot shows the mean ozone AQI across events, and the second plot shows how many events contribute to the mean on each relative day. Day 0 is the start of the event.</p>
+</section>
+<section id="visualize-trends-relative-to-the-event-end" class="level2">
+<h2 class="anchored" data-anchor-id="visualize-trends-relative-to-the-event-end">9.4. Visualize Trends Relative to the Event End</h2>
+<p>We can also explore how ozone AQI changes after wildfire proximity events end by changing the <code>align</code> to <code>"end"</code>.</p>
+<div id="573141a5" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_multiple_event_trends(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    windows,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    align<span class="op">=</span><span class="st">"end"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    baseline_adjusted<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    show_individual<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    min_events<span class="op">=</span><span class="dv">10</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Change in Ozone AQI from Baseline"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    days_before<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    days_after<span class="op">=</span><span class="dv">30</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/cell-12-output-1.png" width="951" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>By setting <code>baseline_adjusted=True</code>, it shows how much the ozone AQI changes from the pre-event baseline instead of plotting the original values.</p>
+<p>Positive values means that the mean ozone AQI is above the baseline, while negative values indicate that it is lower than the baseline.</p>
+<p>Users can adjust the arguments to explore different observation periods, pollutants, and event definitions.</p>
+</section>
 </section>
 <section id="tutorial-for-the-analysis" class="level1">
 <h1>TUTORIAL FOR THE ANALYSIS!!</h1>
