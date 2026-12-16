@@ -311,12 +311,85 @@ lower than the baseline.
 Users can adjust the arguments to explore different 
 observation periods, pollutants, and event definitions.
 
+# 10. Analyze PM2.5 by Fire Distance
 
-# TUTORIAL FOR THE ANALYSIS!!
+The package can summarize PM2.5 readings by distance to the nearest active fire. By default, this analysis includes May through October and groups readings into three distance ranges. It also compares near and far readings within the same station and month, which helps account for differences between monitoring stations.
 
+```{python}
+distance_summary, matched_station_months = summarize_distance_groups(df)
 
+distance_summary.round(2)
+```
 
+The table reports the number of readings and stations in each distance group, along with mean and median PM2.5. The matched results compare station-months with enough readings in both the nearest and farthest distance groups.
 
+```{python}
+print("Matched station-months:", len(matched_station_months))
+
+if not matched_station_months.empty:
+    differences = matched_station_months["near_minus_far_pm25"]
+
+    print("Median near-minus-far PM2.5:", round(differences.median(), 2))
+    print("Mean near-minus-far PM2.5:", round(differences.mean(), 2))
+    print(
+        "Share where near readings were higher:",
+        round((differences > 0).mean(), 3),
+    )
+```
+
+A positive near-minus-far value means the station had higher median PM2.5 in the near-fire group for that month; a negative value means it was higher in the far-fire group. These are associations in the observed data and do not establish that fire proximity caused the difference.
+
+# 11. Summarize PM2.5 During Fire-Proximity Episodes
+
+Next, `analyze_proximity_events()` summarizes PM2.5 around periods when a station is near an active fire. With its defaults, an episode starts when a station is within 25km of an active fire after 14 known days without one. The function uses the 14 days before the episode as a baseline window, requires at least 7 baseline readings, and looks up to 30 days after the episode for recovery.
+
+An episode represents fire proximity at a monitoring station. It does not necessarily represent a unique fire.
+
+```{python}
+events, windows, event_summary = analyze_proximity_events(df)
+
+usable_windows = (
+    windows["event_id"].nunique()
+    if "event_id" in windows.columns
+    else 0
+)
+
+print("Proximity episodes found:", len(events))
+print("Episodes with usable windows:", usable_windows)
+print("Episodes with PM2.5 readings during the episode:", len(event_summary))
+```
+
+Each row in `event_summary` represents an episode with at least one PM2.5 reading during the episode. The table includes baseline PM2.5, peak PM2.5, the increase from baseline to peak, days to peak, and recovery timing.
+
+```{python}
+if not event_summary.empty:
+    event_summary[
+        [
+            "baseline_pm25",
+            "peak_pm25",
+            "peak_increase_pm25",
+            "days_to_peak",
+            "days_to_recover",
+        ]
+    ].describe().round(2)
+```
+
+Recovery is defined here as the first three consecutive measured calendar days after an episode ends when PM2.5 is at or below that episode’s baseline. An episode without a recovery date did not meet this rule during the 30-day follow-up window. It may also have insufficient readings to confirm recovery.
+
+```{python}
+if not event_summary.empty:
+    recovered = event_summary["days_to_recover"].notna()
+
+    print(f"Episodes meeting the recovery rule: {recovered.sum()} of {len(event_summary)}")
+
+    if recovered.any():
+        print(
+            "Median days to recovery among those episodes:",
+            event_summary.loc[recovered, "days_to_recover"].median(),
+        )
+```
+
+The default settings can be changed. For example, pass `distance_threshold_km=50` to define an episode using a 50km radius, or change `days_after` to use a different follow-up window.
 
 # Further Exploration
 

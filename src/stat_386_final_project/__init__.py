@@ -11,7 +11,7 @@ from .visualization import (
 from .analysis import (
     summarize_distance_groups,
     analyze_proximity_events,
-    main
+    analysis_main
 )
 
 from .clean import(

@@ -76,7 +76,23 @@ The cleaned dataset contains PM2.5 measurements with their
 corresponding monitoring station and county information and 
 will be saved as `data/clean/udaq_pm25_clean.csv`.
 
-GETTING THE FIRE DATASET!!!!!!
+
+WFIGS provides public fire incident records through its ArcGIS API. No API key is required. The pull function downloads incident attributes, such as incident name, discovery date, location, and county, and saves the raw records to `data/raw/regional_fire_incidents_raw.csv`.
+
+The default state list in the pull function is Arizona, California, Colorado, Idaho, Nevada, New Mexico, Utah, and Wyoming. Change the `states` argument if your project uses a different region.
+
+Run these commands from the repository root:
+
+```python
+from data_collecting.wfigs_data_pulling import pull_wfigs_incidents
+from data_collecting.wfigs_data_cleaning import clean_wfigs_incidents
+
+raw_fires = pull_wfigs_incidents()
+fire_incidents = clean_wfigs_incidents()
+```
+
+By default, the cleaning function keeps wildfire (`"WF"`) incidents discovered on or after January 1, 2020, and saves them to `data/clean/regional_fire_incidents_clean.csv`. It parses the discovery date, standardizes county FIPS codes, and adds a `fire_date` field for joining with the air-quality data. The pull and cleaning functions overwrite their default output files when run again.
+
 
 Once all datasets have been collected and saved, on an empty python script run the following code:
 ```python

@@ -164,41 +164,103 @@ Before running this function, an API key and valid email must be saved in a .env
 
 Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.
 
-## fetch_wfigs_dataset {#fetch_wfigs_dataset}
+## fetch_wfigs_incidents {#fetch_wfigs_incidents}
 
 ### Description
 
+Fetch WFIGS incdent attributes for selected states to return them as a DataFrame.
+
 ### Usage
+
+raw_fires = fetch_wfigs_incidents(states=["Utah", "Nevada"])
 
 ### Arguments
 
+- `states` = State name or WFIGS state codes to include (defaults to Utah and surrounding states)
+
+- `page_size` = records requested per page (defaults to 1000. cannot exceed 2000)
+
+- `timeout` = request timeout in seconds (defaults to 60)
+
+- `session` = Optional requests.Session for the requests
+
+- `verbose` = Print download progress (defaults to True)
+
 ### Details
+
+The function queries WFIGS, applies state filter on the server, and acquires results. It returns incident attributes like name, discovery date, containment, date, acreage, location, county, and state.
 
 ### Value
 
-## pull_wfigs_dataset {#pull_wfigs_dataset}
+Returns DataFrame containing incident attributes
+
+## pull_wfigs_incidents {#pull_wfigs_incidents}
 
 ### Description
 
+Fetch WFIGS incidents and save them as raw CSV file.
+
 ### Usage
+
+raw_fires = pull_wfigs_incidents()
 
 ### Arguments
 
+- `states` = State name or WFIGS state codes to include (defaults to Utah and surrounding states)
+
+- `output_path` = path for raw CSV
+
+- `project_root` = optional project root directory to create default paths
+
+- `page_size` = records requested per page (defaults to 1000)
+
+- `timeout` = request timeout in seconds (defaults to 60)
+
+- `session` = Optional requests.Session for the requests
+
+- `verbose` = Print download and save progress (defaults to True)
+
 ### Details
+
+The CSV is replaced after download succeeds. If the request fails before it finishes, the the existing file is unchanged.
 
 ### Value
 
-## clean_wfigs_dataset {#clean_wfigs_dataset}
+Returns downloaded DataFrame and saves copy to requested CSV path.
+
+## clean_wfigs_incidents {#clean_wfigs_incidents}
 
 ### Description
 
+Clean raw WFIGS incident CSV and saved clean records.
+
 ### Usage
+
+fires = clean_wfigs_incidents()
 
 ### Arguments
 
+- `input_path` = path to raw incidents CSV
+
+- `output_path` = path for cleaned CSV
+
+- `project_root` = optional project root directory to create default paths
+
+- `cutoff_day` = keep incdents discovered on or after this date (defaults to 2020-01-01)
+
+- `states` = state names or codes used to filter the records (default no additional states)
+
+- `cateogries` = incident categories to keep (defaults to "WF". None to keep all)
+
+- `verbose` = print to save location and row counts (default is True)
+
 ### Details
 
+The function removes duplicate incident records, parses through discovery times, filters by date and category, converts acreage to numeric values, standardizes county and state FIPS codes, and adds county_fips, state_fips, and fire_date to the cleaned CSV. The CSV is written to the output path.
+
 ### Value
+
+Returns cleaned DataFrame and saves a copy as CSV file.
 
 ------------------------------------------------------------------------
 
@@ -706,7 +768,7 @@ Summarize PM2.5 readings across 3 groups based on distance to the nearest active
 
 ### Usage
 
-`distance_summary, matched_station_months = summarized_distance_groups(df)`
+`distance_summary, matched_station_months = summarize_distance_groups(df)`
 
 ### Arguments
 

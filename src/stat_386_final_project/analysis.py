@@ -289,7 +289,7 @@ def analyze_proximity_events(
     return events, windows, event_summary
 
 
-def main(data_path: str | Path = "data/clean/final_data.csv") -> None:
+def analysis_main(data_path: str | Path = "data/clean/final_data.csv") -> None:
     """Run both analyses on the project's prepared dataset and print results."""
     df = pd.read_csv(data_path)
 
@@ -343,4 +343,4 @@ def main(data_path: str | Path = "data/clean/final_data.csv") -> None:
 
 
 if __name__ == "__main__":
-    main()
+    analysis_main()

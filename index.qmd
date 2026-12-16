@@ -13,7 +13,7 @@ Each data source was scraped from their respective sites. To keep things standar
 
 - [UDAQ](https://air.utah.gov/) (Utah Division of Air Quality). Used the `requests` library to pull the csv files. 
 
-- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services) ADD!!!
+- Fire data from [WFIGS](https://wfigs-nifc.hub.arcgis.com/pages/wfigs-public-data) (Wildland Fire Interagency Geospatial Services) Used public WFIGS ArcGIS API to download fire incident records.
 
 In order to scrape the data ethically and respectfully, we used time delays to not overload their servers. For the API key needed for the AQI data set, we also ensured that the API key was kept securely and not posted to GitHub. Also, per the request of the data sources, we did not post the raw data to GitHub. 
 
@@ -122,7 +122,7 @@ This plot shows that nearby wildfire activity follows a yearly pattern, with the
 
 However, this pattern is not consistent across all years, and there are some periods with relatively high PM2.5 concentrations even when there is low wildfire activity. This shows that wildfires may contribute to increased PM2.5 concentrations, but there are other factors that also influence PM2.5, such as winter inversions, weather conditions, and other sources of air pollution that contribute to PM2.5 levels.
 
-# Visualization
+# 5. Visualization
 
 ## Distance from Wildfires and PM2.5
 
@@ -264,7 +264,7 @@ The PM2.5 concentration decreases before the event end, where the concentration 
 
 From this plot, we find a rising pattern of PM2.5 concentration after the event ends, and do not see the PM2.5 concentration consistently relax. This may be due to additional wildfire occurrences after the event, or wildfire smoke blowing that are outside of the 25km range. Other factors could also occur, such as weather conditions or industrial emissions.
 
-# Analysis
+# 6. Analysis
 
 ```{python}
 #| echo: false
@@ -320,7 +320,7 @@ matched_summary = pd.DataFrame(
 matched_summary.round(3)
 ```
 
-Explain analytical choices
+This distance summary compares station-day readings from May-October to understand how PM2.5 is affected at stations by fire distance. Matched comparisons compare near and far readings from the same station and same month. It requires at least three readings in each group. The results found 68 matched station month with near readings being higher in 42% of the pairs. This is a small within-station difference in this sample and not evidence of nearby fires lowering PM2.5.
 
 ## Event Response Results
 
@@ -365,12 +365,14 @@ event_results_table = pd.DataFrame(
 event_results_table.round(2)
 ```
 
-Explain analytical choices
+An event in this analysis is a station-level period of fire proximity, not a unique fire. The station is within 25km of an active fire followed by 14 days without a known fire.
+There were 652 detected events with 437 having a usable window for analysis and PM2.5 readings during the event. Among the 437, the mean peak was about 5.3 µg/m³ above the mean baseline. The median time to the peak was 4 day.
+Recovery is defined as 3 consecutive days at or below the event's baseline. Given the analysis's recovery rule, 345 of the 437 recovered within 30 days, but the median recovered within 3 days.
 
-# Discussion
+# 7. Discussion
 From the figures, we can see that wildfires, whether close nearby or further away can elevate the particulate matter greatly. As expected, levels are generally elevated in the summer months as there are increased wildfires. However, we see elevated levels even when there are not nearby wildfires. This could be due to various reasons, but the most likely is because of the inversion that occurs along the Wasatch front. Looking into the effects of the inversion and accounting for it is a place for further research. 
 
-How long until air quality levels are back to normal? It is hard to tell as we actually see an increase again around day 23. This could be due to there continuing to be more and more fires as the summer goes on. It is likely that it takes about three weeks for things to go back to *normal*, assuming another fire does not break out or smoke blow in. 
+How long until air quality levels are back to normal? It is hard to tell as we actually see an increase again around day 23. This could be due to there continuing to be more and more fires as the summer goes on. The median recovery is about 3 days, but most fires take about three weeks for things to go back to *normal*, assuming another fire does not break out or smoke blow in. 
 
 How close to a fire do you have to be to have higher PM2.5 readings? Generally the closer you are, the higher the PM2.5 levels are. However, we see pm2.5 readings drop around the 100-200 km region and then increase again moving further away. This could be more due to missing data, smaller sample sizes, etc. Generally, the closer you are to the fire, the higher the PM2.5 readings will be.
 
