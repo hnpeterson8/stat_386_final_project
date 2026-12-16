@@ -367,7 +367,7 @@ event_results_table.round(2)
 
 An event in this analysis is a station-level period of fire proximity, not a unique fire. The station is within 25km of an active fire followed by 14 days without a known fire.
 There were 652 detected events with 437 having a usable window for analysis and PM2.5 readings during the event. Among the 437, the mean peak was about 5.3 µg/m³ above the mean baseline. The median time to the peak was 4 day.
-Recovery is defined as 3 consecutive days at or below the event's baseline. Given the analysis's recovery rule, 345 of the 437 recovered within 30 days, but the median recovered within 3 days.
+Recovery is defined as 3 consecutive days at or below the event's baseline. Given the analysis's recovery rule, 345 of the 437 recovered within 30 days, but the median recovered within 3 days. 
 
 # 7. Discussion
 From the figures, we can see that wildfires, whether close nearby or further away can elevate the particulate matter greatly. As expected, levels are generally elevated in the summer months as there are increased wildfires. However, we see elevated levels even when there are not nearby wildfires. This could be due to various reasons, but the most likely is because of the inversion that occurs along the Wasatch front. Looking into the effects of the inversion and accounting for it is a place for further research. 
