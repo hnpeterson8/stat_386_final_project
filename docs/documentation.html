@@ -197,7 +197,7 @@ window.Quarto = {
   <li><a href="#details-3" id="toc-details-3" class="nav-link" data-scroll-target="#details-3">Details</a></li>
   <li><a href="#value-3" id="toc-value-3" class="nav-link" data-scroll-target="#value-3">Value</a></li>
   </ul></li>
-  <li><a href="#fetch_wfigs_dataset" id="toc-fetch_wfigs_dataset" class="nav-link" data-scroll-target="#fetch_wfigs_dataset">fetch_wfigs_dataset</a>
+  <li><a href="#fetch_wfigs_incidents" id="toc-fetch_wfigs_incidents" class="nav-link" data-scroll-target="#fetch_wfigs_incidents">fetch_wfigs_incidents</a>
   <ul class="collapse">
   <li><a href="#description-4" id="toc-description-4" class="nav-link" data-scroll-target="#description-4">Description</a></li>
   <li><a href="#usage-4" id="toc-usage-4" class="nav-link" data-scroll-target="#usage-4">Usage</a></li>
@@ -205,7 +205,7 @@ window.Quarto = {
   <li><a href="#details-4" id="toc-details-4" class="nav-link" data-scroll-target="#details-4">Details</a></li>
   <li><a href="#value-4" id="toc-value-4" class="nav-link" data-scroll-target="#value-4">Value</a></li>
   </ul></li>
-  <li><a href="#pull_wfigs_dataset" id="toc-pull_wfigs_dataset" class="nav-link" data-scroll-target="#pull_wfigs_dataset">pull_wfigs_dataset</a>
+  <li><a href="#pull_wfigs_incidents" id="toc-pull_wfigs_incidents" class="nav-link" data-scroll-target="#pull_wfigs_incidents">pull_wfigs_incidents</a>
   <ul class="collapse">
   <li><a href="#description-5" id="toc-description-5" class="nav-link" data-scroll-target="#description-5">Description</a></li>
   <li><a href="#usage-5" id="toc-usage-5" class="nav-link" data-scroll-target="#usage-5">Usage</a></li>
@@ -213,7 +213,7 @@ window.Quarto = {
   <li><a href="#details-5" id="toc-details-5" class="nav-link" data-scroll-target="#details-5">Details</a></li>
   <li><a href="#value-5" id="toc-value-5" class="nav-link" data-scroll-target="#value-5">Value</a></li>
   </ul></li>
-  <li><a href="#clean_wfigs_dataset" id="toc-clean_wfigs_dataset" class="nav-link" data-scroll-target="#clean_wfigs_dataset">clean_wfigs_dataset</a>
+  <li><a href="#clean_wfigs_incidents" id="toc-clean_wfigs_incidents" class="nav-link" data-scroll-target="#clean_wfigs_incidents">clean_wfigs_incidents</a>
   <ul class="collapse">
   <li><a href="#description-6" id="toc-description-6" class="nav-link" data-scroll-target="#description-6">Description</a></li>
   <li><a href="#usage-6" id="toc-usage-6" class="nav-link" data-scroll-target="#usage-6">Usage</a></li>
@@ -538,58 +538,95 @@ window.Quarto = {
 <p>Returns a pandas data frame that is NOT cleaned. It includes a row for each hour that it was measuring at various different measurement locations throughout the specified state. Each row also only includes one of the specified measured variables.</p>
 </section>
 </section>
-<section id="fetch_wfigs_dataset" class="level2">
-<h2 class="anchored" data-anchor-id="fetch_wfigs_dataset">fetch_wfigs_dataset</h2>
+<section id="fetch_wfigs_incidents" class="level2">
+<h2 class="anchored" data-anchor-id="fetch_wfigs_incidents">fetch_wfigs_incidents</h2>
 <section id="description-4" class="level3">
 <h3 class="anchored" data-anchor-id="description-4">Description</h3>
+<p>Fetch WFIGS incdent attributes for selected states to return them as a DataFrame.</p>
 </section>
 <section id="usage-4" class="level3">
 <h3 class="anchored" data-anchor-id="usage-4">Usage</h3>
+<p>raw_fires = fetch_wfigs_incidents(states=[“Utah”, “Nevada”])</p>
 </section>
 <section id="arguments-4" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-4">Arguments</h3>
+<ul>
+<li><p><code>states</code> = State name or WFIGS state codes to include (defaults to Utah and surrounding states)</p></li>
+<li><p><code>page_size</code> = records requested per page (defaults to 1000. cannot exceed 2000)</p></li>
+<li><p><code>timeout</code> = request timeout in seconds (defaults to 60)</p></li>
+<li><p><code>session</code> = Optional requests.Session for the requests</p></li>
+<li><p><code>verbose</code> = Print download progress (defaults to True)</p></li>
+</ul>
 </section>
 <section id="details-4" class="level3">
 <h3 class="anchored" data-anchor-id="details-4">Details</h3>
+<p>The function queries WFIGS, applies state filter on the server, and acquires results. It returns incident attributes like name, discovery date, containment, date, acreage, location, county, and state.</p>
 </section>
 <section id="value-4" class="level3">
 <h3 class="anchored" data-anchor-id="value-4">Value</h3>
+<p>Returns DataFrame containing incident attributes</p>
 </section>
 </section>
-<section id="pull_wfigs_dataset" class="level2">
-<h2 class="anchored" data-anchor-id="pull_wfigs_dataset">pull_wfigs_dataset</h2>
+<section id="pull_wfigs_incidents" class="level2">
+<h2 class="anchored" data-anchor-id="pull_wfigs_incidents">pull_wfigs_incidents</h2>
 <section id="description-5" class="level3">
 <h3 class="anchored" data-anchor-id="description-5">Description</h3>
+<p>Fetch WFIGS incidents and save them as raw CSV file.</p>
 </section>
 <section id="usage-5" class="level3">
 <h3 class="anchored" data-anchor-id="usage-5">Usage</h3>
+<p>raw_fires = pull_wfigs_incidents()</p>
 </section>
 <section id="arguments-5" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-5">Arguments</h3>
+<ul>
+<li><p><code>states</code> = State name or WFIGS state codes to include (defaults to Utah and surrounding states)</p></li>
+<li><p><code>output_path</code> = path for raw CSV</p></li>
+<li><p><code>project_root</code> = optional project root directory to create default paths</p></li>
+<li><p><code>page_size</code> = records requested per page (defaults to 1000)</p></li>
+<li><p><code>timeout</code> = request timeout in seconds (defaults to 60)</p></li>
+<li><p><code>session</code> = Optional requests.Session for the requests</p></li>
+<li><p><code>verbose</code> = Print download and save progress (defaults to True)</p></li>
+</ul>
 </section>
 <section id="details-5" class="level3">
 <h3 class="anchored" data-anchor-id="details-5">Details</h3>
+<p>The CSV is replaced after download succeeds. If the request fails before it finishes, the the existing file is unchanged.</p>
 </section>
 <section id="value-5" class="level3">
 <h3 class="anchored" data-anchor-id="value-5">Value</h3>
+<p>Returns downloaded DataFrame and saves copy to requested CSV path.</p>
 </section>
 </section>
-<section id="clean_wfigs_dataset" class="level2">
-<h2 class="anchored" data-anchor-id="clean_wfigs_dataset">clean_wfigs_dataset</h2>
+<section id="clean_wfigs_incidents" class="level2">
+<h2 class="anchored" data-anchor-id="clean_wfigs_incidents">clean_wfigs_incidents</h2>
 <section id="description-6" class="level3">
 <h3 class="anchored" data-anchor-id="description-6">Description</h3>
+<p>Clean raw WFIGS incident CSV and saved clean records.</p>
 </section>
 <section id="usage-6" class="level3">
 <h3 class="anchored" data-anchor-id="usage-6">Usage</h3>
+<p>fires = clean_wfigs_incidents()</p>
 </section>
 <section id="arguments-6" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-6">Arguments</h3>
+<ul>
+<li><p><code>input_path</code> = path to raw incidents CSV</p></li>
+<li><p><code>output_path</code> = path for cleaned CSV</p></li>
+<li><p><code>project_root</code> = optional project root directory to create default paths</p></li>
+<li><p><code>cutoff_day</code> = keep incdents discovered on or after this date (defaults to 2020-01-01)</p></li>
+<li><p><code>states</code> = state names or codes used to filter the records (default no additional states)</p></li>
+<li><p><code>cateogries</code> = incident categories to keep (defaults to “WF”. None to keep all)</p></li>
+<li><p><code>verbose</code> = print to save location and row counts (default is True)</p></li>
+</ul>
 </section>
 <section id="details-6" class="level3">
 <h3 class="anchored" data-anchor-id="details-6">Details</h3>
+<p>The function removes duplicate incident records, parses through discovery times, filters by date and category, converts acreage to numeric values, standardizes county and state FIPS codes, and adds county_fips, state_fips, and fire_date to the cleaned CSV. The CSV is written to the output path.</p>
 </section>
 <section id="value-6" class="level3">
 <h3 class="anchored" data-anchor-id="value-6">Value</h3>
+<p>Returns cleaned DataFrame and saves a copy as CSV file.</p>
 <hr>
 </section>
 </section>
@@ -1083,7 +1120,7 @@ window.Quarto = {
 </section>
 <section id="usage-29" class="level3">
 <h3 class="anchored" data-anchor-id="usage-29">Usage</h3>
-<p><code>distance_summary, matched_station_months = summarized_distance_groups(df)</code></p>
+<p><code>distance_summary, matched_station_months = summarize_distance_groups(df)</code></p>
 </section>
 <section id="arguments-22" class="level3">
 <h3 class="anchored" data-anchor-id="arguments-22">Arguments</h3>
